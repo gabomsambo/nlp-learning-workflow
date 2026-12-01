@@ -1,4 +1,4 @@
-.ling-room { --ling-field: var(--surface-2); --ling-deep: var(--surface); --ling-ink: var(--text); --ling-tongue: var(--danger); --ling-you: var(--accent); --ling-line: var(--border-strong); max-width: var(--content-max); margin-inline: auto; padding-bottom: var(--space-8); }
+.ling-room { --ling-field: var(--surface-2); --ling-deep: var(--surface); --ling-ink: var(--text); --ling-tongue: var(--danger); --ling-you: var(--accent); --ling-line: var(--border-strong); max-width: var(--content-max); margin-inline: auto; padding-bottom: calc(var(--space-8) + 72px); }
 .ling-intro { max-width: var(--read-max); margin: var(--space-5) 0 var(--space-6); }
 .ling-title { font: 700 clamp(2.2rem, 5vw, 3.2rem)/1.08 var(--font-read); letter-spacing: -.025em; margin: 0; }
 .ling-intro > p:last-child { color: var(--muted); font-size: var(--fs-tldr); max-width: 58ch; }
@@ -23,6 +23,7 @@
 .ling-vowel-field, .ling-head, .ling-curve, .ling-shift { width: 100%; display: block; }
 .ling-vowel-field { height: 300px; border-radius: var(--r-card); background: var(--ling-field); touch-action: none; user-select: none; -webkit-user-select: none; }
 .ling-head { height: 300px; border-radius: var(--r-card); background: var(--ling-deep); }
+.ling-skin { fill: color-mix(in srgb, var(--accent) 32%, var(--surface-2)); }
 .ling-ipa { fill: var(--text); font: 24px var(--font-read); }
 .ling-ipa.is-near { fill: var(--ling-tongue); font-size: 36px; font-weight: 700; }
 .ling-you { fill: none; stroke: var(--ling-you); stroke-width: 4; }
@@ -55,11 +56,17 @@
 .ling-slot > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .ling-slot button[aria-pressed="true"], .ling-reading-choices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .ling-reading-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.ling-reading-card { border: 1px solid var(--border); border-radius: var(--r-card); padding: 12px; margin: 0 0 10px; }
+.ling-reading-card h3 { margin: 0; font: 600 var(--fs-ui)/1.35 var(--font-ui); }
+.ling-reading-card.is-selected { border-color: var(--accent); background: var(--accent-soft); }
 .ling-sentence { font: 600 clamp(1.25rem, 2.4vw, 1.8rem)/1.35 var(--font-read); color: var(--text) !important; }
 .ling-reading-answer { margin-top: 14px; min-height: 50px; border-left: 3px solid var(--accent); padding-left: 12px; }
 .ling-tree { display: grid; gap: 4px; }
 .ling-tree-label { color: var(--muted); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: .06em; }
-.ling-tree code { white-space: normal; overflow-wrap: anywhere; color: var(--accent); font: 500 14px/1.6 var(--font-mono); }
+.ling-tree-drawing { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin-top: 6px; color: var(--text); font: 500 14px/1.6 var(--font-mono); }
+.ling-constituent { display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; border-top: 2px solid var(--accent); padding: 3px 4px 0; margin-top: 4px; }
+.ling-bracket { color: var(--accent); font-weight: 700; }
+.ling-tree-leaf { display: inline-block; padding: 2px 3px; }
 .ling-meaning { margin: 8px 0 0; }
 .ling-history-word { margin: 12px 0; font: 700 2rem/1.2 var(--font-read); }
 .ling-history-steps { list-style: none; margin: 0; padding: 0; counter-reset: history; }

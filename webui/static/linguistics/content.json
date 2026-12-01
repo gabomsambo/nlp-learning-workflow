@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "puzzle-swahili-love-1",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "They loved you?",
+      "prompt": "They loved you",
+      "sources": [
+        {
+          "title": "Hayes, Introductory Phonology, Swahili morphology data",
+          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+          "evidence": "ni-na-ku-pénda “I love you”"
+        }
+      ],
+      "setting": {
+        "puzzle": "swahili-love",
+        "target": 0
+      }
+    },
+    {
+      "id": "sentence-telescope",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "I saw the man with the telescope.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
+          "url": "https://ptabdata.blob.core.windows.net/files/2020/IPR2020-00765/v28_Google%20Exhibit%201029%20-%20Manning%20Schutze%20-%20Foundations%20of%20Statistical%20Natural%20Language%20Processing.pdf#page=138",
+          "evidence": "prepositional-phrase attachment ambiguity"
+        }
+      ],
+      "setting": {
+        "sentence": "telescope"
+      }
+    },
+    {
       "id": "sound-vowel-1",
       "kind": "sound",
       "toy": "vowel-field",
@@ -8,13 +43,66 @@
       "prompt": "A bright, high vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
         "f1": 240,
         "f2": 2400
+      }
+    },
+    {
+      "id": "history-salary",
+      "kind": "word-history",
+      "toy": "word-history",
+      "title": "Why is salary called that?",
+      "prompt": "The familiar salt story is only a possible explanation of the Roman allowance.",
+      "sources": [
+        {
+          "title": "American Heritage Dictionary: salary",
+          "url": "https://www.ahdictionary.com/word/search.html?q=SALARY",
+          "evidence": "Middle English salarie … Anglo-Norman … Latin salārium"
+        }
+      ],
+      "setting": {
+        "history": "salary"
+      }
+    },
+    {
+      "id": "puzzle-swahili-love-2",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "You will love them?",
+      "prompt": "You will love them",
+      "sources": [
+        {
+          "title": "Hayes, Introductory Phonology, Swahili morphology data",
+          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+          "evidence": "ni-na-ku-pénda “I love you”"
+        }
+      ],
+      "setting": {
+        "puzzle": "swahili-love",
+        "target": 1
+      }
+    },
+    {
+      "id": "sentence-old-men",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "Old men and women waited.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "a word or phrase enjoying multiple meanings"
+        }
+      ],
+      "setting": {
+        "sentence": "old-men"
       }
     },
     {
@@ -25,13 +113,66 @@
       "prompt": "A mid, front vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
         "f1": 390,
         "f2": 2300
+      }
+    },
+    {
+      "id": "history-candidate",
+      "kind": "word-history",
+      "toy": "word-history",
+      "title": "Why is candidate called that?",
+      "prompt": "The modern political sense kept the clothing metaphor.",
+      "sources": [
+        {
+          "title": "American Heritage Dictionary: candidate",
+          "url": "https://www.ahdictionary.com/word/search.html?q=CANDIDATE",
+          "evidence": "candidatus, clothed in white"
+        }
+      ],
+      "setting": {
+        "history": "candidate"
+      }
+    },
+    {
+      "id": "puzzle-swahili-love-3",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "He or she loves me?",
+      "prompt": "He or she loves me",
+      "sources": [
+        {
+          "title": "Hayes, Introductory Phonology, Swahili morphology data",
+          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+          "evidence": "ni-na-ku-pénda “I love you”"
+        }
+      ],
+      "setting": {
+        "puzzle": "swahili-love",
+        "target": 2
+      }
+    },
+    {
+      "id": "sentence-visiting-relatives",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "Visiting relatives can be boring.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "a word or phrase enjoying multiple meanings"
+        }
+      ],
+      "setting": {
+        "sentence": "visiting-relatives"
       }
     },
     {
@@ -42,13 +183,66 @@
       "prompt": "A more open front vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
         "f1": 610,
         "f2": 1900
+      }
+    },
+    {
+      "id": "history-window",
+      "kind": "word-history",
+      "toy": "word-history",
+      "title": "Why is window called that?",
+      "prompt": "It first referred to an unglazed opening, often in a roof.",
+      "sources": [
+        {
+          "title": "American Heritage Dictionary: window",
+          "url": "https://www.ahdictionary.com/word/search.html?q=WINDOW",
+          "evidence": "Middle English windowe … Old Norse vindauga"
+        }
+      ],
+      "setting": {
+        "history": "window"
+      }
+    },
+    {
+      "id": "puzzle-swahili-love-4",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "We loved you?",
+      "prompt": "We loved you",
+      "sources": [
+        {
+          "title": "Hayes, Introductory Phonology, Swahili morphology data",
+          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+          "evidence": "ni-na-ku-pénda “I love you”"
+        }
+      ],
+      "setting": {
+        "puzzle": "swahili-love",
+        "target": 3
+      }
+    },
+    {
+      "id": "sentence-duck",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "The duck is ready to eat.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "a word or phrase enjoying multiple meanings"
+        }
+      ],
+      "setting": {
+        "sentence": "duck"
       }
     },
     {
@@ -59,13 +253,66 @@
       "prompt": "A wide, open vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
         "f1": 850,
         "f2": 1610
+      }
+    },
+    {
+      "id": "history-muscle",
+      "kind": "word-history",
+      "toy": "word-history",
+      "title": "Why is muscle called that?",
+      "prompt": "Greek mys also meant both mouse and muscle.",
+      "sources": [
+        {
+          "title": "American Heritage Dictionary: muscle",
+          "url": "https://www.ahdictionary.com/word/search.html?q=MUSCLE",
+          "evidence": "Latin musculus … little mouse"
+        }
+      ],
+      "setting": {
+        "history": "muscle"
+      }
+    },
+    {
+      "id": "puzzle-swahili-love-5",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "I will love them?",
+      "prompt": "I will love them",
+      "sources": [
+        {
+          "title": "Hayes, Introductory Phonology, Swahili morphology data",
+          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+          "evidence": "ni-na-ku-pénda “I love you”"
+        }
+      ],
+      "setting": {
+        "puzzle": "swahili-love",
+        "target": 4
+      }
+    },
+    {
+      "id": "sentence-every-book",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "Every student read a book.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "scope, movement or binding"
+        }
+      ],
+      "setting": {
+        "sentence": "every-book"
       }
     },
     {
@@ -76,13 +323,66 @@
       "prompt": "An open, back vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
         "f1": 750,
         "f2": 940
+      }
+    },
+    {
+      "id": "history-clue",
+      "kind": "word-history",
+      "toy": "word-history",
+      "title": "Why is clue called that?",
+      "prompt": "The spelling clue is linked to the older clew.",
+      "sources": [
+        {
+          "title": "American Heritage Dictionary: clue",
+          "url": "https://www.ahdictionary.com/word/search.html?q=CLUE",
+          "evidence": "ball of thread as a guide through the Cretan labyrinth"
+        }
+      ],
+      "setting": {
+        "history": "clue"
+      }
+    },
+    {
+      "id": "puzzle-turkish-plural-1",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "House suffixes?",
+      "prompt": "Make “house” plural and add its third-person possessive ending",
+      "sources": [
+        {
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+          "evidence": "I-type vowel harmony or four-fold vowel harmony"
+        }
+      ],
+      "setting": {
+        "puzzle": "turkish-plural",
+        "target": 0
+      }
+    },
+    {
+      "id": "sentence-student-book-scope",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "A student read every book.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "scope, movement or binding"
+        }
+      ],
+      "setting": {
+        "sentence": "student-book-scope"
       }
     },
     {
@@ -93,13 +393,66 @@
       "prompt": "A high, rounded back vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
         "f1": 360,
         "f2": 640
+      }
+    },
+    {
+      "id": "history-nice",
+      "kind": "word-history",
+      "toy": "word-history",
+      "title": "Why is nice called that?",
+      "prompt": "The path from “ignorant” to “pleasant” took centuries.",
+      "sources": [
+        {
+          "title": "American Heritage Dictionary: nice",
+          "url": "https://www.ahdictionary.com/word/search.html?q=NICE",
+          "evidence": "Middle English, foolish … Old French … Latin nescius"
+        }
+      ],
+      "setting": {
+        "history": "nice"
+      }
+    },
+    {
+      "id": "puzzle-turkish-plural-2",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "Car suffixes?",
+      "prompt": "Make “car” plural and add its third-person possessive ending",
+      "sources": [
+        {
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+          "evidence": "I-type vowel harmony or four-fold vowel harmony"
+        }
+      ],
+      "setting": {
+        "puzzle": "turkish-plural",
+        "target": 1
+      }
+    },
+    {
+      "id": "sentence-horse",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "The horse raced past the barn fell.",
+      "prompt": "Pick one reading and see how the words group.",
+      "sources": [
+        {
+          "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
+          "url": "https://ptabdata.blob.core.windows.net/files/2020/IPR2020-00765/v28_Google%20Exhibit%201029%20-%20Manning%20Schutze%20-%20Foundations%20of%20Statistical%20Natural%20Language%20Processing.pdf#page=138",
+          "evidence": "The horse raced past the barn fell"
+        }
+      ],
+      "setting": {
+        "sentence": "horse"
       }
     },
     {
@@ -110,8 +463,9 @@
       "prompt": "A very high, rounded vowel",
       "sources": [
         {
-          "title": "Formant: average vowel formants",
-          "url": "https://en.wikipedia.org/wiki/Formant"
+          "title": "MIT Speech: vowel formant chart",
+          "url": "https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13",
+          "evidence": "Vowel formant chart"
         }
       ],
       "setting": {
@@ -120,15 +474,51 @@
       }
     },
     {
+      "id": "puzzle-turkish-plural-3",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "Book suffixes?",
+      "prompt": "Make “book” plural and add its third-person possessive ending",
+      "sources": [
+        {
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+          "evidence": "I-type vowel harmony or four-fold vowel harmony"
+        }
+      ],
+      "setting": {
+        "puzzle": "turkish-plural",
+        "target": 2
+      }
+    },
+    {
+      "id": "sentence-old-man-boats",
+      "kind": "odd-sentence",
+      "toy": "two-readings",
+      "title": "The old man the boats.",
+      "prompt": "At first, this looks like a sentence about one person.",
+      "sources": [
+        {
+          "title": "Sharon Goldwater, Human Parsing lecture, University of Edinburgh, p. 8",
+          "url": "https://homepages.inf.ed.ac.uk/sgwater/teaching/lsa2015/lectures/day5-nup.pdf#page=8",
+          "evidence": "the old man the boats"
+        }
+      ],
+      "setting": {
+        "sentence": "old-man-boats"
+      }
+    },
+    {
       "id": "sound-bp-1",
       "kind": "sound",
       "toy": "bp-lab",
-      "title": "Hear the b/p boundary",
+      "title": "Hear a b/p boundary at 0 ms",
       "prompt": "Compare a 0 ms voice delay. Which sound does it make?",
       "sources": [
         {
-          "title": "Language experience and speech perception",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/"
+          "title": "Testing the double phonemic boundary in bilinguals",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/",
+          "evidence": "Short durations of VOT signal voiced stop consonants (/b/, /d/, and /g/)"
         }
       ],
       "setting": {
@@ -136,67 +526,21 @@
       }
     },
     {
-      "id": "sound-bp-2",
-      "kind": "sound",
-      "toy": "bp-lab",
-      "title": "Hear the b/p boundary",
-      "prompt": "Compare a 10 ms voice delay. Which sound does it make?",
+      "id": "puzzle-japanese-particles-1",
+      "kind": "puzzle",
+      "toy": "morphology-puzzle",
+      "title": "Sushi as topic?",
+      "prompt": "Make sushi the topic; say “eat”",
       "sources": [
         {
-          "title": "Language experience and speech perception",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/"
+          "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+          "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+          "evidence": "Object Marker -o follows the object noun"
         }
       ],
       "setting": {
-        "delay": 10
-      }
-    },
-    {
-      "id": "sound-bp-3",
-      "kind": "sound",
-      "toy": "bp-lab",
-      "title": "Hear the b/p boundary",
-      "prompt": "Compare a 20 ms voice delay. Which sound does it make?",
-      "sources": [
-        {
-          "title": "Language experience and speech perception",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/"
-        }
-      ],
-      "setting": {
-        "delay": 20
-      }
-    },
-    {
-      "id": "sound-bp-4",
-      "kind": "sound",
-      "toy": "bp-lab",
-      "title": "Hear the b/p boundary",
-      "prompt": "Compare a 30 ms voice delay. Which sound does it make?",
-      "sources": [
-        {
-          "title": "Language experience and speech perception",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/"
-        }
-      ],
-      "setting": {
-        "delay": 30
-      }
-    },
-    {
-      "id": "sound-bp-5",
-      "kind": "sound",
-      "toy": "bp-lab",
-      "title": "Hear the b/p boundary",
-      "prompt": "Compare a 40 ms voice delay. Which sound does it make?",
-      "sources": [
-        {
-          "title": "Language experience and speech perception",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/"
-        }
-      ],
-      "setting": {
-        "delay": 40
+        "puzzle": "japanese-particles",
+        "target": 0
       }
     },
     {
@@ -207,8 +551,9 @@
       "prompt": "Follow one long vowel from Middle English toward today.",
       "sources": [
         {
-          "title": "The Great Vowel Shift",
-          "url": "https://en.wikipedia.org/wiki/Great_Vowel_Shift"
+          "title": "Long-Vowel Shifts in English, Cambridge University Press",
+          "url": "https://assets.cambridge.org/97811070/55759/excerpt/9781107055759_excerpt.pdf#page=4",
+          "evidence": "the Great Vowel Shift"
         }
       ],
       "setting": {
@@ -216,168 +561,16 @@
       }
     },
     {
-      "id": "puzzle-swahili-love-1",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Crack a Swahili verb",
-      "prompt": "They loved you",
-      "sources": [
-        {
-          "title": "Swahili grammar",
-          "url": "https://en.wikipedia.org/wiki/Swahili_grammar"
-        }
-      ],
-      "setting": {
-        "puzzle": "swahili-love",
-        "target": 0
-      }
-    },
-    {
-      "id": "puzzle-swahili-love-2",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Crack a Swahili verb",
-      "prompt": "You will love them",
-      "sources": [
-        {
-          "title": "Swahili grammar",
-          "url": "https://en.wikipedia.org/wiki/Swahili_grammar"
-        }
-      ],
-      "setting": {
-        "puzzle": "swahili-love",
-        "target": 1
-      }
-    },
-    {
-      "id": "puzzle-swahili-love-3",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Crack a Swahili verb",
-      "prompt": "He or she loves me",
-      "sources": [
-        {
-          "title": "Swahili grammar",
-          "url": "https://en.wikipedia.org/wiki/Swahili_grammar"
-        }
-      ],
-      "setting": {
-        "puzzle": "swahili-love",
-        "target": 2
-      }
-    },
-    {
-      "id": "puzzle-swahili-love-4",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Crack a Swahili verb",
-      "prompt": "We loved you",
-      "sources": [
-        {
-          "title": "Swahili grammar",
-          "url": "https://en.wikipedia.org/wiki/Swahili_grammar"
-        }
-      ],
-      "setting": {
-        "puzzle": "swahili-love",
-        "target": 3
-      }
-    },
-    {
-      "id": "puzzle-swahili-love-5",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Crack a Swahili verb",
-      "prompt": "I will love them",
-      "sources": [
-        {
-          "title": "Swahili grammar",
-          "url": "https://en.wikipedia.org/wiki/Swahili_grammar"
-        }
-      ],
-      "setting": {
-        "puzzle": "swahili-love",
-        "target": 4
-      }
-    },
-    {
-      "id": "puzzle-turkish-plural-1",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Let the last vowel choose",
-      "prompt": "make “book” plural (kitap)",
-      "sources": [
-        {
-          "title": "A Student Grammar of Turkish, Cambridge University Press",
-          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9"
-        }
-      ],
-      "setting": {
-        "puzzle": "turkish-plural",
-        "target": 0
-      }
-    },
-    {
-      "id": "puzzle-turkish-plural-2",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Let the last vowel choose",
-      "prompt": "make “house” plural (ev)",
-      "sources": [
-        {
-          "title": "A Student Grammar of Turkish, Cambridge University Press",
-          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9"
-        }
-      ],
-      "setting": {
-        "puzzle": "turkish-plural",
-        "target": 1
-      }
-    },
-    {
-      "id": "puzzle-turkish-plural-3",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Let the last vowel choose",
-      "prompt": "make “eye” plural (göz)",
-      "sources": [
-        {
-          "title": "A Student Grammar of Turkish, Cambridge University Press",
-          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9"
-        }
-      ],
-      "setting": {
-        "puzzle": "turkish-plural",
-        "target": 2
-      }
-    },
-    {
-      "id": "puzzle-japanese-particles-1",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Who does what?",
-      "prompt": "Taro is the actor; sushi is the thing eaten",
-      "sources": [
-        {
-          "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
-          "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html"
-        }
-      ],
-      "setting": {
-        "puzzle": "japanese-particles",
-        "target": 0
-      }
-    },
-    {
       "id": "puzzle-japanese-particles-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Who does what?",
-      "prompt": "Yoshiko is the actor; the book is read",
+      "title": "Wine as object?",
+      "prompt": "Mark this wine as the thing eaten",
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
-          "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html"
+          "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+          "evidence": "Object Marker -o follows the object noun"
         }
       ],
       "setting": {
@@ -389,12 +582,13 @@
       "id": "puzzle-quechua-evidence-1",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "How does the speaker know?",
-      "prompt": "The speaker saw it directly",
+      "title": "Guess who ate?",
+      "prompt": "The speaker infers that someone ate",
       "sources": [
         {
-          "title": "A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/view/83/87/637-1.pdf#page=301"
+          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
+          "url": "https://langsci-press.org/catalog/book/83",
+          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
         }
       ],
       "setting": {
@@ -406,12 +600,13 @@
       "id": "puzzle-quechua-evidence-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "How does the speaker know?",
-      "prompt": "The speaker heard it from someone",
+      "title": "Hear someone walking?",
+      "prompt": "The speaker has direct experience of someone walking",
       "sources": [
         {
-          "title": "A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/view/83/87/637-1.pdf#page=301"
+          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
+          "url": "https://langsci-press.org/catalog/book/83",
+          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
         }
       ],
       "setting": {
@@ -423,241 +618,18 @@
       "id": "puzzle-quechua-evidence-3",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "How does the speaker know?",
-      "prompt": "The speaker is guessing",
+      "title": "Guess who saw?",
+      "prompt": "The speaker infers that someone saw",
       "sources": [
         {
-          "title": "A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/view/83/87/637-1.pdf#page=301"
+          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
+          "url": "https://langsci-press.org/catalog/book/83",
+          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
         }
       ],
       "setting": {
         "puzzle": "quechua-evidence",
         "target": 2
-      }
-    },
-    {
-      "id": "history-salary",
-      "kind": "word-history",
-      "toy": "word-history",
-      "title": "salary took a turn",
-      "prompt": "The familiar salt story is only a possible explanation of the Roman allowance.",
-      "sources": [
-        {
-          "title": "Etymonline: salary",
-          "url": "https://www.etymonline.com/word/salary"
-        }
-      ],
-      "setting": {
-        "history": "salary"
-      }
-    },
-    {
-      "id": "history-candidate",
-      "kind": "word-history",
-      "toy": "word-history",
-      "title": "candidate took a turn",
-      "prompt": "The modern political sense kept the clothing metaphor.",
-      "sources": [
-        {
-          "title": "Etymonline: candidate",
-          "url": "https://www.etymonline.com/word/candidate"
-        }
-      ],
-      "setting": {
-        "history": "candidate"
-      }
-    },
-    {
-      "id": "history-window",
-      "kind": "word-history",
-      "toy": "word-history",
-      "title": "window took a turn",
-      "prompt": "It first referred to an unglazed opening, often in a roof.",
-      "sources": [
-        {
-          "title": "Etymonline: window",
-          "url": "https://www.etymonline.com/word/window"
-        }
-      ],
-      "setting": {
-        "history": "window"
-      }
-    },
-    {
-      "id": "history-muscle",
-      "kind": "word-history",
-      "toy": "word-history",
-      "title": "muscle took a turn",
-      "prompt": "Greek mys also meant both mouse and muscle.",
-      "sources": [
-        {
-          "title": "Etymonline: muscle",
-          "url": "https://www.etymonline.com/word/muscle"
-        }
-      ],
-      "setting": {
-        "history": "muscle"
-      }
-    },
-    {
-      "id": "history-clue",
-      "kind": "word-history",
-      "toy": "word-history",
-      "title": "clue took a turn",
-      "prompt": "The spelling clue is linked to the older clew.",
-      "sources": [
-        {
-          "title": "Etymonline: clue",
-          "url": "https://www.etymonline.com/word/clew"
-        }
-      ],
-      "setting": {
-        "history": "clue"
-      }
-    },
-    {
-      "id": "history-nice",
-      "kind": "word-history",
-      "toy": "word-history",
-      "title": "nice took a turn",
-      "prompt": "The path from “ignorant” to “pleasant” took centuries.",
-      "sources": [
-        {
-          "title": "Etymonline: nice",
-          "url": "https://www.etymonline.com/word/nice"
-        }
-      ],
-      "setting": {
-        "history": "nice"
-      }
-    },
-    {
-      "id": "sentence-telescope",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "I saw the man with the telescope.",
-      "prompt": "attachment ambiguity",
-      "sources": [
-        {
-          "title": "Crain and Steedman, On not being led up the garden path",
-          "url": "https://doi.org/10.1016/S0079-7421(08)60154-0"
-        }
-      ],
-      "setting": {
-        "sentence": "telescope"
-      }
-    },
-    {
-      "id": "sentence-old-men",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "Old men and women waited.",
-      "prompt": "attachment ambiguity",
-      "sources": [
-        {
-          "title": "Pinker, The Language Instinct",
-          "url": "https://books.google.com/books?id=04SFAgAAQBAJ"
-        }
-      ],
-      "setting": {
-        "sentence": "old-men"
-      }
-    },
-    {
-      "id": "sentence-visiting-relatives",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "Visiting relatives can be boring.",
-      "prompt": "lexical ambiguity",
-      "sources": [
-        {
-          "title": "Pinker, The Language Instinct",
-          "url": "https://books.google.com/books?id=04SFAgAAQBAJ"
-        }
-      ],
-      "setting": {
-        "sentence": "visiting-relatives"
-      }
-    },
-    {
-      "id": "sentence-duck",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "The duck is ready to eat.",
-      "prompt": "lexical ambiguity",
-      "sources": [
-        {
-          "title": "Pinker, The Language Instinct",
-          "url": "https://books.google.com/books?id=04SFAgAAQBAJ"
-        }
-      ],
-      "setting": {
-        "sentence": "duck"
-      }
-    },
-    {
-      "id": "sentence-every-book",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "Every student read a book.",
-      "prompt": "scope ambiguity",
-      "sources": [
-        {
-          "title": "Stanford Encyclopedia of Philosophy: Events",
-          "url": "https://plato.stanford.edu/entries/events/"
-        }
-      ],
-      "setting": {
-        "sentence": "every-book"
-      }
-    },
-    {
-      "id": "sentence-three-courses",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "A student read every book.",
-      "prompt": "scope ambiguity",
-      "sources": [
-        {
-          "title": "Stanford Encyclopedia of Philosophy: Events",
-          "url": "https://plato.stanford.edu/entries/events/"
-        }
-      ],
-      "setting": {
-        "sentence": "three-courses"
-      }
-    },
-    {
-      "id": "sentence-horse",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "The horse raced past the barn fell.",
-      "prompt": "garden path ambiguity",
-      "sources": [
-        {
-          "title": "Bever, The cognitive basis for linguistic structures",
-          "url": "https://doi.org/10.1016/S0079-7421(08)60146-1"
-        }
-      ],
-      "setting": {
-        "sentence": "horse"
-      }
-    },
-    {
-      "id": "sentence-while-dressed",
-      "kind": "odd-sentence",
-      "toy": "two-readings",
-      "title": "While Anna dressed the baby played in the crib.",
-      "prompt": "garden path ambiguity",
-      "sources": [
-        {
-          "title": "Bever, The cognitive basis for linguistic structures",
-          "url": "https://doi.org/10.1016/S0079-7421(08)60146-1"
-        }
-      ],
-      "setting": {
-        "sentence": "while-dressed"
       }
     }
   ],
@@ -666,181 +638,617 @@
       "id": "swahili-love",
       "language": "Swahili",
       "title": "Crack a Swahili verb",
-      "root": "penda",
-      "prefix": "",
+      "template": "{slot0}{slot1}{slot2}penda",
+      "phenomenon": "Swahili verb prefixes",
+      "explanation": "Swahili packs subject, time, and object markers before the verb; this works like a small finite-state word builder.",
       "rows": [
-        [
-          "ninapenda",
-          "I love"
-        ],
-        [
-          "unapenda",
-          "you love"
-        ],
-        [
-          "alipenda",
-          "he or she loved"
-        ],
-        [
-          "tulipenda",
-          "we loved"
-        ],
-        [
-          "watapenda",
-          "they will love"
-        ],
-        [
-          "ninakupenda",
-          "I love you"
-        ],
-        [
-          "alinipenda",
-          "he or she loved me"
-        ],
-        [
-          "tutawapenda",
-          "we will love them"
-        ]
+        {
+          "word": "ninapenda",
+          "pieces": [
+            "ni",
+            "na",
+            "∅"
+          ],
+          "gloss": "I love",
+          "features": {
+            "subject": "1sg",
+            "time": "present",
+            "object": "none"
+          }
+        },
+        {
+          "word": "unapenda",
+          "pieces": [
+            "u",
+            "na",
+            "∅"
+          ],
+          "gloss": "you love",
+          "features": {
+            "subject": "2sg",
+            "time": "present",
+            "object": "none"
+          }
+        },
+        {
+          "word": "alipenda",
+          "pieces": [
+            "a",
+            "li",
+            "∅"
+          ],
+          "gloss": "he or she loved",
+          "features": {
+            "subject": "3sg",
+            "time": "past",
+            "object": "none"
+          }
+        },
+        {
+          "word": "tulipenda",
+          "pieces": [
+            "tu",
+            "li",
+            "∅"
+          ],
+          "gloss": "we loved",
+          "features": {
+            "subject": "1pl",
+            "time": "past",
+            "object": "none"
+          }
+        },
+        {
+          "word": "watapenda",
+          "pieces": [
+            "wa",
+            "ta",
+            "∅"
+          ],
+          "gloss": "they will love",
+          "features": {
+            "subject": "3pl",
+            "time": "future",
+            "object": "none"
+          }
+        },
+        {
+          "word": "ninakupenda",
+          "pieces": [
+            "ni",
+            "na",
+            "ku"
+          ],
+          "gloss": "I love you",
+          "features": {
+            "subject": "1sg",
+            "time": "present",
+            "object": "2sg"
+          }
+        },
+        {
+          "word": "alinipenda",
+          "pieces": [
+            "a",
+            "li",
+            "ni"
+          ],
+          "gloss": "he or she loved me",
+          "features": {
+            "subject": "3sg",
+            "time": "past",
+            "object": "1sg"
+          }
+        },
+        {
+          "word": "tutawapenda",
+          "pieces": [
+            "tu",
+            "ta",
+            "wa"
+          ],
+          "gloss": "we will love them",
+          "features": {
+            "subject": "1pl",
+            "time": "future",
+            "object": "3pl"
+          }
+        }
       ],
       "slots": [
         {
-          "label": "Who?",
+          "label": "First piece",
+          "hint": "Compare who is doing it in the first two rows.",
           "options": [
-            "ni",
-            "u",
-            "a",
-            "tu",
-            "wa"
+            {
+              "form": "ni",
+              "features": {
+                "subject": "1sg"
+              }
+            },
+            {
+              "form": "u",
+              "features": {
+                "subject": "2sg"
+              }
+            },
+            {
+              "form": "a",
+              "features": {
+                "subject": "3sg"
+              }
+            },
+            {
+              "form": "tu",
+              "features": {
+                "subject": "1pl"
+              }
+            },
+            {
+              "form": "wa",
+              "features": {
+                "subject": "3pl"
+              }
+            }
           ]
         },
         {
-          "label": "When?",
+          "label": "Middle piece",
+          "hint": "Compare the time in alipenda and watapenda.",
           "options": [
-            "na",
-            "li",
-            "ta"
+            {
+              "form": "na",
+              "features": {
+                "time": "present"
+              }
+            },
+            {
+              "form": "li",
+              "features": {
+                "time": "past"
+              }
+            },
+            {
+              "form": "ta",
+              "features": {
+                "time": "future"
+              }
+            }
           ]
         },
         {
-          "label": "Whom?",
+          "label": "Last piece",
+          "hint": "Compare ninapenda with ninakupenda, then look at alinipenda.",
           "options": [
-            "ni",
-            "ku",
-            "wa"
+            {
+              "form": "∅",
+              "features": {
+                "object": "none"
+              }
+            },
+            {
+              "form": "ni",
+              "features": {
+                "object": "1sg"
+              }
+            },
+            {
+              "form": "ku",
+              "features": {
+                "object": "2sg"
+              }
+            },
+            {
+              "form": "wa",
+              "features": {
+                "object": "3pl"
+              }
+            }
           ]
         }
       ],
       "targets": [
         {
+          "id": "they-past-you",
           "prompt": "They loved you",
-          "answer": [
-            "wa",
-            "li",
-            "ku"
-          ]
+          "features": {
+            "subject": "3pl",
+            "time": "past",
+            "object": "2sg"
+          }
         },
         {
+          "id": "you-future-them",
           "prompt": "You will love them",
-          "answer": [
-            "u",
-            "ta",
-            "wa"
-          ]
+          "features": {
+            "subject": "2sg",
+            "time": "future",
+            "object": "3pl"
+          }
         },
         {
+          "id": "she-present-me",
           "prompt": "He or she loves me",
-          "answer": [
-            "a",
-            "na",
-            "ni"
-          ]
+          "features": {
+            "subject": "3sg",
+            "time": "present",
+            "object": "1sg"
+          }
         },
         {
+          "id": "we-past-you",
           "prompt": "We loved you",
-          "answer": [
-            "tu",
-            "li",
-            "ku"
-          ]
+          "features": {
+            "subject": "1pl",
+            "time": "past",
+            "object": "2sg"
+          }
         },
         {
+          "id": "i-future-them",
           "prompt": "I will love them",
-          "answer": [
-            "ni",
-            "ta",
-            "wa"
-          ]
+          "features": {
+            "subject": "1sg",
+            "time": "future",
+            "object": "3pl"
+          }
         }
-      ],
-      "hints": [
-        "Compare ninapenda with watapenda.",
-        "Compare alipenda with watapenda.",
-        "Compare ninapenda with ninakupenda, then look at alinipenda."
       ],
       "sources": [
         {
-          "title": "Swahili grammar",
-          "url": "https://en.wikipedia.org/wiki/Swahili_grammar"
+          "title": "Hayes, Introductory Phonology, Swahili morphology data",
+          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+          "evidence": "ni-na-ku-pénda “I love you”"
         }
       ]
     },
     {
       "id": "turkish-plural",
       "language": "Turkish",
-      "title": "Let the last vowel choose",
-      "root": "",
-      "prefix": "kitap",
+      "title": "Let the suffixes listen",
+      "template": "{slot0}{slot1}{slot2}",
+      "phenomenon": "Turkish vowel harmony across suffixes",
+      "explanation": "The plural ending follows the stem vowel; then -(s)I follows the last vowel of the plural form. This is a tiny finite-state pipeline.",
       "rows": [
-        [
-          "işler",
-          "jobs"
-        ],
-        [
-          "araba-lar",
-          "cars"
-        ],
-        [
-          "kutu-lar",
-          "boxes"
-        ],
-        [
-          "göz-ler",
-          "eyes"
-        ],
-        [
-          "kitap-lar",
-          "books"
-        ],
-        [
-          "ev-ler",
-          "houses"
-        ]
+        {
+          "word": "evler",
+          "pieces": [
+            "ev",
+            "-ler",
+            "∅"
+          ],
+          "gloss": "houses",
+          "features": {
+            "root": "house",
+            "stemHarmony": "front",
+            "number": "plural",
+            "pluralHarmony": "front",
+            "possessive": "none"
+          }
+        },
+        {
+          "word": "arabalar",
+          "pieces": [
+            "araba",
+            "-lar",
+            "∅"
+          ],
+          "gloss": "cars",
+          "features": {
+            "root": "car",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "none"
+          }
+        },
+        {
+          "word": "işler",
+          "pieces": [
+            "iş",
+            "-ler",
+            "∅"
+          ],
+          "gloss": "jobs",
+          "features": {
+            "root": "job",
+            "stemHarmony": "front",
+            "number": "plural",
+            "pluralHarmony": "front",
+            "possessive": "none"
+          }
+        },
+        {
+          "word": "kitaplar",
+          "pieces": [
+            "kitap",
+            "-lar",
+            "∅"
+          ],
+          "gloss": "books",
+          "features": {
+            "root": "book",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "none"
+          }
+        },
+        {
+          "word": "martılar",
+          "pieces": [
+            "martı",
+            "-lar",
+            "∅"
+          ],
+          "gloss": "seagulls",
+          "features": {
+            "root": "seagull",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "none"
+          }
+        },
+        {
+          "word": "araba-sı",
+          "pieces": [
+            "araba",
+            "∅",
+            "-(s)I"
+          ],
+          "gloss": "her or its car",
+          "features": {
+            "root": "car",
+            "stemHarmony": "back",
+            "number": "singular",
+            "pluralHarmony": "none",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "word": "kutu-su",
+          "pieces": [
+            "kutu",
+            "∅",
+            "-(s)I"
+          ],
+          "gloss": "her or its box",
+          "features": {
+            "root": "box",
+            "stemHarmony": "back",
+            "number": "singular",
+            "pluralHarmony": "none",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "word": "kare-si",
+          "pieces": [
+            "kare",
+            "∅",
+            "-(s)I"
+          ],
+          "gloss": "her or its square",
+          "features": {
+            "root": "square",
+            "stemHarmony": "front",
+            "number": "singular",
+            "pluralHarmony": "none",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "word": "göz-ü",
+          "pieces": [
+            "göz",
+            "∅",
+            "-(s)I"
+          ],
+          "gloss": "her or its eye",
+          "features": {
+            "root": "eye",
+            "stemHarmony": "front",
+            "number": "singular",
+            "pluralHarmony": "none",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "word": "ütü-sü",
+          "pieces": [
+            "ütü",
+            "∅",
+            "-(s)I"
+          ],
+          "gloss": "her or its iron",
+          "features": {
+            "root": "iron",
+            "stemHarmony": "front",
+            "number": "singular",
+            "pluralHarmony": "none",
+            "possessive": "third-person-singular"
+          }
+        }
       ],
       "slots": [
         {
-          "label": "Plural ending",
+          "label": "Word stem",
+          "hint": "Compare which plural ending follows each stem.",
           "options": [
-            "-ler",
-            "-lar"
+            {
+              "form": "ev",
+              "features": {
+                "root": "house",
+                "stemHarmony": "front"
+              }
+            },
+            {
+              "form": "araba",
+              "features": {
+                "root": "car",
+                "stemHarmony": "back"
+              }
+            },
+            {
+              "form": "iş",
+              "features": {
+                "root": "job",
+                "stemHarmony": "front"
+              }
+            },
+            {
+              "form": "kitap",
+              "features": {
+                "root": "book",
+                "stemHarmony": "back"
+              }
+            },
+            {
+              "form": "kutu",
+              "features": {
+                "root": "box",
+                "stemHarmony": "back"
+              }
+            },
+            {
+              "form": "kare",
+              "features": {
+                "root": "square",
+                "stemHarmony": "front"
+              }
+            },
+            {
+              "form": "göz",
+              "features": {
+                "root": "eye",
+                "stemHarmony": "front"
+              }
+            },
+            {
+              "form": "martı",
+              "features": {
+                "root": "seagull",
+                "stemHarmony": "back"
+              }
+            },
+            {
+              "form": "ütü",
+              "features": {
+                "root": "iron",
+                "stemHarmony": "front"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Plural ending",
+          "hint": "Compare evler with arabalar, then watch the ending vowel.",
+          "options": [
+            {
+              "form": "-ler",
+              "features": {
+                "number": "plural",
+                "pluralHarmony": "front"
+              }
+            },
+            {
+              "form": "-lar",
+              "features": {
+                "number": "plural",
+                "pluralHarmony": "back"
+              }
+            },
+            {
+              "form": "∅",
+              "features": {
+                "number": "singular",
+                "pluralHarmony": "none"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Possessive ending",
+          "hint": "Compare the last vowel before -(s)I in each example.",
+          "options": [
+            {
+              "form": "-(s)I",
+              "features": {
+                "possessive": "third-person-singular"
+              }
+            },
+            {
+              "form": "∅",
+              "features": {
+                "possessive": "none"
+              }
+            }
           ]
         }
       ],
       "targets": [
         {
-          "prompt": "Make “book” plural (kitap)",
-          "answer": [
-            "-lar"
-          ]
+          "id": "house-plural-poss",
+          "prompt": "Make “house” plural and add its third-person possessive ending",
+          "features": {
+            "root": "house",
+            "stemHarmony": "front",
+            "number": "plural",
+            "pluralHarmony": "front",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "id": "car-plural-poss",
+          "prompt": "Make “car” plural and add its third-person possessive ending",
+          "features": {
+            "root": "car",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "id": "book-plural-poss",
+          "prompt": "Make “book” plural and add its third-person possessive ending",
+          "features": {
+            "root": "book",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "id": "seagull-plural-poss",
+          "prompt": "Make “seagull” plural and add its third-person possessive ending",
+          "features": {
+            "root": "seagull",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "third-person-singular"
+          }
+        },
+        {
+          "id": "square-plural-poss",
+          "prompt": "Make “square” plural and add its third-person possessive ending",
+          "features": {
+            "root": "square",
+            "stemHarmony": "front",
+            "number": "plural",
+            "pluralHarmony": "front",
+            "possessive": "third-person-singular"
+          }
         }
-      ],
-      "hints": [
-        "The suffix copies the front or back quality of the last vowel.",
-        "Look at işler and arabalar."
       ],
       "sources": [
         {
-          "title": "A Student Grammar of Turkish, Cambridge University Press",
-          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9"
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+          "evidence": "plural suffix -lAr; third person singular possessive marker -(s)I"
         }
       ]
     },
@@ -848,120 +1256,578 @@
       "id": "japanese-particles",
       "language": "Japanese",
       "title": "Who does what?",
-      "root": "",
-      "prefix": "",
+      "template": "{slot0}{slot1} {slot2}",
+      "phenomenon": "Japanese particles",
+      "explanation": "The particle follows its noun and marks whether it is the topic or the object; this resembles typed slots in a parser.",
       "rows": [
-        [
-          "Tarō-ga sushi-o tabemasu",
-          "Taro eats sushi"
-        ],
-        [
-          "Yoshiko-ga hon-o yomimasu",
-          "Yoshiko reads a book"
-        ],
-        [
-          "Chris-wa sushi-o tabemasu",
-          "As for Chris, she eats sushi"
-        ]
+        {
+          "word": "sushi-o tabemasu",
+          "pieces": [
+            "sushi",
+            "-o",
+            "tabemasu"
+          ],
+          "gloss": "eat sushi",
+          "features": {
+            "noun": "sushi",
+            "role": "object",
+            "action": "eat"
+          }
+        },
+        {
+          "word": "shinbun-o yomimasu",
+          "pieces": [
+            "shinbun",
+            "-o",
+            "yomimasu"
+          ],
+          "gloss": "read a newspaper",
+          "features": {
+            "noun": "newspaper",
+            "role": "object",
+            "action": "read"
+          }
+        },
+        {
+          "word": "asagohan-o tsukurimasu",
+          "pieces": [
+            "asagohan",
+            "-o",
+            "tsukurimasu"
+          ],
+          "gloss": "cook breakfast",
+          "features": {
+            "noun": "breakfast",
+            "role": "object",
+            "action": "make"
+          }
+        },
+        {
+          "word": "gorufu-o shimasu",
+          "pieces": [
+            "gorufu",
+            "-o",
+            "shimasu"
+          ],
+          "gloss": "play golf",
+          "features": {
+            "noun": "golf",
+            "role": "object",
+            "action": "play"
+          }
+        },
+        {
+          "word": "nihongo-o benkyooshimasu",
+          "pieces": [
+            "nihongo",
+            "-o",
+            "benkyooshimasu"
+          ],
+          "gloss": "study Japanese",
+          "features": {
+            "noun": "Japanese",
+            "role": "object",
+            "action": "study"
+          }
+        },
+        {
+          "word": "Tanaka-san-wa bangohan-o tsukurimasu",
+          "pieces": [
+            "Tanaka-san",
+            "-wa",
+            "bangohan-o tsukurimasu"
+          ],
+          "gloss": "as for Tanaka, cook dinner",
+          "features": {
+            "noun": "Tanaka",
+            "role": "topic",
+            "action": "make-dinner"
+          }
+        },
+        {
+          "word": "Tanaka-san-wa tenisu-o shimasu",
+          "pieces": [
+            "Tanaka-san",
+            "-wa",
+            "tenisu-o shimasu"
+          ],
+          "gloss": "as for Tanaka, play tennis",
+          "features": {
+            "noun": "Tanaka",
+            "role": "topic",
+            "action": "play-tennis"
+          }
+        },
+        {
+          "word": "kono wain-wa oishii desu",
+          "pieces": [
+            "kono wain",
+            "-wa",
+            "oishii desu"
+          ],
+          "gloss": "as for this wine, it is delicious",
+          "features": {
+            "noun": "wine",
+            "role": "topic",
+            "action": "be-delicious"
+          }
+        }
       ],
       "slots": [
         {
-          "label": "Taro (the actor)",
+          "label": "Noun",
+          "hint": "Find nouns that recur with different following material.",
           "options": [
-            "-ga",
-            "-o"
+            {
+              "form": "sushi",
+              "features": {
+                "noun": "sushi"
+              }
+            },
+            {
+              "form": "shinbun",
+              "features": {
+                "noun": "newspaper"
+              }
+            },
+            {
+              "form": "asagohan",
+              "features": {
+                "noun": "breakfast"
+              }
+            },
+            {
+              "form": "Tanaka-san",
+              "features": {
+                "noun": "Tanaka"
+              }
+            },
+            {
+              "form": "kono wain",
+              "features": {
+                "noun": "wine"
+              }
+            },
+            {
+              "form": "gorufu",
+              "features": {
+                "noun": "golf"
+              }
+            },
+            {
+              "form": "nihongo",
+              "features": {
+                "noun": "Japanese"
+              }
+            },
+            {
+              "form": "gorufu",
+              "features": {
+                "noun": "golf"
+              }
+            },
+            {
+              "form": "nihongo",
+              "features": {
+                "noun": "Japanese"
+              }
+            }
           ]
         },
         {
-          "label": "Sushi (the thing eaten)",
+          "label": "Particle",
+          "hint": "The page says one marker follows an object noun; another marks a topic.",
           "options": [
-            "-o",
-            "-wa"
+            {
+              "form": "-o",
+              "features": {
+                "role": "object"
+              }
+            },
+            {
+              "form": "-wa",
+              "features": {
+                "role": "topic"
+              }
+            }
+          ]
+        },
+        {
+          "label": "What follows",
+          "hint": "Compare the predicate with the noun and marker in each row.",
+          "options": [
+            {
+              "form": "tabemasu",
+              "features": {
+                "action": "eat"
+              }
+            },
+            {
+              "form": "yomimasu",
+              "features": {
+                "action": "read"
+              }
+            },
+            {
+              "form": "tsukurimasu",
+              "features": {
+                "action": "make"
+              }
+            },
+            {
+              "form": "bangohan-o tsukurimasu",
+              "features": {
+                "action": "make-dinner"
+              }
+            },
+            {
+              "form": "tenisu-o shimasu",
+              "features": {
+                "action": "play-tennis"
+              }
+            },
+            {
+              "form": "oishii desu",
+              "features": {
+                "action": "be-delicious"
+              }
+            },
+            {
+              "form": "shimasu",
+              "features": {
+                "action": "play"
+              }
+            },
+            {
+              "form": "benkyooshimasu",
+              "features": {
+                "action": "study"
+              }
+            },
+            {
+              "form": "shimasu",
+              "features": {
+                "action": "play"
+              }
+            },
+            {
+              "form": "benkyooshimasu",
+              "features": {
+                "action": "study"
+              }
+            }
           ]
         }
       ],
       "targets": [
         {
-          "prompt": "Taro is the actor; sushi is the thing eaten",
-          "answer": [
-            "-ga",
-            "-o"
-          ]
+          "id": "sushi-topic",
+          "prompt": "Make sushi the topic; say “eat”",
+          "features": {
+            "noun": "sushi",
+            "role": "topic",
+            "action": "eat"
+          }
+        },
+        {
+          "id": "wine-object",
+          "prompt": "Mark this wine as the thing eaten",
+          "features": {
+            "noun": "wine",
+            "role": "object",
+            "action": "eat"
+          }
+        },
+        {
+          "id": "tanaka-eats",
+          "prompt": "Make Tanaka the topic; say “eats”",
+          "features": {
+            "noun": "Tanaka",
+            "role": "topic",
+            "action": "eat"
+          }
+        },
+        {
+          "id": "paper-topic",
+          "prompt": "Make the newspaper the topic; say “read”",
+          "features": {
+            "noun": "newspaper",
+            "role": "topic",
+            "action": "read"
+          }
+        },
+        {
+          "id": "breakfast-topic",
+          "prompt": "Make breakfast the topic; say “cook”",
+          "features": {
+            "noun": "breakfast",
+            "role": "topic",
+            "action": "make"
+          }
         }
-      ],
-      "hints": [
-        "The MIT page says -o follows the object noun.",
-        "Keep the actor and the object in their own slots."
       ],
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
-          "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html"
+          "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+          "evidence": "Object Marker -o follows the object noun"
         }
-      ],
-      "template": "Tarō{slot0} sushi{slot1} tabemasu"
+      ]
     },
     {
       "id": "quechua-evidence",
       "language": "Yauyos Quechua",
       "title": "How does the speaker know?",
-      "root": "mishi",
-      "prefix": "",
+      "template": "{slot0}{slot1}{slot2}",
+      "phenomenon": "Yauyos Quechua evidential suffixes",
+      "explanation": "The final evidential marks direct experience, reported information, or a conjecture. After a short vowel, the forms are -m, -sh, and -tr.",
       "rows": [
-        [
-      "mishi-m",
-          "cat, direct evidence"
-        ],
-        [
-          "mishi-sh(i)",
-          "cat, reported evidence"
-        ],
-        [
-          "mishi-tr(i)",
-          "cat, conjecture"
-        ]
+        {
+          "word": "miku-m",
+          "pieces": [
+            "miku",
+            "∅",
+            "-m"
+          ],
+          "gloss": "eat, direct evidence",
+          "features": {
+            "verb": "eat",
+            "timeAspect": "plain",
+            "evidence": "direct"
+          }
+        },
+        {
+          "word": "miku-sh",
+          "pieces": [
+            "miku",
+            "∅",
+            "-sh"
+          ],
+          "gloss": "eat, reported evidence",
+          "features": {
+            "verb": "eat",
+            "timeAspect": "plain",
+            "evidence": "reported"
+          }
+        },
+        {
+          "word": "miku-tr",
+          "pieces": [
+            "miku",
+            "∅",
+            "-tr"
+          ],
+          "gloss": "eat, conjecture",
+          "features": {
+            "verb": "eat",
+            "timeAspect": "plain",
+            "evidence": "conjectural"
+          }
+        },
+        {
+          "word": "miku-ya-m",
+          "pieces": [
+            "miku",
+            "-ya",
+            "-m"
+          ],
+          "gloss": "eating, direct evidence",
+          "features": {
+            "verb": "eat",
+            "timeAspect": "progressive",
+            "evidence": "direct"
+          }
+        },
+        {
+          "word": "puri-rqa-sh",
+          "pieces": [
+            "puri",
+            "-rqa",
+            "-sh"
+          ],
+          "gloss": "walked, reported evidence",
+          "features": {
+            "verb": "walk",
+            "timeAspect": "past",
+            "evidence": "reported"
+          }
+        },
+        {
+          "word": "puri-ya-tr",
+          "pieces": [
+            "puri",
+            "-ya",
+            "-tr"
+          ],
+          "gloss": "walking, conjecture",
+          "features": {
+            "verb": "walk",
+            "timeAspect": "progressive",
+            "evidence": "conjectural"
+          }
+        },
+        {
+          "word": "riku-rqa-m",
+          "pieces": [
+            "riku",
+            "-rqa",
+            "-m"
+          ],
+          "gloss": "saw, direct evidence",
+          "features": {
+            "verb": "see",
+            "timeAspect": "past",
+            "evidence": "direct"
+          }
+        },
+        {
+          "word": "riku-sh",
+          "pieces": [
+            "riku",
+            "∅",
+            "-sh"
+          ],
+          "gloss": "see, reported evidence",
+          "features": {
+            "verb": "see",
+            "timeAspect": "plain",
+            "evidence": "reported"
+          }
+        }
       ],
       "slots": [
         {
-          "label": "Evidence ending",
+          "label": "Verb stem",
+          "hint": "Compare each stem with the endings that follow it.",
           "options": [
-        "-m",
-            "-shi",
-            "-tri"
+            {
+              "form": "miku",
+              "features": {
+                "verb": "eat"
+              }
+            },
+            {
+              "form": "puri",
+              "features": {
+                "verb": "walk"
+              }
+            },
+            {
+              "form": "riku",
+              "features": {
+                "verb": "see"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Verb ending",
+          "hint": "Compare the plain, progressive, and past examples.",
+          "options": [
+            {
+              "form": "∅",
+              "features": {
+                "timeAspect": "plain"
+              }
+            },
+            {
+              "form": "-ya",
+              "features": {
+                "timeAspect": "progressive"
+              }
+            },
+            {
+              "form": "-rqa",
+              "features": {
+                "timeAspect": "past"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Evidence ending",
+          "hint": "Compare what the speaker knows directly, hears, or infers.",
+          "options": [
+            {
+              "form": "-m",
+              "features": {
+                "evidence": "direct"
+              }
+            },
+            {
+              "form": "-sh",
+              "features": {
+                "evidence": "reported"
+              }
+            },
+            {
+              "form": "-tr",
+              "features": {
+                "evidence": "conjectural"
+              }
+            }
           ]
         }
       ],
       "targets": [
         {
-          "prompt": "The speaker saw it directly",
-          "answer": [
-        "-m"
-          ]
+          "id": "eat-past-conjecture",
+          "prompt": "The speaker infers that someone ate",
+          "features": {
+            "verb": "eat",
+            "timeAspect": "past",
+            "evidence": "conjectural"
+          }
         },
         {
-          "prompt": "The speaker heard it from someone",
-          "answer": [
-            "-shi"
-          ]
+          "id": "walk-progressive-direct",
+          "prompt": "The speaker has direct experience of someone walking",
+          "features": {
+            "verb": "walk",
+            "timeAspect": "progressive",
+            "evidence": "direct"
+          }
         },
         {
-          "prompt": "The speaker is guessing",
-          "answer": [
-            "-tri"
-          ]
+          "id": "see-past-conjecture",
+          "prompt": "The speaker infers that someone saw",
+          "features": {
+            "verb": "see",
+            "timeAspect": "past",
+            "evidence": "conjectural"
+          }
+        },
+        {
+          "id": "eat-progressive-reported",
+          "prompt": "The speaker heard that someone is eating",
+          "features": {
+            "verb": "eat",
+            "timeAspect": "progressive",
+            "evidence": "reported"
+          }
+        },
+        {
+          "id": "walk-past-conjecture",
+          "prompt": "The speaker infers that someone walked",
+          "features": {
+            "verb": "walk",
+            "timeAspect": "past",
+            "evidence": "conjectural"
+          }
         }
       ],
-      "hints": [
-        "The grammar calls these evidentials.",
-        "Match direct evidence, report, and conjecture to the three forms."
-      ],
-    "sources": [
+      "sources": [
         {
           "title": "A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/view/83/87/637-1.pdf#page=301"
-      }
-    ],
-    "template": "mishi{slot0}"
+          "url": "https://langsci-press.org/catalog/book/83",
+          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
+        },
+        {
+          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
+          "url": "https://langsci-press.org/catalog/view/83/87/637-1.pdf#page=290",
+          "evidence": "direct -mI, reportative -shI, and conjectural -trI; after a short vowel: -m, -sh, -tr"
+        }
+      ]
     }
   ],
   "histories": [
@@ -969,16 +1835,17 @@
       "id": "salary",
       "word": "salary",
       "steps": [
-        "English salary (late 1200s): pay or compensation.",
-        "Anglo-French salarie / Old French salaire: wages.",
-        "Latin salarium: an allowance or stipend.",
-        "Latin sal: salt. The often-repeated “soldiers paid in salt” story is not certain."
+        "Middle English salarie: compensation or pay.",
+        "Anglo-Norman salary word from Latin salarium: an allowance or stipend.",
+        "Latin salarium was probably linked to salarius, “of salt.”",
+        "Latin sal meant “salt”; the old soldiers-paid-in-salt story is not certain."
       ],
       "note": "The familiar salt story is only a possible explanation of the Roman allowance.",
       "sources": [
         {
-          "title": "Etymonline: salary",
-          "url": "https://www.etymonline.com/word/salary"
+          "title": "American Heritage Dictionary: salary",
+          "url": "https://www.ahdictionary.com/word/search.html?q=SALARY",
+          "evidence": "Middle English salarie … Anglo-Norman … Latin salārium"
         }
       ]
     },
@@ -986,16 +1853,17 @@
       "id": "candidate",
       "word": "candidate",
       "steps": [
-        "English candidate (around 1600): a person seeking office.",
-        "Latin candidatus: one aspiring to office, literally white-robed.",
-        "Latin toga candida: a bright white toga worn by office-seekers.",
-        "Latin candidus: shining or white."
+        "English candidate: a person seeking office.",
+        "Latin candidatus meant a person clothed in white.",
+        "Roman office-seekers wore bright white togas.",
+        "Latin candidus meant “white.”"
       ],
       "note": "The modern political sense kept the clothing metaphor.",
       "sources": [
         {
-          "title": "Etymonline: candidate",
-          "url": "https://www.etymonline.com/word/candidate"
+          "title": "American Heritage Dictionary: candidate",
+          "url": "https://www.ahdictionary.com/word/search.html?q=CANDIDATE",
+          "evidence": "candidatus, clothed in white"
         }
       ]
     },
@@ -1003,16 +1871,17 @@
       "id": "window",
       "word": "window",
       "steps": [
-        "English window (around 1200): an opening for air or light.",
-        "Old Norse vindauga: “wind eye.”",
-        "vindr: wind + auga: eye.",
-        "It displaced Old English eagþyrl, “eye-hole.”"
+        "Middle English windowe came from Old Norse vindauga.",
+        "Old Norse vindauga meant “wind-eye.”",
+        "vindr meant “wind”; auga meant “eye.”",
+        "The old compound described an opening for air or light."
       ],
       "note": "It first referred to an unglazed opening, often in a roof.",
       "sources": [
         {
-          "title": "Etymonline: window",
-          "url": "https://www.etymonline.com/word/window"
+          "title": "American Heritage Dictionary: window",
+          "url": "https://www.ahdictionary.com/word/search.html?q=WINDOW",
+          "evidence": "Middle English windowe … Old Norse vindauga"
         }
       ]
     },
@@ -1020,16 +1889,17 @@
       "id": "muscle",
       "word": "muscle",
       "steps": [
-        "English muscle (late 1300s): a body muscle.",
-        "Latin musculus: muscle, literally “little mouse.”",
-        "Latin mus: mouse.",
-        "The name followed a perceived resemblance in shape or movement."
+        "English muscle came through French from Latin musculus.",
+        "Latin musculus meant “muscle” and also “little mouse.”",
+        "Latin mus meant “mouse.”",
+        "The small-mouse image came from the shape of a flexing muscle."
       ],
       "note": "Greek mys also meant both mouse and muscle.",
       "sources": [
         {
-          "title": "Etymonline: muscle",
-          "url": "https://www.etymonline.com/word/muscle"
+          "title": "American Heritage Dictionary: muscle",
+          "url": "https://www.ahdictionary.com/word/search.html?q=MUSCLE",
+          "evidence": "Latin musculus … little mouse"
         }
       ]
     },
@@ -1037,16 +1907,17 @@
       "id": "clue",
       "word": "clue",
       "steps": [
-        "English clue (1590s): a guide through a difficult case.",
-        "Earlier English clew: a ball of thread or yarn.",
-        "Ariadne gives Theseus a thread to find his way through the Labyrinth.",
-        "The guide-thread becomes a figurative guide."
+        "The word clue was once spelled clew.",
+        "A clew was a ball of thread or yarn.",
+        "Ariadne used a thread as a guide through the Cretan labyrinth.",
+        "The guide-thread sense became a figurative hint."
       ],
       "note": "The spelling clue is linked to the older clew.",
       "sources": [
         {
-          "title": "Etymonline: clue",
-          "url": "https://www.etymonline.com/word/clew"
+          "title": "American Heritage Dictionary: clue",
+          "url": "https://www.ahdictionary.com/word/search.html?q=CLUE",
+          "evidence": "ball of thread as a guide through the Cretan labyrinth"
         }
       ]
     },
@@ -1054,16 +1925,17 @@
       "id": "nice",
       "word": "nice",
       "steps": [
-        "English nice (late 1200s): foolish or ignorant.",
-        "Old French nice: foolish, weak, or simple.",
-        "Latin nescius: unaware, literally “not knowing.”",
-        "By stages, senses included precise and then agreeable."
+        "Middle English nice first meant foolish or ignorant.",
+        "It came through Old French from Latin nescius.",
+        "Latin nescius meant “not knowing.”",
+        "Later senses included exact or careful, then pleasant."
       ],
       "note": "The path from “ignorant” to “pleasant” took centuries.",
       "sources": [
         {
-          "title": "Etymonline: nice",
-          "url": "https://www.etymonline.com/word/nice"
+          "title": "American Heritage Dictionary: nice",
+          "url": "https://www.ahdictionary.com/word/search.html?q=NICE",
+          "evidence": "Middle English, foolish … Old French … Latin nescius"
         }
       ]
     }
@@ -1089,10 +1961,12 @@
       ],
       "sources": [
         {
-          "title": "Crain and Steedman, On not being led up the garden path",
-          "url": "https://doi.org/10.1016/S0079-7421(08)60154-0"
+          "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
+          "url": "https://ptabdata.blob.core.windows.net/files/2020/IPR2020-00765/v28_Google%20Exhibit%201029%20-%20Manning%20Schutze%20-%20Foundations%20of%20Statistical%20Natural%20Language%20Processing.pdf#page=138",
+          "evidence": "prepositional-phrase attachment ambiguity"
         }
-      ]
+      ],
+      "authoredByRoom": false
     },
     {
       "id": "old-men",
@@ -1114,10 +1988,12 @@
       ],
       "sources": [
         {
-          "title": "Pinker, The Language Instinct",
-          "url": "https://books.google.com/books?id=04SFAgAAQBAJ"
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "a word or phrase enjoying multiple meanings"
         }
-      ]
+      ],
+      "authoredByRoom": true
     },
     {
       "id": "visiting-relatives",
@@ -1127,22 +2003,24 @@
         {
           "id": "activity",
           "label": "Visiting is an activity",
-          "structure": "[[Visiting relatives] can be boring]",
+          "structure": "[ACTIVITY [visiting relatives]]",
           "meaning": "The activity of visiting relatives can be boring."
         },
         {
           "id": "visitors",
           "label": "Relatives are visiting",
-          "structure": "[Visiting [relatives]]",
-          "meaning": "Relatives who come to visit can be boring."
+          "structure": "[VISITORS [visiting relatives]]",
+          "meaning": "Relatives who are visiting can be boring."
         }
       ],
       "sources": [
         {
-          "title": "Pinker, The Language Instinct",
-          "url": "https://books.google.com/books?id=04SFAgAAQBAJ"
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "a word or phrase enjoying multiple meanings"
         }
-      ]
+      ],
+      "authoredByRoom": true
     },
     {
       "id": "duck",
@@ -1164,10 +2042,12 @@
       ],
       "sources": [
         {
-          "title": "Pinker, The Language Instinct",
-          "url": "https://books.google.com/books?id=04SFAgAAQBAJ"
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "a word or phrase enjoying multiple meanings"
         }
-      ]
+      ],
+      "authoredByRoom": true
     },
     {
       "id": "every-book",
@@ -1175,49 +2055,53 @@
       "sentence": "Every student read a book.",
       "readings": [
         {
-          "id": "same-book",
-          "label": "One shared book",
-          "structure": "every student > a book",
-          "meaning": "There is one book that every student read."
+          "id": "different-books",
+          "label": "Possibly different books",
+          "structure": "[Every student] > [a book]",
+          "meaning": "For each student, there is some book they read; the book may differ."
         },
         {
-          "id": "own-book",
-          "label": "Possibly different books",
-          "structure": "a book > every student",
-          "meaning": "Each student read a book, and the books may differ."
+          "id": "shared-book",
+          "label": "One shared book",
+          "structure": "[a book] > [Every student]",
+          "meaning": "There is one book that every student read."
         }
       ],
       "sources": [
         {
-          "title": "Stanford Encyclopedia of Philosophy: Events",
-          "url": "https://plato.stanford.edu/entries/events/"
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "scope, movement or binding"
         }
-      ]
+      ],
+      "authoredByRoom": true
     },
     {
-      "id": "three-courses",
+      "id": "student-book-scope",
       "category": "scope",
       "sentence": "A student read every book.",
       "readings": [
         {
           "id": "some-student",
           "label": "One student",
-          "structure": "a student > every book",
+          "structure": "[A student] > [every book]",
           "meaning": "One particular student read all the books."
         },
         {
           "id": "each-book",
           "label": "A student for each book",
-          "structure": "every book > a student",
+          "structure": "[Every book] > [a student]",
           "meaning": "For each book, some student read it; the student may differ."
         }
       ],
       "sources": [
         {
-          "title": "Stanford Encyclopedia of Philosophy: Events",
-          "url": "https://plato.stanford.edu/entries/events/"
+          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ambiguity/",
+          "evidence": "scope, movement or binding"
         }
-      ]
+      ],
+      "authoredByRoom": true
     },
     {
       "id": "horse",
@@ -1225,49 +2109,53 @@
       "sentence": "The horse raced past the barn fell.",
       "readings": [
         {
-      "id": "initial-guess",
-      "label": "First guess (before “fell”)",
-      "structure": "[The horse] [raced past the barn …]",
-      "meaning": "At first this looks like a complete statement about a horse racing past a barn; “fell” forces a reread."
+          "id": "initial-guess",
+          "label": "First guess (before “fell”)",
+          "structure": "[The horse] [raced past the barn …]",
+          "meaning": "At first this looks like a complete statement about a horse racing past a barn; “fell” forces a reread."
         },
         {
-      "id": "reanalysis",
-      "label": "Reread after “fell”",
-      "structure": "[The horse [raced past the barn]] [fell]",
-      "meaning": "The horse that was raced past the barn fell."
+          "id": "reanalysis",
+          "label": "Reread after “fell”",
+          "structure": "[The horse [raced past the barn]] [fell]",
+          "meaning": "The horse that was raced past the barn fell."
         }
       ],
       "sources": [
         {
-          "title": "Bever, The cognitive basis for linguistic structures",
-          "url": "https://doi.org/10.1016/S0079-7421(08)60146-1"
+          "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
+          "url": "https://ptabdata.blob.core.windows.net/files/2020/IPR2020-00765/v28_Google%20Exhibit%201029%20-%20Manning%20Schutze%20-%20Foundations%20of%20Statistical%20Natural%20Language%20Processing.pdf#page=138",
+          "evidence": "The horse raced past the barn fell"
         }
-      ]
+      ],
+      "authoredByRoom": false
     },
     {
-      "id": "while-dressed",
+      "id": "old-man-boats",
       "category": "garden path",
-      "sentence": "While Anna dressed the baby played in the crib.",
+      "sentence": "The old man the boats.",
       "readings": [
         {
-      "id": "initial-guess",
-      "label": "First guess (before “played”)",
-      "structure": "[While [Anna dressed the baby …]]",
-      "meaning": "At first, “the baby” can look like the object of “dressed”; “played” forces a reread."
+          "id": "old-person",
+          "label": "Aged person (the tempting start)",
+          "structure": "[[The old man] …]",
+          "meaning": "A single older man is beginning to be described, but the rest does not fit this parse."
         },
         {
-      "id": "reanalysis",
-      "label": "Reread after “played”",
-      "structure": "[While [Anna dressed]] [the baby played in the crib]",
-      "meaning": "Anna was getting dressed while the baby played in the crib."
+          "id": "old-people",
+          "label": "Older people operate boats",
+          "structure": "[[The old] [man the boats]]",
+          "meaning": "Old is a noun for older people; man is a verb meaning “staff” or “operate.”"
         }
       ],
       "sources": [
         {
-          "title": "Bever, The cognitive basis for linguistic structures",
-          "url": "https://doi.org/10.1016/S0079-7421(08)60146-1"
+          "title": "Sharon Goldwater, Human Parsing lecture, University of Edinburgh, p. 8",
+          "url": "https://homepages.inf.ed.ac.uk/sgwater/teaching/lsa2015/lectures/day5-nup.pdf#page=8",
+          "evidence": "the old man the boats"
         }
-      ]
+      ],
+      "authoredByRoom": true
     }
   ]
 }

@@ -12,9 +12,18 @@ const content = JSON.parse(fs.readFileSync(path.join(__dirname, '../../webui/sta
 test('today selection uses local calendar dates, changes daily, and wraps only at list end', () => {
   const days = Array.from({ length: content.items.length + 1 }, (_, day) => Daily.pickForDate(content.items, '2026-01-' + String(day + 1).padStart(2, '0')));
   assert.notStrictEqual(days[0].id, days[1].id);
+  assert.strictEqual(new Set(Array.from({ length: 21 }, (_, day) => Daily.pickForDate(content.items, new Date(2026, 0, day + 1)).id)).size, 21);
   assert.strictEqual(days[content.items.length].id, days[0].id);
   assert.strictEqual(Daily.pickForDate([], '2026-01-01'), null);
   assert.strictEqual(Daily.localDateKey(new Date(2026, 10, 30, 23, 59)), '2026-11-30');
+});
+
+test('the first 21 daily items have distinct titles and rotate activity kinds', () => {
+  const first = content.items.slice(0, 21);
+  assert.strictEqual(new Set(first.map((item) => item.title)).size, 21);
+  first.forEach((item, index) => {
+    if (index) assert.notStrictEqual(item.kind, first[index - 1].kind, item.id);
+  });
 });
 
 test('each published content row has a traceable source', () => {
@@ -24,7 +33,27 @@ test('each published content row has a traceable source', () => {
     assert.ok(Array.isArray(row.sources) && row.sources.length, row.id || row.word || row.language);
     row.sources.forEach((source) => {
       assert.ok(source.title && /^https:\/\//.test(source.url), row.id || row.word || row.language);
+      assert.ok(source.evidence, row.id || row.word || row.language);
     });
+  });
+});
+
+test('every daily setting points to a real target in its toy', () => {
+  const puzzles = new Map(content.puzzles.map((puzzle) => [puzzle.id, puzzle]));
+  const histories = new Set(content.histories.map((history) => history.id));
+  const sentences = new Set(content.ambiguities.map((sentence) => sentence.id));
+  const words = new Set(['bite', 'meet', 'meat', 'mate', 'out', 'boot', 'boat']);
+  content.items.forEach((item) => {
+    const setting = item.setting || {};
+    if (item.toy === 'morphology-puzzle') {
+      const target = puzzles.get(setting.puzzle)?.targets[setting.target];
+      assert.ok(target, item.id);
+      assert.strictEqual(item.prompt, target.prompt, item.id + ': today prompt must match selected target');
+    }
+    if (item.toy === 'word-history') assert.ok(histories.has(setting.history), item.id);
+    if (item.toy === 'two-readings') assert.ok(sentences.has(setting.sentence), item.id);
+    if (item.toy === 'vowel-shift') assert.ok(words.has(setting.word), item.id);
+    if (item.toy === 'vowel-field') assert.ok(Number.isFinite(setting.f1) && Number.isFinite(setting.f2), item.id);
   });
 });
 
@@ -32,14 +61,31 @@ test('each morphology target has exactly one solution among every slot combinati
   assert.strictEqual(content.puzzles.length, 4);
   assert.deepStrictEqual(new Set(content.puzzles.map((puzzle) => puzzle.language)).size, 4);
   content.puzzles.forEach((puzzle) => {
+    assert.ok(puzzle.rows.length >= 7 && puzzle.rows.length <= 10, puzzle.id + ': 7–10 data rows');
+    assert.ok(puzzle.targets.length >= 4 && puzzle.targets.length <= 5, puzzle.id + ': 4–5 targets');
+    assert.ok(puzzle.slots.length >= 3, puzzle.id + ': use three visible pieces');
     const allChoices = Puzzle.combinations(puzzle.slots);
     assert.ok(allChoices.length > 1, puzzle.id);
     puzzle.targets.forEach((target) => {
       const found = Puzzle.solutions(puzzle, target);
       assert.strictEqual(found.length, 1, puzzle.id + ': ' + target.prompt);
-      assert.deepStrictEqual(found[0], target.answer);
+      assert.deepStrictEqual(Puzzle.featuresFor(puzzle, found[0]), target.features);
+      assert.ok(!target.answer, puzzle.id + ': target must be described by data features');
+    });
+    const attested = new Set(puzzle.rows.flatMap((row) => row.pieces || []));
+    puzzle.slots.forEach((slot) => slot.options.forEach((option) => assert.ok(attested.has(option.form), puzzle.id + ': unattested piece ' + option.form)));
+    puzzle.rows.forEach((row) => {
+      assert.deepStrictEqual(Puzzle.featuresFor(puzzle, row.pieces), row.features, puzzle.id + ': row features must follow its pieces');
+    });
+    puzzle.targets.forEach((target) => {
+      const targetWord = Puzzle.buildWord(puzzle, Puzzle.solutions(puzzle, target)[0], target);
+      assert.ok(!puzzle.rows.some((row) => row.word.replaceAll('-', '') === targetWord.replaceAll('-', '') || row.gloss === target.prompt), puzzle.id + ': target already appears in data rows');
     });
   });
+});
+
+test('the b/p experiment appears once in the daily list', () => {
+  assert.strictEqual(content.items.filter((item) => item.toy === 'bp-lab').length, 1);
 });
 
 test('word histories have three to five sourced steps', () => {
@@ -54,6 +100,7 @@ test('two-reading examples cover attachment, lexical, scope, and garden paths', 
   const categories = new Set(content.ambiguities.map((sentence) => sentence.category.toLowerCase()));
   ['attachment', 'lexical', 'scope', 'garden path'].forEach((category) => assert.ok(categories.has(category), category));
   content.ambiguities.forEach((sentence) => assert.ok(Sentence.hasTwoReadings(sentence), sentence.id));
+  assert.deepStrictEqual(Sentence.parseBrackets('[I saw [the man]]'), [{ children: ['I', 'saw', { children: ['the', 'man'] }] }]);
 });
 
 test('vowel mapping is logarithmic and nearest labels find the reference vowel', () => {
