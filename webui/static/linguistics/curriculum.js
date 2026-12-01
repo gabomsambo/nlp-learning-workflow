@@ -64,7 +64,7 @@ function renderAreas(host, areas) {
 
     const chapter = document.createElement('p');
     chapter.className = 'ling-area-resource';
-    chapter.append('Free chapter: ', linkFor(area.chapter));
+    chapter.append(`${area.chapter.kind || 'Free chapter'}: `, linkFor(area.chapter));
     article.append(chapter);
 
     const paperList = document.createElement('ul');
@@ -77,6 +77,10 @@ function renderAreas(host, areas) {
       difficulty.className = `ling-difficulty is-${paper.difficulty}`;
       difficulty.textContent = paper.difficulty;
       li.append(' ', difficulty);
+      const license = document.createElement('span');
+      license.className = 'ling-paper-license';
+      license.textContent = `${paper.status === 'not checked' ? 'not checked · ' : ''}${paper.license}${paper.licenseText ? ` · ${paper.licenseText}` : ''}`;
+      li.append(' ', license);
       paperList.append(li);
     });
     article.append(paperList);
@@ -100,10 +104,19 @@ function renderPath(host, weeks) {
     const item = weeks[selected - 1];
     core.writeWeek(storage, selected, weeks.length);
     title.textContent = `Week ${selected} · ${item.areaTitle}`;
-    theme.textContent = `Theme language: ${item.theme}`;
+    theme.replaceChildren();
+    theme.hidden = !item.theme && !(item.themeIdea || []).length;
+    if (item.theme) theme.textContent = `Theme language: ${item.theme}`;
+    else if (item.themeIdea && item.themeIdea.length) {
+      theme.append('Theme idea: ');
+      item.themeIdea.forEach((idea, index) => {
+        if (index) theme.append(' · ');
+        theme.append(linkFor(idea, idea.label.replace(/^Theme idea: /, '')));
+      });
+    }
     status.textContent = `Where to start today: week ${selected} of ${weeks.length}. Skip to any week.`;
     activities.replaceChildren();
-    [['Hear it', item.hear], ['Crack its grammar', item.grammar], ["Meet a word’s history", item.history], ['Read a page', item.read]].forEach(([label, activity]) => {
+    [['Hear it', item.hear], ['Crack its grammar', item.grammar], ["Meet a word’s history", item.history], ['Try it', item.activity], ['Read a page', item.read]].forEach(([label, activity]) => {
       if (!activity) return;
       const li = document.createElement('li');
       const strong = document.createElement('strong');

@@ -22,17 +22,6 @@
   }
   function buildWord(puzzle, choice, target) {
     var tokens = (puzzle.slots || []).map(function (slot, i) { return form(choice[i]); });
-    if (puzzle.id === 'latin-aqua') {
-      if (tokens.some(function (token) { return !token; })) return '';
-      var features = featuresFor(puzzle, choice);
-      var endings = {
-        'nom:sg': 'a', 'gen:sg': 'ae', 'dat:sg': 'ae', 'acc:sg': 'am', 'abl:sg': 'a',
-        'nom:pl': 'ae', 'gen:pl': 'arum', 'dat:pl': 'is', 'acc:pl': 'as', 'abl:pl': 'is',
-        'voc:sg': 'a', 'voc:pl': 'ae'
-      };
-      var ending = endings[String(features.case) + ':' + String(features.number)];
-      return ending ? 'aqu' + ending : '';
-    }
     if (puzzle.id === 'turkish-plural' && tokens[0] && tokens[1]) {
       var plural = tokens[1] === '∅' ? '' : tokens[1].slice(1);
       var word = tokens[0] + plural;

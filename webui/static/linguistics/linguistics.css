@@ -102,6 +102,7 @@
 .ling-area-links li + li, .ling-area-papers li + li { margin-top: 4px; }
 .ling-area-resource { margin: 10px 0 6px; color: var(--muted); font-size: var(--fs-caption); }
 .ling-difficulty { margin-left: 4px; text-transform: capitalize; }
+.ling-paper-license { color: var(--muted); font: 500 11px/1.5 var(--font-ui); white-space: normal; overflow-wrap: anywhere; }
 .ling-area a:focus-visible, .ling-path a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 @media (max-width: 859px) { .ling-grid { grid-template-columns: minmax(0,1fr); } .ling-vowel-play { grid-template-columns: minmax(0,1.3fr) minmax(130px,.7fr); } }
 @media (max-width: 859px) { .ling-areas { grid-template-columns: repeat(2, minmax(0,1fr)); } .ling-week-nav { grid-template-columns: repeat(6,minmax(0,1fr)); } }

@@ -56,18 +56,30 @@ test('the twelve area cards use the agreed order and have one sourced reading', 
     assert.ok(['open', 'link only'].includes(area.license), area.id);
     area.papers.forEach((item) => {
       assert.ok(item.title && /^https?:/.test(item.url) && item.evidence && item.location, area.id);
+      assert.ok(['checked', 'not checked'].includes(item.status), area.id + ': evidence status');
+      if (item.status === 'not checked') assert.strictEqual(item.evidence, 'not checked', area.id + ': unverified paper has no summary');
+      if (item.license === 'open') assert.ok(item.licenseText, area.id + ': open tag must name the observed licence');
       assert.ok(['easy', 'moderate', 'hard'].includes(item.difficulty), area.id);
     });
   });
+  const chapterUrls = content.areas.map((area) => area.chapter.url);
+  assert.strictEqual(new Set(chapterUrls).size, chapterUrls.length, 'each area has a distinct chapter URL');
 });
 
 test('the twelve-week path follows the area order and can be skipped freely', () => {
   assert.strictEqual(content.path.length, 12);
   assert.deepStrictEqual(content.path.map((week) => week.area), content.areas.map((area) => area.id));
+  const areas = new Map(content.areas.map((area) => [area.id, area]));
   content.path.forEach((week, index) => {
     assert.strictEqual(week.week, index + 1);
-    assert.ok(week.theme && week.hear && week.grammar && week.history && week.read, 'week ' + week.week);
-    [week.hear, week.grammar, week.history, week.read].forEach((item) => assert.ok(item.label && item.href, 'week ' + week.week));
+    assert.ok(week.theme || (week.themeIdea && week.themeIdea.length), 'week ' + week.week + ': theme or sourced theme idea');
+    assert.ok(week.activity || week.read || week.hear || week.grammar || week.history, 'week ' + week.week + ': sourced activity');
+    const areaToyHrefs = new Set(areas.get(week.area).toys.map((toy) => toy.href));
+    [week.activity, week.hear, week.grammar, week.history, week.read].filter(Boolean).forEach((item) => {
+      assert.ok(item.label && item.href, 'week ' + week.week);
+      if (item.href.startsWith('#toy-')) assert.ok(areaToyHrefs.has(item.href), 'week ' + week.week + ': path activity must use a toy listed in its area');
+    });
+    (week.themeIdea || []).forEach((idea) => assert.ok(idea.label && /^https:\/\//.test(idea.href), 'week ' + week.week + ': theme idea source'));
   });
 });
 
@@ -109,7 +121,7 @@ test('each morphology target has exactly one solution among every slot combinati
   content.puzzles.forEach((puzzle) => {
     assert.ok(puzzle.rows.length >= 7 && puzzle.rows.length <= 10, puzzle.id + ': 7–10 data rows');
     assert.ok(puzzle.targets.length >= 3 && puzzle.targets.length <= 5, puzzle.id + ': 3–5 targets');
-    assert.ok(puzzle.slots.length >= 3, puzzle.id + ': use three visible pieces');
+    assert.ok(puzzle.slots.length >= (puzzle.id === 'latin-aqua' ? 2 : 3), puzzle.id + ': show the paradigm pieces');
     const allChoices = Puzzle.combinations(puzzle.slots);
     assert.ok(allChoices.length > 1, puzzle.id);
     puzzle.slots.forEach((slot) => {
@@ -139,17 +151,22 @@ test('each morphology target has exactly one solution among every slot combinati
   });
 });
 
-test('Latin aqua forms stay aligned with the opened declension table', () => {
+test('Latin two-noun forms are built from the opened paradigms and row-attested endings', () => {
   const puzzle = content.puzzles.find((item) => item.id === 'latin-aqua');
-  const sourceUrl = 'https://latindictionary.wikidot.com/noun:aqua';
+  const aquaUrl = 'https://latindictionary.wikidot.com/noun:aqua';
+  const puellaUrl = 'https://latindictionary.wikidot.com/noun:puella';
   assert.ok(puzzle);
-  assert.strictEqual(puzzle.sources[0].url, sourceUrl);
-  const forms = new Set([
-    ...puzzle.rows.map((row) => row.word.toLocaleLowerCase()),
-    ...puzzle.targets.map((target) => target.answer)
+  assert.deepStrictEqual(new Set(puzzle.sources.map((source) => source.url)), new Set([aquaUrl, puellaUrl]));
+  assert.deepStrictEqual(puzzle.slots.map((slot) => slot.options.map((option) => option.form)), [
+    ['aqu', 'puell'], ['a', 'ae', 'am', 'arum', 'is', 'as']
   ]);
-  ['aqua', 'aquae', 'aquam', 'aquarum', 'aquas', 'aquis'].forEach((form) => assert.ok(forms.has(form), form));
-  puzzle.rows.forEach((row) => row.sources.forEach((source) => assert.strictEqual(source.url, sourceUrl)));
+  const endings = new Set(puzzle.rows.map((row) => row.pieces[1]));
+  ['a', 'ae', 'am', 'arum', 'is', 'as'].forEach((ending) => assert.ok(endings.has(ending), ending));
+  const puellaRows = puzzle.rows.filter((row) => row.pieces[0] === 'puell');
+  assert.ok(puellaRows.length > 0);
+  puellaRows.forEach((row) => row.sources.forEach((source) => assert.strictEqual(source.url, puellaUrl)));
+  puzzle.targets.forEach((target) => target.sources.forEach((source) => assert.strictEqual(source.url, puellaUrl)));
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '../../webui/static/linguistics/puzzle-core.js'), 'utf8'), /latin-aqua|aquarum/);
 });
 
 test('the b/p experiment appears once in the daily list', () => {
