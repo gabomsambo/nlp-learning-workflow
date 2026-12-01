@@ -4,6 +4,7 @@ import { mountShift } from './shift.js';
 import { mountPuzzles } from './puzzles.js';
 import { mountSentences } from './sentences.js';
 import { mountHistory } from './history.js';
+import { mountCurriculum } from './curriculum.js';
 const dailyCore=window.LinguisticsDailyCore;
 const dataNode=document.getElementById('linguistics-data');
 const room=document.getElementById('linguistics-room');
@@ -32,6 +33,7 @@ async function start(){
  mountPuzzles(document.querySelector('[data-puzzles]'),data,active.toy==='morphology-puzzle'?active.setting:null);
  mountHistory(document.querySelector('[data-history-toy]'),data,active.toy==='word-history'?active.setting:null);
  mountSentences(document.querySelector('[data-sentences]'),data,active.toy==='two-readings'?active.setting:null);
+ mountCurriculum(data);
  document.querySelectorAll('.ling-kind-count').forEach(el=>{el.textContent=String(data.items.filter(item=>item.kind===el.dataset.kind).length);});
 }
 start();

@@ -7,6 +7,7 @@ const Sound = require('../../webui/static/linguistics/sound-core.js');
 const Bapa = require('../../webui/static/linguistics/bapa-core.js');
 const Puzzle = require('../../webui/static/linguistics/puzzle-core.js');
 const Sentence = require('../../webui/static/linguistics/sentence-core.js');
+const Curriculum = require('../../webui/static/linguistics/curriculum-core.js');
 const content = JSON.parse(fs.readFileSync(path.join(__dirname, '../../webui/static/linguistics/content.json'), 'utf8'));
 
 test('today selection uses local calendar dates, changes daily, and wraps only at list end', () => {
@@ -38,6 +39,48 @@ test('each published content row has a traceable source', () => {
       assert.ok(source.evidence, row.id || row.word || row.language);
     });
   });
+});
+
+test('the twelve area cards use the agreed order and have one sourced reading', () => {
+  assert.deepStrictEqual(content.areas.map((area) => area.id), [
+    'morphology', 'phonetics', 'phonology', 'historical', 'syntax', 'semantics',
+    'pragmatics', 'typology', 'sociolinguistics', 'psycholinguistics',
+    'writing-systems', 'computational'
+  ]);
+  content.areas.forEach((area) => {
+    assert.ok(area.title && area.question && area.hand, area.id);
+    assert.ok(Array.isArray(area.toys) && area.toys.length <= 3, area.id);
+    area.toys.forEach((item) => assert.ok(item.label && item.href, area.id));
+    assert.ok(area.chapter && area.chapter.title && /^https?:/.test(area.chapter.url), area.id);
+    assert.ok(Array.isArray(area.papers) && area.papers.length >= 1 && area.papers.length <= 2, area.id);
+    assert.ok(['open', 'link only'].includes(area.license), area.id);
+    area.papers.forEach((item) => {
+      assert.ok(item.title && /^https?:/.test(item.url) && item.evidence && item.location, area.id);
+      assert.ok(['easy', 'moderate', 'hard'].includes(item.difficulty), area.id);
+    });
+  });
+});
+
+test('the twelve-week path follows the area order and can be skipped freely', () => {
+  assert.strictEqual(content.path.length, 12);
+  assert.deepStrictEqual(content.path.map((week) => week.area), content.areas.map((area) => area.id));
+  content.path.forEach((week, index) => {
+    assert.strictEqual(week.week, index + 1);
+    assert.ok(week.theme && week.hear && week.grammar && week.history && week.read, 'week ' + week.week);
+    [week.hear, week.grammar, week.history, week.read].forEach((item) => assert.ok(item.label && item.href, 'week ' + week.week));
+  });
+});
+
+test('week memory accepts a saved week, rejects bad values, and tolerates blocked storage', () => {
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value) };
+  assert.strictEqual(Curriculum.readWeek(storage, 12), 1);
+  assert.strictEqual(Curriculum.writeWeek(storage, 8, 12), true);
+  assert.strictEqual(Curriculum.readWeek(storage, 12), 8);
+  values.set(Curriculum.KEY, '99');
+  assert.strictEqual(Curriculum.readWeek(storage, 12), 1);
+  assert.strictEqual(Curriculum.writeWeek({ setItem() { throw new Error('blocked'); } }, 4, 12), false);
+  assert.strictEqual(Curriculum.readWeek({ getItem() { throw new Error('blocked'); } }, 12), 1);
 });
 
 test('every daily setting points to a real target in its toy', () => {
@@ -94,6 +137,19 @@ test('each morphology target has exactly one solution among every slot combinati
       if (puzzle.id === 'swahili-love') assert.strictEqual(row.label, 'Built from these prefixes', puzzle.id + ': rows must be labelled as prefix-built');
     });
   });
+});
+
+test('Latin aqua forms stay aligned with the opened declension table', () => {
+  const puzzle = content.puzzles.find((item) => item.id === 'latin-aqua');
+  const sourceUrl = 'https://latindictionary.wikidot.com/noun:aqua';
+  assert.ok(puzzle);
+  assert.strictEqual(puzzle.sources[0].url, sourceUrl);
+  const forms = new Set([
+    ...puzzle.rows.map((row) => row.word.toLocaleLowerCase()),
+    ...puzzle.targets.map((target) => target.answer)
+  ]);
+  ['aqua', 'aquae', 'aquam', 'aquarum', 'aquas', 'aquis'].forEach((form) => assert.ok(forms.has(form), form));
+  puzzle.rows.forEach((row) => row.sources.forEach((source) => assert.strictEqual(source.url, sourceUrl)));
 });
 
 test('the b/p experiment appears once in the daily list', () => {

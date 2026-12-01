@@ -1688,6 +1688,316 @@
           "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
         }
       ]
+    },
+    {
+      "id": "latin-aqua",
+      "language": "Latin",
+      "title": "The case of the missing case",
+      "phenomenon": "First-declension noun inflection",
+      "explanation": "Compare the case and number labels, then fill a gap in the paradigm.",
+      "rows": [
+        {
+          "word": "aquae",
+          "pieces": [
+            "aqu-",
+            "gen",
+            "sg"
+          ],
+          "gloss": "genitive singular",
+          "features": {
+            "stem": "aqua",
+            "case": "gen",
+            "number": "sg"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Genitive Aquae",
+              "location": "Declension table, Genitive row"
+            }
+          ]
+        },
+        {
+          "word": "aquae",
+          "pieces": [
+            "aqu-",
+            "dat",
+            "sg"
+          ],
+          "gloss": "dative singular",
+          "features": {
+            "stem": "aqua",
+            "case": "dat",
+            "number": "sg"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Dative Aquae",
+              "location": "Declension table, Dative row"
+            }
+          ]
+        },
+        {
+          "word": "aquam",
+          "pieces": [
+            "aqu-",
+            "acc",
+            "sg"
+          ],
+          "gloss": "accusative singular",
+          "features": {
+            "stem": "aqua",
+            "case": "acc",
+            "number": "sg"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Accusative Aquam",
+              "location": "Declension table, Accusative row"
+            }
+          ]
+        },
+        {
+          "word": "aquae",
+          "pieces": [
+            "aqu-",
+            "nom",
+            "pl"
+          ],
+          "gloss": "nominative plural",
+          "features": {
+            "stem": "aqua",
+            "case": "nom",
+            "number": "pl"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Nominative Aquae",
+              "location": "Declension table, Nominative row"
+            }
+          ]
+        },
+        {
+          "word": "aquis",
+          "pieces": [
+            "aqu-",
+            "dat",
+            "pl"
+          ],
+          "gloss": "dative plural",
+          "features": {
+            "stem": "aqua",
+            "case": "dat",
+            "number": "pl"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Dative Aquis",
+              "location": "Declension table, Dative row"
+            }
+          ]
+        },
+        {
+          "word": "aquis",
+          "pieces": [
+            "aqu-",
+            "abl",
+            "pl"
+          ],
+          "gloss": "ablative plural",
+          "features": {
+            "stem": "aqua",
+            "case": "abl",
+            "number": "pl"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Ablative Aquis",
+              "location": "Declension table, Ablative row"
+            }
+          ]
+        },
+        {
+          "word": "aquae",
+          "pieces": [
+            "aqu-",
+            "voc",
+            "pl"
+          ],
+          "gloss": "vocative plural",
+          "features": {
+            "stem": "aqua",
+            "case": "voc",
+            "number": "pl"
+          },
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Vocative Aquae",
+              "location": "Declension table, Vocative row"
+            }
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "label": "Stem",
+          "hint": "Every displayed form shares this stem.",
+          "options": [
+            {
+              "form": "aqu-",
+              "features": {
+                "stem": "aqua"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Case",
+          "hint": "Compare the case labels in the table.",
+          "options": [
+            {
+              "form": "nom",
+              "features": {
+                "case": "nom"
+              },
+              "label": "nominative"
+            },
+            {
+              "form": "gen",
+              "features": {
+                "case": "gen"
+              },
+              "label": "genitive"
+            },
+            {
+              "form": "dat",
+              "features": {
+                "case": "dat"
+              },
+              "label": "dative"
+            },
+            {
+              "form": "acc",
+              "features": {
+                "case": "acc"
+              },
+              "label": "accusative"
+            },
+            {
+              "form": "abl",
+              "features": {
+                "case": "abl"
+              },
+              "label": "ablative"
+            },
+            {
+              "form": "voc",
+              "features": {
+                "case": "voc"
+              },
+              "label": "vocative"
+            }
+          ]
+        },
+        {
+          "label": "Number",
+          "hint": "Choose singular or plural.",
+          "options": [
+            {
+              "form": "sg",
+              "features": {
+                "number": "sg"
+              },
+              "label": "singular"
+            },
+            {
+              "form": "pl",
+              "features": {
+                "number": "pl"
+              },
+              "label": "plural"
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "nominative-singular",
+          "prompt": "nominative singular",
+          "features": {
+            "stem": "aqua",
+            "case": "nom",
+            "number": "sg"
+          },
+          "answer": "aqua",
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Nominative Aqua Aquae",
+              "location": "Declension table, Nominative row"
+            }
+          ]
+        },
+        {
+          "id": "genitive-plural",
+          "prompt": "genitive plural",
+          "features": {
+            "stem": "aqua",
+            "case": "gen",
+            "number": "pl"
+          },
+          "answer": "aquarum",
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Genitive Aquae Aquarum",
+              "location": "Declension table, Genitive row"
+            }
+          ]
+        },
+        {
+          "id": "accusative-plural",
+          "prompt": "accusative plural",
+          "features": {
+            "stem": "aqua",
+            "case": "acc",
+            "number": "pl"
+          },
+          "answer": "aquas",
+          "sources": [
+            {
+              "title": "Aqua - The Latin Dictionary",
+              "url": "https://latindictionary.wikidot.com/noun:aqua",
+              "evidence": "Accusative Aquam Aquas",
+              "location": "Declension table, Accusative row"
+            }
+          ]
+        }
+      ],
+      "root": "aqu",
+      "sources": [
+        {
+          "title": "Aqua - The Latin Dictionary",
+          "url": "https://latindictionary.wikidot.com/noun:aqua",
+          "evidence": "“Water”",
+          "location": "Translation"
+        }
+      ]
     }
   ],
   "histories": [
@@ -2043,6 +2353,748 @@
         }
       ],
       "authoredByRoom": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "morphology",
+      "title": "Word building",
+      "question": "How many words can one word be?",
+      "hand": "Pick one long word and peel it into meaningful pieces.",
+      "toys": [
+        {
+          "label": "Swahili verb puzzle",
+          "href": "#toy-puzzles",
+          "puzzle": "swahili-love"
+        },
+        {
+          "label": "Turkish suffix puzzle",
+          "href": "#toy-puzzles",
+          "puzzle": "turkish-plural"
+        },
+        {
+          "label": "Latin case puzzle",
+          "href": "#toy-puzzles",
+          "puzzle": "latin-aqua"
+        }
+      ],
+      "chapter": {
+        "title": "Essentials of Linguistics — morphology",
+        "url": "https://open.umn.edu/opentextbooks/textbooks/essentials-of-linguistics",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "UniMorph 4.0: Universal Morphology",
+          "url": "https://aclanthology.org/2022.lrec-1.89/",
+          "difficulty": "moderate",
+          "license": "link only",
+          "evidence": "“© European Language Resources Association (ELRA), licensed under CC-BY-NC-4.0”",
+          "location": "PDF p. 1"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "phonetics",
+      "title": "Phonetics",
+      "question": "What is the smallest physical thing that can change a word?",
+      "hand": "Try the in-room sound toy and notice when voicing begins.",
+      "toys": [
+        {
+          "label": "Vowel field",
+          "href": "#toy-vowels"
+        },
+        {
+          "label": "B or P?",
+          "href": "#toy-bapa"
+        },
+        {
+          "label": "Vowel shift",
+          "href": "#toy-shift"
+        }
+      ],
+      "chapter": {
+        "title": "WALS chapter 1: Consonant Inventories",
+        "url": "https://wals.info/chapter/1",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "The story of [w]: An exercise in the phonetic explanation for sound patterns",
+          "url": "http://linguistics.berkeley.edu/~ohala/papers/story_of_w.pdf",
+          "difficulty": "easy",
+          "license": "link only",
+          "evidence": "Link to the paper only; the https URL times out.",
+          "location": "Paper pp. 577–599"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "phonology",
+      "title": "Phonology",
+      "question": "How can a sound pattern make a new word feel possible or impossible?",
+      "hand": "Sort a few endings by the sound you hear.",
+      "toys": [
+        {
+          "label": "B or P?",
+          "href": "#toy-bapa"
+        },
+        {
+          "label": "Vowel field",
+          "href": "#toy-vowels"
+        },
+        {
+          "label": "Sounds in context",
+          "href": "https://phoible.org/"
+        }
+      ],
+      "chapter": {
+        "title": "Essentials of Linguistics — phonology",
+        "url": "https://open.umn.edu/opentextbooks/textbooks/essentials-of-linguistics",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "Tonal placement in Tashlhiyt",
+          "url": "https://langsci-press.org/catalog/book/137",
+          "difficulty": "moderate",
+          "license": "open",
+          "evidence": "The book is published under Creative Commons Attribution 4.0.",
+          "location": "Copyright page"
+        }
+      ],
+      "license": "open"
+    },
+    {
+      "id": "historical",
+      "title": "History",
+      "question": "What can a repeating sound correspondence tell us about the past?",
+      "hand": "Line up related words and note a sound correspondence.",
+      "toys": [
+        {
+          "label": "Word histories",
+          "href": "#toy-history"
+        },
+        {
+          "label": "Vowel shift",
+          "href": "#toy-shift"
+        },
+        {
+          "label": "WALS feature map",
+          "href": "https://wals.info/"
+        }
+      ],
+      "chapter": {
+        "title": "On a law of Indo-European word order",
+        "url": "https://langsci-press.org/catalog/book/270",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "Language Trees and Zipping",
+          "url": "https://arxiv.org/abs/cond-mat/0108530",
+          "difficulty": "moderate",
+          "license": "link only",
+          "evidence": "The record is available on arXiv; the 2001 submission uses the assumed non-exclusive licence, not a Creative Commons licence.",
+          "location": "arXiv record"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "syntax",
+      "title": "Sentences",
+      "question": "How can one sentence sit inside another?",
+      "hand": "Write a sentence on paper; cut it into phrases, not individual words.",
+      "toys": [
+        {
+          "label": "One line, two readings",
+          "href": "#toy-sentences"
+        },
+        {
+          "label": "Japanese particle puzzle",
+          "href": "#toy-puzzles",
+          "puzzle": "japanese-particles"
+        },
+        {
+          "label": "Universal Dependencies",
+          "href": "https://universaldependencies.org/"
+        }
+      ],
+      "chapter": {
+        "title": "Essentials of Linguistics — syntax",
+        "url": "https://open.umn.edu/opentextbooks/textbooks/essentials-of-linguistics",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "Universal Dependencies v2: An Evergrowing Multilingual Treebank Collection",
+          "url": "https://aclanthology.org/2020.lrec-1.497/",
+          "difficulty": "moderate",
+          "license": "link only",
+          "evidence": "“© European Language Resources Association (ELRA), licensed under CC-BY-NC”",
+          "location": "PDF p. 1"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "semantics",
+      "title": "Meaning",
+      "question": "Can one sentence support two readings?",
+      "hand": "Sketch two small scenes for a sentence with a quantifier.",
+      "toys": [
+        {
+          "label": "One line, two readings",
+          "href": "#toy-sentences"
+        },
+        {
+          "label": "Universal Dependencies",
+          "href": "https://universaldependencies.org/"
+        },
+        {
+          "label": "CLICS colexification map",
+          "href": "https://clics.clld.org/"
+        }
+      ],
+      "chapter": {
+        "title": "Theories of Meaning",
+        "url": "https://plato.stanford.edu/entries/meaning/",
+        "license": "link only"
+      },
+      "papers": [
+        {
+          "title": "A large annotated corpus for learning natural language inference",
+          "url": "https://aclanthology.org/D15-1075/",
+          "difficulty": "easy",
+          "license": "open",
+          "evidence": "The paper presents sentence pairs labelled entailment, contradiction, or neutral.",
+          "location": "Abstract"
+        }
+      ],
+      "license": "open"
+    },
+    {
+      "id": "pragmatics",
+      "title": "Pragmatics",
+      "question": "How can context add an implied request to a literal question?",
+      "hand": "Write two possible interpretations of one ordinary sentence.",
+      "toys": [
+        {
+          "label": "One line, two readings",
+          "href": "#toy-sentences"
+        },
+        {
+          "label": "Implicature",
+          "href": "https://plato.stanford.edu/entries/implicature/"
+        },
+        {
+          "label": "Common ground",
+          "href": "https://plato.stanford.edu/entries/common-ground-pragmatics/"
+        }
+      ],
+      "chapter": {
+        "title": "Implicature",
+        "url": "https://plato.stanford.edu/entries/implicature/",
+        "license": "link only"
+      },
+      "papers": [
+        {
+          "title": "Are Natural Language Inference Models IMPPRESsive?",
+          "url": "https://aclanthology.org/2020.acl-main.768/",
+          "difficulty": "moderate",
+          "license": "link only",
+          "evidence": "The paper evaluates inference models on implicature and presupposition examples.",
+          "location": "Abstract"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "typology",
+      "title": "Typology",
+      "question": "Do all languages have subjects?",
+      "hand": "Pick two language features in WALS and look for a combination that surprises you.",
+      "toys": [
+        {
+          "label": "WALS feature map",
+          "href": "https://wals.info/"
+        },
+        {
+          "label": "Grambank",
+          "href": "https://grambank.clld.org/"
+        },
+        {
+          "label": "PHOIBLE inventories",
+          "href": "https://phoible.org/"
+        }
+      ],
+      "chapter": {
+        "title": "WALS chapter 1: Consonant Inventories",
+        "url": "https://wals.info/chapter/1",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "Grambank reveals the importance of genealogical constraints on linguistic diversity and highlights the impact of language loss",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115409/",
+          "difficulty": "moderate",
+          "license": "open",
+          "evidence": "The article is distributed under a Creative Commons Attribution License 4.0.",
+          "location": "Article licence statement"
+        }
+      ],
+      "license": "open"
+    },
+    {
+      "id": "sociolinguistics",
+      "title": "Sociolinguistics",
+      "question": "Why might the same person speak differently to different people?",
+      "hand": "Say the same sentence to two imagined audiences and mark what you change.",
+      "toys": [
+        {
+          "label": "B or P?",
+          "href": "#toy-bapa"
+        },
+        {
+          "label": "Speech Accent Archive",
+          "href": "https://accent.gmu.edu/"
+        },
+        {
+          "label": "PHOIBLE inventories",
+          "href": "https://phoible.org/"
+        }
+      ],
+      "chapter": {
+        "title": "Essentials of Linguistics — language variation and change",
+        "url": "https://open.umn.edu/opentextbooks/textbooks/essentials-of-linguistics",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "The Social Stratification of (r) in New York City Department Stores",
+          "url": "https://web.stanford.edu/class/linguist62n/labov001.pdf",
+          "difficulty": "easy",
+          "license": "link only",
+          "evidence": "The course PDF is a link to a copyrighted paper; do not re-host it.",
+          "location": "Paper"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "psycholinguistics",
+      "title": "Psycholinguistics",
+      "question": "How do you understand a sentence before it ends?",
+      "hand": "Read a sentence aloud and mark where you need to reread.",
+      "toys": [
+        {
+          "label": "One line, two readings",
+          "href": "#toy-sentences"
+        },
+        {
+          "label": "Vowel field",
+          "href": "#toy-vowels"
+        },
+        {
+          "label": "B or P?",
+          "href": "#toy-bapa"
+        }
+      ],
+      "chapter": {
+        "title": "Essentials of Linguistics — psycholinguistics and neurolinguistics (in progress)",
+        "url": "https://open.umn.edu/opentextbooks/textbooks/essentials-of-linguistics",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "Expectation-based syntactic comprehension",
+          "url": "https://www.mit.edu/~rplevy/papers/levy-2008-cognition.pdf",
+          "difficulty": "moderate",
+          "license": "link only",
+          "evidence": "The paper links probabilistic expectations in parsing with reading-time results.",
+          "location": "Abstract"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "writing-systems",
+      "title": "Writing systems",
+      "question": "What does a writing system count as a unit?",
+      "hand": "Write one word in two scripts and compare their parts.",
+      "toys": [
+        {
+          "label": "Unicode chapter 2",
+          "href": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-2/"
+        },
+        {
+          "label": "Hangul syllable puzzle",
+          "href": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-2/"
+        },
+        {
+          "label": "Japanese particles",
+          "href": "#toy-puzzles"
+        }
+      ],
+      "chapter": {
+        "title": "The Unicode Standard, chapter 2: General Structure",
+        "url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-2/",
+        "license": "open"
+      },
+      "papers": [
+        {
+          "title": "The Taxonomy of Writing Systems: How to Measure How Logographic a System Is",
+          "url": "https://aclanthology.org/2021.cl-3.16/",
+          "difficulty": "moderate",
+          "license": "link only",
+          "evidence": "The article PDF footer says CC BY-NC-ND 4.0; use this as a link and do not assume the Anthology footer overrides it.",
+          "location": "PDF licence footer"
+        }
+      ],
+      "license": "link only"
+    },
+    {
+      "id": "computational",
+      "title": "Computational linguistics",
+      "question": "What can a machine learn from raw text?",
+      "hand": "Mark where a tokenizer splits a sentence, then compare.",
+      "toys": [
+        {
+          "label": "Tokenizer paper: SLP3",
+          "href": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": "Universal Dependencies",
+          "href": "https://universaldependencies.org/"
+        },
+        {
+          "label": "UniMorph",
+          "href": "https://unimorph.github.io/"
+        }
+      ],
+      "chapter": {
+        "title": "Speech and Language Processing, chapter 2: Tokens",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/2.pdf",
+        "license": "link only"
+      },
+      "papers": [
+        {
+          "title": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "difficulty": "hard",
+          "license": "link only",
+          "evidence": "The arXiv record identifies the paper and its abstract; paper is not Creative Commons.",
+          "location": "arXiv record"
+        }
+      ],
+      "license": "link only"
+    }
+  ],
+  "path": [
+    {
+      "week": 1,
+      "area": "morphology",
+      "theme": "Swahili",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Build a Swahili verb",
+        "detail": "Swahili verb pieces",
+        "href": "#toy-puzzles",
+        "puzzle": "swahili-love"
+      },
+      "history": {
+        "label": "Meet the history of “salary”",
+        "href": "#toy-history",
+        "item": "salary"
+      },
+      "read": {
+        "label": "UniMorph 4.0: Universal Morphology",
+        "href": "https://aclanthology.org/2022.lrec-1.89/",
+        "hint": "Read the abstract and look at one table."
+      }
+    },
+    {
+      "week": 2,
+      "area": "phonetics",
+      "theme": "Hindi (aspiration) + !Xóõ (clicks)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-vowels",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Hear a sound contrast",
+        "detail": "Vowel field and b/p",
+        "href": "#toy-vowels"
+      },
+      "history": {
+        "label": "Meet the history of “candidate”",
+        "href": "#toy-history",
+        "item": "candidate"
+      },
+      "read": {
+        "label": "The story of [w]",
+        "href": "http://linguistics.berkeley.edu/~ohala/papers/story_of_w.pdf",
+        "hint": "The story of [w]"
+      }
+    },
+    {
+      "week": 3,
+      "area": "phonology",
+      "theme": "Tashlhiyt Berber",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-vowels",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Find a sound pattern",
+        "detail": "Listen for a sound in the room",
+        "href": "#toy-bapa"
+      },
+      "history": {
+        "label": "Meet the history of “window”",
+        "href": "#toy-history",
+        "item": "window"
+      },
+      "read": {
+        "label": "Tonal placement in Tashlhiyt",
+        "href": "https://langsci-press.org/catalog/book/137",
+        "hint": "Read the book description."
+      }
+    },
+    {
+      "week": 4,
+      "area": "historical",
+      "theme": "English (Old → Modern)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Trace a word through time",
+        "detail": "Word histories",
+        "href": "#toy-history"
+      },
+      "history": {
+        "label": "Meet the history of “window”",
+        "href": "#toy-history",
+        "item": "window"
+      },
+      "read": {
+        "label": "Language Trees and Zipping",
+        "href": "https://arxiv.org/abs/cond-mat/0108530",
+        "hint": "Read the abstract."
+      }
+    },
+    {
+      "week": 5,
+      "area": "syntax",
+      "theme": "Japanese (SOV, scrambling)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Bracket a sentence",
+        "detail": "One line, two readings",
+        "href": "#toy-sentences",
+        "puzzle": "japanese-particles"
+      },
+      "history": {
+        "label": "Meet the history of “muscle”",
+        "href": "#toy-history",
+        "item": "muscle"
+      },
+      "read": {
+        "label": "Universal Dependencies v2",
+        "href": "https://aclanthology.org/2020.lrec-1.497/",
+        "hint": "Read the introduction."
+      }
+    },
+    {
+      "week": 6,
+      "area": "semantics",
+      "theme": "Mandarin (classifiers, aspect)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Try a scope reading",
+        "detail": "One line, two readings",
+        "href": "#toy-sentences"
+      },
+      "history": {
+        "label": "Meet the history of “clue”",
+        "href": "#toy-history",
+        "item": "clue"
+      },
+      "read": {
+        "label": "Theories of Meaning",
+        "href": "https://plato.stanford.edu/entries/meaning/",
+        "hint": "Read the opening section."
+      }
+    },
+    {
+      "week": 7,
+      "area": "pragmatics",
+      "theme": "Javanese (speech levels)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Try an implied meaning",
+        "detail": "One line, two readings",
+        "href": "#toy-sentences"
+      },
+      "history": {
+        "label": "Meet the history of “nice”",
+        "href": "#toy-history",
+        "item": "nice"
+      },
+      "read": {
+        "label": "Implicature",
+        "href": "https://plato.stanford.edu/entries/implicature/",
+        "hint": "Read the opening section."
+      }
+    },
+    {
+      "week": 8,
+      "area": "typology",
+      "theme": "Basque (ergative)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Compare two features",
+        "detail": "WALS feature map",
+        "href": "https://wals.info/"
+      },
+      "history": {
+        "label": "Meet the history of “window”",
+        "href": "#toy-history",
+        "item": "window"
+      },
+      "read": {
+        "label": "Grambank reveals the importance of genealogical constraints",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115409/",
+        "hint": "Read the abstract."
+      }
+    },
+    {
+      "week": 9,
+      "area": "sociolinguistics",
+      "theme": "AAVE",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Notice a style shift",
+        "detail": "B or P?",
+        "href": "#toy-bapa"
+      },
+      "history": {
+        "label": "Meet the history of “salary”",
+        "href": "#toy-history",
+        "item": "salary"
+      },
+      "read": {
+        "label": "The Social Stratification of (r) in New York City Department Stores",
+        "href": "https://web.stanford.edu/class/linguist62n/labov001.pdf",
+        "hint": "Read the paper."
+      }
+    },
+    {
+      "week": 10,
+      "area": "psycholinguistics",
+      "theme": "German (verb-final)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Find the garden path",
+        "detail": "One line, two readings",
+        "href": "#toy-sentences"
+      },
+      "history": {
+        "label": "Meet the history of “candidate”",
+        "href": "#toy-history",
+        "item": "candidate"
+      },
+      "read": {
+        "label": "Expectation-based syntactic comprehension",
+        "href": "https://www.mit.edu/~rplevy/papers/levy-2008-cognition.pdf",
+        "hint": "Read the first section."
+      }
+    },
+    {
+      "week": 11,
+      "area": "writing-systems",
+      "theme": "Korean (Hangul) + Japanese",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Compare writing systems",
+        "detail": "Unicode chapter 2",
+        "href": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-2/"
+      },
+      "history": {
+        "label": "Meet the history of “clue”",
+        "href": "#toy-history",
+        "item": "clue"
+      },
+      "read": {
+        "label": "The Taxonomy of Writing Systems",
+        "href": "https://aclanthology.org/2021.cl-3.16/",
+        "hint": "Read the introduction and method."
+      }
+    },
+    {
+      "week": 12,
+      "area": "computational",
+      "theme": "Wolof (low-resource)",
+      "hear": {
+        "label": "Hear a sound in the room",
+        "href": "#toy-bapa",
+        "source": "Existing room toy; synthesized sound."
+      },
+      "grammar": {
+        "label": "Inspect a token boundary",
+        "detail": "SLP3 tokens",
+        "href": "https://web.stanford.edu/~jurafsky/slp3/2.pdf"
+      },
+      "history": {
+        "label": "Meet the history of “window”",
+        "href": "#toy-history",
+        "item": "window"
+      },
+      "read": {
+        "label": "Attention Is All You Need",
+        "href": "https://arxiv.org/abs/1706.03762",
+        "hint": "Read the abstract and figures."
+      }
     }
   ]
 }

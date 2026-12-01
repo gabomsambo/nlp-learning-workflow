@@ -76,6 +76,34 @@
 .ling-history-steps { list-style: none; margin: 0; padding: 0; counter-reset: history; }
 .ling-history-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; padding: 9px 0; border-top: 1px solid var(--border); }
 .ling-history-index { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--on-accent); background: var(--accent); font: 12px var(--font-mono); }
+.ling-path { margin-top: var(--space-6); padding: clamp(16px, 2.4vw, 24px); scroll-margin-top: 20px; }
+.ling-path > h2, .ling-areas-section > h2 { margin: 4px 0 8px; font: 700 clamp(1.35rem, 2.3vw, 1.8rem)/1.2 var(--font-read); }
+.ling-path-status, .ling-path-theme { color: var(--muted); }
+.ling-week-nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin: 14px 0; }
+.ling-week-button { min-width: 0; min-height: 44px; border: 1px solid var(--border); border-radius: var(--r-control); color: var(--text); background: var(--surface-2); font: 600 13px var(--font-mono); cursor: pointer; }
+.ling-week-button:hover, .ling-week-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.ling-week-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ling-path-card { border-top: 1px solid var(--border); padding-top: 12px; }
+.ling-path-card h3 { margin: 0; font: 700 var(--fs-ui)/1.4 var(--font-ui); }
+.ling-path-activities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; padding-left: 20px; }
+.ling-path-activities li { min-width: 0; }
+.ling-path-activities a, .ling-area a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.ling-path-note { color: var(--muted); font-size: var(--fs-caption); }
+.ling-areas-section { margin-top: var(--space-7); }
+.ling-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.ling-area { min-width: 0; padding: clamp(14px, 1.8vw, 20px); scroll-margin-top: 20px; }
+.ling-area-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ling-area-number { color: var(--accent); font: 600 12px var(--font-mono); }
+.ling-license, .ling-difficulty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 99px; padding: 2px 8px; color: var(--muted); font: 500 11px/1.5 var(--font-ui); white-space: nowrap; }
+.ling-area h3 { margin: 8px 0 4px; font: 700 clamp(1.08rem, 1.4vw, 1.3rem)/1.25 var(--font-read); }
+.ling-area-question { margin: 0 0 8px; color: var(--text); font-weight: 600; }
+.ling-area-hand { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-ui); }
+.ling-area-links, .ling-area-papers { margin: 8px 0; padding-left: 18px; font-size: var(--fs-caption); line-height: 1.5; }
+.ling-area-links li + li, .ling-area-papers li + li { margin-top: 4px; }
+.ling-area-resource { margin: 10px 0 6px; color: var(--muted); font-size: var(--fs-caption); }
+.ling-difficulty { margin-left: 4px; text-transform: capitalize; }
+.ling-area a:focus-visible, .ling-path a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 @media (max-width: 859px) { .ling-grid { grid-template-columns: minmax(0,1fr); } .ling-vowel-play { grid-template-columns: minmax(0,1.3fr) minmax(130px,.7fr); } }
-@media (max-width: 520px) { .ling-vowel-play { grid-template-columns: minmax(0,1fr); } .ling-vowel-field { height: 260px; } .ling-head { height: 220px; } .ling-shift { height: 230px; } .ling-words { grid-template-columns: minmax(0,1fr); } .ling-toc { gap: 5px; } .ling-toc a { padding-inline: 9px; font-size: 12px; } .tabbar span { font-size: 10px; } }
+@media (max-width: 859px) { .ling-areas { grid-template-columns: repeat(2, minmax(0,1fr)); } .ling-week-nav { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media (max-width: 520px) { .ling-vowel-play { grid-template-columns: minmax(0,1fr); } .ling-vowel-field { height: 260px; } .ling-head { height: 220px; } .ling-shift { height: 230px; } .ling-words { grid-template-columns: minmax(0,1fr); } .ling-toc { gap: 5px; } .ling-toc a { padding-inline: 9px; font-size: 12px; } .tabbar span { font-size: 10px; } .ling-areas, .ling-path-activities { grid-template-columns: minmax(0,1fr); } .ling-area { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .ling-room *, .ling-room *::before, .ling-room *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
