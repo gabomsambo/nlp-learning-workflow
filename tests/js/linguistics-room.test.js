@@ -7,6 +7,7 @@ const Sound = require('../../webui/static/linguistics/sound-core.js');
 const Bapa = require('../../webui/static/linguistics/bapa-core.js');
 const Puzzle = require('../../webui/static/linguistics/puzzle-core.js');
 const Sentence = require('../../webui/static/linguistics/sentence-core.js');
+const Curriculum = require('../../webui/static/linguistics/curriculum-core.js');
 const content = JSON.parse(fs.readFileSync(path.join(__dirname, '../../webui/static/linguistics/content.json'), 'utf8'));
 
 test('today selection uses local calendar dates, changes daily, and wraps only at list end', () => {
@@ -40,6 +41,132 @@ test('each published content row has a traceable source', () => {
   });
 });
 
+test('the twelve area cards use the agreed order and have one sourced reading', () => {
+  assert.deepStrictEqual(content.areas.map((area) => area.id), [
+    'morphology', 'phonetics', 'phonology', 'historical', 'syntax', 'semantics',
+    'pragmatics', 'typology', 'sociolinguistics', 'psycholinguistics',
+    'writing-systems', 'computational'
+  ]);
+  content.areas.forEach((area) => {
+    assert.ok(area.title && area.question && area.hand, area.id);
+    assert.ok(Array.isArray(area.toys) && area.toys.length <= 3, area.id);
+    area.toys.forEach((item) => assert.ok(item.label && item.href, area.id));
+    assert.ok(area.chapter && area.chapter.title && /^https?:/.test(area.chapter.url), area.id);
+    assert.ok(Array.isArray(area.papers) && area.papers.length >= 1 && area.papers.length <= 2, area.id);
+    assert.ok(['open', 'link only'].includes(area.license), area.id);
+    area.papers.forEach((item) => {
+      assert.ok(item.title && /^https?:/.test(item.url) && item.evidence && item.location, area.id);
+      assert.ok(['checked', 'not checked'].includes(item.status), area.id + ': evidence status');
+      if (item.status === 'not checked') assert.strictEqual(item.evidence, 'not checked', area.id + ': unverified paper has no summary');
+      if (item.license === 'open') assert.ok(item.licenseText, area.id + ': open tag must name the observed licence');
+      assert.ok(['easy', 'moderate', 'hard'].includes(item.difficulty), area.id);
+    });
+  });
+  const chapterUrls = content.areas.map((area) => area.chapter.url);
+  assert.strictEqual(new Set(chapterUrls).size, chapterUrls.length, 'each area has a distinct chapter URL');
+});
+
+test('the twelve-week path follows the area order and can be skipped freely', () => {
+  assert.strictEqual(content.path.length, 12);
+  assert.deepStrictEqual(content.path.map((week) => week.area), content.areas.map((area) => area.id));
+  const areas = new Map(content.areas.map((area) => [area.id, area]));
+  content.path.forEach((week, index) => {
+    assert.strictEqual(week.week, index + 1);
+    assert.ok(week.theme || (week.themeIdea && week.themeIdea.length), 'week ' + week.week + ': theme or sourced theme idea');
+    assert.ok(week.activity || week.read || week.hear || week.grammar || week.history, 'week ' + week.week + ': sourced activity');
+    const areaToyHrefs = new Set(areas.get(week.area).toys.map((toy) => toy.href));
+    [week.activity, week.hear, week.grammar, week.history, week.read].filter(Boolean).forEach((item) => {
+      assert.ok(item.label && item.href, 'week ' + week.week);
+      if (item.href.startsWith('#toy-')) assert.ok(areaToyHrefs.has(item.href), 'week ' + week.week + ': path activity must use a toy listed in its area');
+    });
+    (week.themeIdea || []).forEach((idea) => assert.ok(idea.label && /^https:\/\//.test(idea.href), 'week ' + week.week + ': theme idea source'));
+  });
+});
+
+test('week memory accepts a saved week, rejects bad values, and tolerates blocked storage', () => {
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value) };
+  assert.strictEqual(Curriculum.readWeek(storage, 12), 1);
+  assert.strictEqual(Curriculum.writeWeek(storage, 8, 12), true);
+  assert.strictEqual(Curriculum.readWeek(storage, 12), 8);
+  values.set(Curriculum.KEY, '99');
+  assert.strictEqual(Curriculum.readWeek(storage, 12), 1);
+  assert.strictEqual(Curriculum.writeWeek({ setItem() { throw new Error('blocked'); } }, 4, 12), false);
+  assert.strictEqual(Curriculum.readWeek({ getItem() { throw new Error('blocked'); } }, 12), 1);
+});
+
+test('every theme idea renders as a link', async () => {
+  class Element {
+    constructor(tagName = 'div') {
+      this.tagName = tagName;
+      this.children = [];
+      this.dataset = {};
+      this.attributes = {};
+      this.listeners = {};
+      this.hidden = false;
+    }
+    append(...children) { this.children.push(...children); }
+    replaceChildren(...children) { this.children = children; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    addEventListener(name, callback) { this.listeners[name] = callback; }
+    querySelectorAll(selector) {
+      return selector === 'button[data-week]'
+        ? this.children.filter((child) => child.tagName === 'button' && child.dataset.week)
+        : [];
+    }
+    get textContent() {
+      return this.children.map((child) => typeof child === 'string' ? child : child.textContent).join('');
+    }
+    set textContent(value) { this.children = [String(value)]; }
+  }
+
+  const areas = new Element();
+  const path = new Element();
+  const pathParts = new Map([
+    ['[data-path-status]', new Element()],
+    ['[data-path-title]', new Element()],
+    ['[data-path-theme]', new Element()],
+    ['[data-path-activities]', new Element()],
+    ['[data-path-weeks]', new Element()]
+  ]);
+  path.querySelector = (selector) => pathParts.get(selector);
+  const previousWindow = global.window;
+  const previousDocument = global.document;
+  const values = new Map();
+  global.window = {
+    LinguisticsCurriculumCore: Curriculum,
+    localStorage: {
+      getItem: (key) => values.get(key) || null,
+      setItem: (key, value) => values.set(key, value)
+    },
+    setTimeout: () => 0
+  };
+  global.document = {
+    createElement: (tagName) => new Element(tagName),
+    querySelector: (selector) => selector === '[data-ling-areas]' ? areas : selector === '[data-ling-path]' ? path : null
+  };
+  try {
+    const { mountCurriculum } = await import('../../webui/static/linguistics/curriculum.js');
+    mountCurriculum(content);
+    const weekNav = pathParts.get('[data-path-weeks]');
+    const theme = pathParts.get('[data-path-theme]');
+    content.path.filter((week) => week.themeIdea?.length).forEach((week) => {
+      weekNav.children.find((button) => button.dataset.week === String(week.week)).listeners.click();
+      assert.strictEqual(theme.children[0], 'Theme idea: ');
+      assert.deepStrictEqual(
+        theme.children.filter((child) => child.tagName === 'a').map((link) => [link.textContent, link.href]),
+        week.themeIdea.map((idea) => [idea.label.replace(/^Theme idea: /, ''), idea.href]),
+        'week ' + week.week
+      );
+    });
+  } finally {
+    if (previousWindow === undefined) delete global.window;
+    else global.window = previousWindow;
+    if (previousDocument === undefined) delete global.document;
+    else global.document = previousDocument;
+  }
+});
+
 test('every daily setting points to a real target in its toy', () => {
   const puzzles = new Map(content.puzzles.map((puzzle) => [puzzle.id, puzzle]));
   const histories = new Set(content.histories.map((history) => history.id));
@@ -66,7 +193,7 @@ test('each morphology target has exactly one solution among every slot combinati
   content.puzzles.forEach((puzzle) => {
     assert.ok(puzzle.rows.length >= 7 && puzzle.rows.length <= 10, puzzle.id + ': 7–10 data rows');
     assert.ok(puzzle.targets.length >= 3 && puzzle.targets.length <= 5, puzzle.id + ': 3–5 targets');
-    assert.ok(puzzle.slots.length >= 3, puzzle.id + ': use three visible pieces');
+    assert.ok(puzzle.slots.length >= (puzzle.id === 'latin-aqua' ? 2 : 3), puzzle.id + ': show the paradigm pieces');
     const allChoices = Puzzle.combinations(puzzle.slots);
     assert.ok(allChoices.length > 1, puzzle.id);
     puzzle.slots.forEach((slot) => {
@@ -94,6 +221,27 @@ test('each morphology target has exactly one solution among every slot combinati
       if (puzzle.id === 'swahili-love') assert.strictEqual(row.label, 'Built from these prefixes', puzzle.id + ': rows must be labelled as prefix-built');
     });
   });
+});
+
+test('Latin two-noun forms are built from the opened paradigms and row-attested endings', () => {
+  const puzzle = content.puzzles.find((item) => item.id === 'latin-aqua');
+  const aquaUrl = 'https://latindictionary.wikidot.com/noun:aqua';
+  const puellaUrl = 'https://latindictionary.wikidot.com/noun:puella';
+  assert.ok(puzzle);
+  assert.match(puzzle.title, /aqua \(water\).*puella \(girl\)/i);
+  assert.match(puzzle.explanation, /aqua \(water\).*puella \(girl\)/i);
+  puzzle.targets.forEach((target) => assert.match(target.prompt, /^puella \(girl\): /i));
+  assert.deepStrictEqual(new Set(puzzle.sources.map((source) => source.url)), new Set([aquaUrl, puellaUrl]));
+  assert.deepStrictEqual(puzzle.slots.map((slot) => slot.options.map((option) => option.form)), [
+    ['aqu', 'puell'], ['a', 'ae', 'am', 'arum', 'is', 'as']
+  ]);
+  const endings = new Set(puzzle.rows.map((row) => row.pieces[1]));
+  ['a', 'ae', 'am', 'arum', 'is', 'as'].forEach((ending) => assert.ok(endings.has(ending), ending));
+  const puellaRows = puzzle.rows.filter((row) => row.pieces[0] === 'puell');
+  assert.ok(puellaRows.length > 0);
+  puellaRows.forEach((row) => row.sources.forEach((source) => assert.strictEqual(source.url, puellaUrl)));
+  puzzle.targets.forEach((target) => target.sources.forEach((source) => assert.strictEqual(source.url, puellaUrl)));
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '../../webui/static/linguistics/puzzle-core.js'), 'utf8'), /latin-aqua|aquarum/);
 });
 
 test('the b/p experiment appears once in the daily list', () => {

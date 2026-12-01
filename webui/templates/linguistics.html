@@ -7,6 +7,7 @@
 <script src="/static/linguistics/bapa-core.js?v={{ asset_v | default('1', true) }}"></script>
 <script src="/static/linguistics/puzzle-core.js?v={{ asset_v | default('1', true) }}"></script>
 <script src="/static/linguistics/sentence-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script src="/static/linguistics/curriculum-core.js?v={{ asset_v | default('1', true) }}"></script>
 <script type="module" src="/static/linguistics/room.js?v={{ asset_v | default('1', true) }}"></script>
 {% endblock %}
 {% block content %}
@@ -26,12 +27,26 @@
   </section>
   <nav class="ling-toc" aria-label="Toys"><a href="#toy-puzzles">Word puzzles</a><a href="#toy-sentences">Two readings</a><a href="#toy-vowels">Vowel field</a><a href="#toy-bapa">B or P?</a><a href="#toy-shift">Vowel shift</a><a href="#toy-history">Word histories</a></nav>
   <div class="ling-grid">
-    <section class="ling-toy card" id="toy-puzzles" aria-labelledby="puzzle-title"><p class="ling-kicker">PUZZLE</p><h2 id="puzzle-title">Reverse-engineer a word</h2><div data-puzzles></div><p>Try Swahili verb pieces, Turkish vowel harmony, and Japanese particles.</p></section>
+    <section class="ling-toy card" id="toy-puzzles" aria-labelledby="puzzle-title"><p class="ling-kicker">PUZZLE</p><h2 id="puzzle-title">Reverse-engineer a word</h2><div data-puzzles></div><p>Try Swahili verb pieces, Turkish vowel harmony, Japanese particles, and a Latin case table.</p></section>
     <section class="ling-toy card" id="toy-sentences" aria-labelledby="sentence-title"><p class="ling-kicker">ODD SENTENCE</p><h2 id="sentence-title">One line, two readings</h2><p>Choose an interpretation to see its structure and meaning.</p><div data-sentences></div></section>
     <section class="ling-toy card" id="toy-vowels" aria-labelledby="vowels-title"><p class="ling-kicker">SOUND</p><h2 id="vowels-title">The mouth is an instrument</h2><p>Drag through the vowel field. The moving dot is you; the nearest mark gives you a vowel to try.</p><div data-vowels></div><p class="ling-sources">Reference values: <a href="https://sigproc.mit.edu/_static/spring26/lectures/Speech.pdf#page=13" target="_blank" rel="noreferrer">MIT vowel formant chart</a>. Live synthesis is approximate; no recording is used.</p></section>
     <section class="ling-toy card" id="toy-bapa" aria-labelledby="bapa-title"><p class="ling-kicker">SOUND EXPERIMENT</p><h2 id="bapa-title">Where does b turn into p?</h2><div data-bapa></div><p class="ling-sources">Inspired by <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/" target="_blank" rel="noreferrer">a study of VOT and phonemic boundaries</a>.</p></section>
     <section class="ling-toy card" id="toy-shift" aria-labelledby="shift-title"><p class="ling-kicker">SOUND THROUGH TIME</p><h2 id="shift-title">Turn the clock back on English</h2><div data-shift></div><p class="ling-sources">Historical endpoints: <a href="https://assets.cambridge.org/97811070/55759/excerpt/9781107055759_excerpt.pdf#page=4" target="_blank" rel="noreferrer">Long-Vowel Shifts in English</a>.</p></section>
     <section class="ling-toy card" id="toy-history" aria-labelledby="history-title"><p class="ling-kicker">WORD HISTORY</p><h2 id="history-title">A word takes the long way round</h2><div data-history-toy></div></section>
   </div>
+  <section class="ling-path card" data-ling-path aria-labelledby="path-heading">
+    <p class="ling-kicker">A WAY BACK IN</p><h2 id="path-heading">Where to start today</h2>
+    <p class="ling-path-status" data-path-status aria-live="polite"></p>
+    <nav class="ling-week-nav" data-path-weeks aria-label="Choose any week"></nav>
+    <div class="ling-path-card" aria-live="polite" aria-atomic="true">
+      <h3 data-path-title></h3><p class="ling-path-theme" data-path-theme></p>
+      <ul class="ling-path-activities" data-path-activities></ul>
+    </div>
+    <p class="ling-note">Skip weeks whenever you like. There are no streaks to keep.</p>
+  </section>
+  <section class="ling-areas-section" aria-labelledby="areas-heading">
+    <p class="ling-kicker">PICK A THREAD</p><h2 id="areas-heading">Twelve places to play</h2>
+    <div class="ling-areas" data-ling-areas></div>
+  </section>
 </div>
 {% endblock %}
