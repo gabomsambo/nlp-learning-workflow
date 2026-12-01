@@ -36,10 +36,7 @@ function renderAreas(host, areas) {
     const number = document.createElement('span');
     number.className = 'ling-area-number';
     number.textContent = String(index + 1).padStart(2, '0');
-    const license = document.createElement('span');
-    license.className = 'ling-license';
-    license.textContent = area.license;
-    top.append(number, license);
+    top.append(number);
     const heading = document.createElement('h3');
     heading.textContent = area.title;
     const question = document.createElement('p');
@@ -79,7 +76,9 @@ function renderAreas(host, areas) {
       li.append(' ', difficulty);
       const license = document.createElement('span');
       license.className = 'ling-paper-license';
-      license.textContent = `${paper.status === 'not checked' ? 'not checked · ' : ''}${paper.license}${paper.licenseText ? ` · ${paper.licenseText}` : ''}`;
+      license.textContent = paper.status === 'not checked'
+        ? 'link, not checked'
+        : `${paper.license}${paper.licenseText ? ` · ${paper.licenseText}` : ''}`;
       li.append(' ', license);
       paperList.append(li);
     });
@@ -106,14 +105,13 @@ function renderPath(host, weeks) {
     title.textContent = `Week ${selected} · ${item.areaTitle}`;
     theme.replaceChildren();
     theme.hidden = !item.theme && !(item.themeIdea || []).length;
-    if (item.theme) theme.textContent = `Theme language: ${item.theme}`;
-    else if (item.themeIdea && item.themeIdea.length) {
+    if (item.themeIdea && item.themeIdea.length) {
       theme.append('Theme idea: ');
       item.themeIdea.forEach((idea, index) => {
         if (index) theme.append(' · ');
         theme.append(linkFor(idea, idea.label.replace(/^Theme idea: /, '')));
       });
-    }
+    } else if (item.theme) theme.textContent = `Theme language: ${item.theme}`;
     status.textContent = `Where to start today: week ${selected} of ${weeks.length}. Skip to any week.`;
     activities.replaceChildren();
     [['Hear it', item.hear], ['Crack its grammar', item.grammar], ["Meet a word’s history", item.history], ['Try it', item.activity], ['Read a page', item.read]].forEach(([label, activity]) => {

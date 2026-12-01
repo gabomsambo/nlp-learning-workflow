@@ -95,6 +95,78 @@ test('week memory accepts a saved week, rejects bad values, and tolerates blocke
   assert.strictEqual(Curriculum.readWeek({ getItem() { throw new Error('blocked'); } }, 12), 1);
 });
 
+test('every theme idea renders as a link', async () => {
+  class Element {
+    constructor(tagName = 'div') {
+      this.tagName = tagName;
+      this.children = [];
+      this.dataset = {};
+      this.attributes = {};
+      this.listeners = {};
+      this.hidden = false;
+    }
+    append(...children) { this.children.push(...children); }
+    replaceChildren(...children) { this.children = children; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    addEventListener(name, callback) { this.listeners[name] = callback; }
+    querySelectorAll(selector) {
+      return selector === 'button[data-week]'
+        ? this.children.filter((child) => child.tagName === 'button' && child.dataset.week)
+        : [];
+    }
+    get textContent() {
+      return this.children.map((child) => typeof child === 'string' ? child : child.textContent).join('');
+    }
+    set textContent(value) { this.children = [String(value)]; }
+  }
+
+  const areas = new Element();
+  const path = new Element();
+  const pathParts = new Map([
+    ['[data-path-status]', new Element()],
+    ['[data-path-title]', new Element()],
+    ['[data-path-theme]', new Element()],
+    ['[data-path-activities]', new Element()],
+    ['[data-path-weeks]', new Element()]
+  ]);
+  path.querySelector = (selector) => pathParts.get(selector);
+  const previousWindow = global.window;
+  const previousDocument = global.document;
+  const values = new Map();
+  global.window = {
+    LinguisticsCurriculumCore: Curriculum,
+    localStorage: {
+      getItem: (key) => values.get(key) || null,
+      setItem: (key, value) => values.set(key, value)
+    },
+    setTimeout: () => 0
+  };
+  global.document = {
+    createElement: (tagName) => new Element(tagName),
+    querySelector: (selector) => selector === '[data-ling-areas]' ? areas : selector === '[data-ling-path]' ? path : null
+  };
+  try {
+    const { mountCurriculum } = await import('../../webui/static/linguistics/curriculum.js');
+    mountCurriculum(content);
+    const weekNav = pathParts.get('[data-path-weeks]');
+    const theme = pathParts.get('[data-path-theme]');
+    content.path.filter((week) => week.themeIdea?.length).forEach((week) => {
+      weekNav.children.find((button) => button.dataset.week === String(week.week)).listeners.click();
+      assert.strictEqual(theme.children[0], 'Theme idea: ');
+      assert.deepStrictEqual(
+        theme.children.filter((child) => child.tagName === 'a').map((link) => [link.textContent, link.href]),
+        week.themeIdea.map((idea) => [idea.label.replace(/^Theme idea: /, ''), idea.href]),
+        'week ' + week.week
+      );
+    });
+  } finally {
+    if (previousWindow === undefined) delete global.window;
+    else global.window = previousWindow;
+    if (previousDocument === undefined) delete global.document;
+    else global.document = previousDocument;
+  }
+});
+
 test('every daily setting points to a real target in its toy', () => {
   const puzzles = new Map(content.puzzles.map((puzzle) => [puzzle.id, puzzle]));
   const histories = new Set(content.histories.map((history) => history.id));
@@ -156,6 +228,9 @@ test('Latin two-noun forms are built from the opened paradigms and row-attested 
   const aquaUrl = 'https://latindictionary.wikidot.com/noun:aqua';
   const puellaUrl = 'https://latindictionary.wikidot.com/noun:puella';
   assert.ok(puzzle);
+  assert.match(puzzle.title, /aqua \(water\).*puella \(girl\)/i);
+  assert.match(puzzle.explanation, /aqua \(water\).*puella \(girl\)/i);
+  puzzle.targets.forEach((target) => assert.match(target.prompt, /^puella \(girl\): /i));
   assert.deepStrictEqual(new Set(puzzle.sources.map((source) => source.url)), new Set([aquaUrl, puellaUrl]));
   assert.deepStrictEqual(puzzle.slots.map((slot) => slot.options.map((option) => option.form)), [
     ['aqu', 'puell'], ['a', 'ae', 'am', 'arum', 'is', 'as']

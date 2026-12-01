@@ -1692,9 +1692,9 @@
     {
       "id": "latin-aqua",
       "language": "Latin",
-      "title": "Two first-declension nouns",
+      "title": "Transfer a pattern: aqua (water) to puella (girl)",
       "phenomenon": "Stem + case ending",
-      "explanation": "Use the aqua forms to learn the endings, then complete a missing puella form.",
+      "explanation": "Use the printed aqua (water) forms to learn the endings, then carry that pattern to a missing puella (girl) form.",
       "rows": [
         {
           "word": "aqua",
@@ -1930,7 +1930,7 @@
       "targets": [
         {
           "id": "puella-genitive-plural",
-          "prompt": "genitive plural",
+          "prompt": "puella (girl): genitive plural",
           "features": {
             "stem": "puell",
             "ending": "arum"
@@ -1947,7 +1947,7 @@
         },
         {
           "id": "puella-accusative-singular",
-          "prompt": "accusative singular",
+          "prompt": "puella (girl): accusative singular",
           "features": {
             "stem": "puell",
             "ending": "am"
@@ -1964,7 +1964,7 @@
         },
         {
           "id": "puella-accusative-plural",
-          "prompt": "accusative plural",
+          "prompt": "puella (girl): accusative plural",
           "features": {
             "stem": "puell",
             "ending": "as"
@@ -2688,11 +2688,7 @@
           "href": "#toy-sentences"
         },
         {
-          "label": "Vowel field",
-          "href": "#toy-vowels"
-        },
-        {
-          "label": "B or P?",
+          "label": "B or P? (speech perception)",
           "href": "#toy-bapa"
         }
       ],
@@ -2799,7 +2795,7 @@
     {
       "week": 2,
       "area": "phonetics",
-      "theme": "Hindi (aspiration) + !Xóõ (clicks)",
+      "theme": "Hindi and !Xóõ",
       "read": {
         "label": "The story of [w]",
         "href": "http://linguistics.berkeley.edu/~ohala/papers/story_of_w.pdf"
@@ -2862,7 +2858,7 @@
     {
       "week": 6,
       "area": "semantics",
-      "theme": "Mandarin (classifiers, aspect)",
+      "theme": "Mandarin Chinese",
       "read": {
         "label": "Theories of Meaning",
         "href": "https://plato.stanford.edu/entries/meaning/"
@@ -2881,7 +2877,7 @@
     {
       "week": 7,
       "area": "pragmatics",
-      "theme": "Javanese (speech levels)",
+      "theme": "Javanese",
       "read": {
         "label": "Implicature",
         "href": "https://plato.stanford.edu/entries/implicature/"
@@ -2896,7 +2892,7 @@
     {
       "week": 8,
       "area": "typology",
-      "theme": "Basque (ergative)",
+      "theme": "Basque",
       "read": {
         "label": "Grambank reveals the importance of genealogical constraints",
         "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115409/"
@@ -2928,7 +2924,7 @@
     {
       "week": 10,
       "area": "psycholinguistics",
-      "theme": "German (verb-final)",
+      "theme": "German",
       "read": {
         "label": "Expectation-based syntactic comprehension",
         "href": "https://www.mit.edu/~rplevy/papers/levy-2008-cognition.pdf"
@@ -2947,7 +2943,7 @@
     {
       "week": 11,
       "area": "writing-systems",
-      "theme": "Korean (Hangul) + Japanese",
+      "theme": "Korean and Japanese",
       "read": {
         "label": "The Taxonomy of Writing Systems",
         "href": "https://aclanthology.org/2021.cl-3.16/"
@@ -2970,7 +2966,7 @@
     {
       "week": 12,
       "area": "computational",
-      "theme": "Wolof (low-resource)",
+      "theme": "Wolof",
       "read": {
         "label": "Attention Is All You Need",
         "href": "https://arxiv.org/abs/1706.03762"
