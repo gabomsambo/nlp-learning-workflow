@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Linguistics{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/linguistics/linguistics.css?v={{ asset_v | default('1', true) }}">
+<script src="/static/linguistics/daily-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script src="/static/linguistics/sound-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script src="/static/linguistics/bapa-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script src="/static/linguistics/puzzle-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script src="/static/linguistics/sentence-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script type="module" src="/static/linguistics/room.js?v={{ asset_v | default('1', true) }}"></script>
+{% endblock %}
+{% block content %}
+<div id="linguistics-room" class="ling-room">
+  <header class="ling-intro">
+    <p class="page-eyebrow">A small daily detour</p>
+    <h1 class="ling-title">Linguistics</h1>
+    <p>Play with sounds, find the seams in a word, and see how a sentence can take two paths. Five minutes is plenty.</p>
+  </header>
+  <section class="ling-today card" aria-labelledby="daily-title">
+    <div class="ling-today-top"><span class="ling-time">TODAY · 5 MINUTES</span><span class="ling-mark" aria-hidden="true">æ</span></div>
+    <h2 id="daily-title" class="ling-today-title">A little language puzzle</h2>
+    <p id="daily-prompt" class="ling-prompt">One small thing to notice.</p>
+    <div class="ling-actions"><a id="daily-open" class="btn btn-primary" href="#toy-puzzles">Try today's toy</a><button type="button" class="btn btn-secondary" id="daily-mark">I did this</button><button type="button" class="btn btn-secondary" id="daily-another">See another</button></div>
+    <p id="daily-done" class="ling-done" aria-live="polite">Five minutes, whenever it fits.</p>
+    <p id="daily-source" class="ling-sources"></p>
+  </section>
+  <nav class="ling-toc" aria-label="Toys"><a href="#toy-vowels">Vowel field</a><a href="#toy-bapa">B or P?</a><a href="#toy-shift">Vowel shift</a><a href="#toy-puzzles">Word puzzles</a><a href="#toy-history">Word histories</a><a href="#toy-sentences">Two readings</a></nav>
+  <div class="ling-grid">
+    <section class="ling-toy card" id="toy-vowels" aria-labelledby="vowels-title"><p class="ling-kicker">SOUND</p><h2 id="vowels-title">The mouth is an instrument</h2><p>Drag through the vowel field. The moving dot is you; the nearest mark gives you a vowel to try.</p><div data-vowels></div><p class="ling-sources">Formant values: <a href="https://en.wikipedia.org/wiki/Formant" target="_blank" rel="noreferrer">Formant reference table</a>. Live synthesis is approximate; no recording is used.</p></section>
+    <section class="ling-toy card" id="toy-bapa" aria-labelledby="bapa-title"><p class="ling-kicker">SOUND EXPERIMENT</p><h2 id="bapa-title">Where does b turn into p?</h2><div data-bapa></div><p class="ling-sources">Inspired by <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2760981/" target="_blank" rel="noreferrer">a study of language experience and speech perception</a>.</p></section>
+    <section class="ling-toy card" id="toy-shift" aria-labelledby="shift-title"><p class="ling-kicker">SOUND THROUGH TIME</p><h2 id="shift-title">Turn the clock back on English</h2><div data-shift></div><p class="ling-sources">Historical endpoints: <a href="https://en.wikipedia.org/wiki/Great_Vowel_Shift" target="_blank" rel="noreferrer">The Great Vowel Shift</a>.</p></section>
+    <section class="ling-toy card" id="toy-puzzles" aria-labelledby="puzzle-title"><p class="ling-kicker">PUZZLE</p><h2 id="puzzle-title">Reverse-engineer a word</h2><div data-puzzles></div><p>Try Swahili verb pieces, Turkish vowel harmony, Japanese particles, and Yauyos Quechua evidence endings.</p></section>
+    <section class="ling-toy card" id="toy-history" aria-labelledby="history-title"><p class="ling-kicker">WORD HISTORY</p><h2 id="history-title">A word takes the long way round</h2><div data-history-toy></div></section>
+    <section class="ling-toy card" id="toy-sentences" aria-labelledby="sentence-title"><p class="ling-kicker">ODD SENTENCE</p><h2 id="sentence-title">One line, two readings</h2><p>Choose an interpretation to see its structure and meaning.</p><div data-sentences></div></section>
+  </div>
+</div>
+{% endblock %}

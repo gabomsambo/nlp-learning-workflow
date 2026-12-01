@@ -1,0 +1,21 @@
+import { sound } from './sound.js';
+const core = window.LinguisticsBapaCore;
+function mountBapa(host, setting) {
+  host.innerHTML='<p>Only one thing changes: how long the voice waits after the lips open. Hear the sound, then choose <em>ba</em> or <em>pa</em>.</p><label class="ling-range">Voice waits <strong data-delay-label>20 ms</strong><input type="range" id="ling-bp-delay" name="voice-delay" min="0" max="70" step="10" value="20" data-delay></label><div class="ling-actions"><button class="btn btn-secondary" data-hear>Hear this one</button><button class="btn btn-primary" data-run>Run the experiment</button></div><div class="ling-actions"><button class="btn btn-secondary" data-vote="0" disabled>ba</button><button class="btn btn-secondary" data-vote="1" disabled>pa</button></div><div class="ling-curve-wrap"><svg class="ling-curve" role="img" aria-label="Your b or p responses and fitted boundary"></svg></div><p class="ling-live" aria-live="polite" data-status>24 quick sounds, about a minute. Headphones help.</p>';
+  const delay=host.querySelector('[data-delay]'),label=host.querySelector('[data-delay-label]'),status=host.querySelector('[data-status]'),curve=host.querySelector('.ling-curve'),buttons=Array.from(host.querySelectorAll('[data-vote]'));
+  if(setting&&Number.isFinite(Number(setting.delay))){delay.value=String(Math.max(0,Math.min(70,Number(setting.delay))));label.textContent=delay.value+' ms';}
+  let responses=Array.from({length:8},()=>[0,0]),queue=[],current=null,busy=false;
+  delay.addEventListener('input',()=>{label.textContent=delay.value+' ms';});
+  function draw(){const w=curve.clientWidth||480,h=curve.clientHeight||240,x=m=>42+m/70*(w-62),y=p=>h-34-p*(h-62);let d='<line x1="42" y1="'+y(.5)+'" x2="'+(w-18)+'" y2="'+y(.5)+'" class="ling-gridline"/><text x="42" y="'+(h-8)+'" class="ling-small">0 ms</text><text x="'+(w-18)+'" y="'+(h-8)+'" text-anchor="end" class="ling-small">70 ms</text>';
+    responses.forEach((row,i)=>{if(row[0])d+='<circle cx="'+x(i*10)+'" cy="'+y(row[1]/row[0])+'" r="6" class="ling-you"/>';});
+    const count=responses.reduce((sum,row)=>sum+row[0],0),p=responses.reduce((sum,row)=>sum+row[1],0);if(count===24&&p>0&&p<24){const fit=core.fit(responses),pts=[];for(let m=0;m<=70;m+=1)pts.push((m?'L':'M')+x(m)+' '+y(core.logistic(m,fit.boundary,fit.slope)));d+='<path d="'+pts.join(' ')+'" class="ling-fit"/><line x1="'+x(fit.boundary)+'" y1="'+y(0)+'" x2="'+x(fit.boundary)+'" y2="'+y(1)+'" class="ling-boundary"/>';}
+    curve.innerHTML=d;
+  }
+  async function hear(ms){try{await sound.play({kind:'bp',delay:Number(ms)/1000,duration:.44,f1:620,f2:1250});}catch(e){status.textContent=e.message;}}
+  host.querySelector('[data-hear]').addEventListener('click',()=>hear(delay.value));
+  function next(){current=queue.pop();busy=true;buttons.forEach(b=>b.disabled=true);status.textContent='Sound '+(25-queue.length-1)+' of 24. What did you hear?';setTimeout(()=>{if(current===null)return;hear(current*10);busy=false;buttons.forEach(b=>b.disabled=false);},400);}
+  host.querySelector('[data-run]').addEventListener('click',event=>{const btn=event.currentTarget;if(current!==null){queue=[];current=null;busy=false;buttons.forEach(b=>b.disabled=true);btn.textContent='Run the experiment';status.textContent='Stopped. Come back any time.';return;}responses=Array.from({length:8},()=>[0,0]);queue=core.makeTrials(3,8);btn.textContent='Stop';draw();next();});
+  buttons.forEach(button=>button.addEventListener('click',()=>{if(busy||current===null)return;const vote=Number(button.dataset.vote);responses[current][0]+=1;responses[current][1]+=vote;current=null;buttons.forEach(b=>b.disabled=true);draw();if(queue.length){next();return;}host.querySelector('[data-run]').textContent='Run it again';const yes=responses.reduce((sum,row)=>sum+row[1],0);if(yes===0||yes===24){status.textContent='You heard the same sound every time, so there is no boundary to fit. Try headphones.';return;}const fit=core.fit(responses);status.textContent=fit.boundary>=0&&fit.boundary<=70?'Your boundary is about '+Math.round(fit.boundary)+' ms. Equal steps in, two boxes out.':'Your answers do not cross over inside this range.';}));
+  new ResizeObserver(draw).observe(curve);draw();
+}
+export { mountBapa };

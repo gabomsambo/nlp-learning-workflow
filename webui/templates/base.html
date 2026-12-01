@@ -52,6 +52,7 @@
   {% set on_activity = path.startswith('/activity') %}
   {% set on_daily_run = path.startswith('/daily-run') %}
   {% set on_analytics = path.startswith('/analytics') %}
+  {% set on_linguistics = path.startswith('/linguistics') %}
   {% set on_more = on_pillars or on_activity or on_daily_run or on_lessons or on_analytics %}
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +69,7 @@
         {{ nav_link('/papers/', 'Library', on_library, 'library') }}
         {{ nav_link('/papers/map', 'Map', on_map, 'map', true) }}
         {{ nav_link('/lessons/', 'Lessons', on_lessons, 'lessons', true) }}
+        {{ nav_link('/linguistics/', 'Linguistics', on_linguistics, 'linguistics') }}
         {{ nav_link('/podcast/', 'Listen', on_listen, 'listen') }}
         {{ nav_link('/discovery/', 'Add papers', on_add, 'add') }}
         <p class="nav-section">Workspace</p>
@@ -117,6 +119,7 @@
   <nav class="tabbar" aria-label="Primary">
     <a href="/" {% if on_today %}aria-current="page"{% endif %}>{{ icon('today') }}<span>Today</span></a>
     <a href="/papers/" {% if on_library or on_map or on_lessons %}aria-current="page"{% endif %}>{{ icon('library') }}<span>Library</span></a>
+    <a href="/linguistics/" {% if on_linguistics %}aria-current="page"{% endif %}>{{ icon('linguistics') }}<span>Linguistics</span></a>
     <a href="/quiz/" {% if on_review %}aria-current="page"{% endif %}>{{ icon('review') }}<span>Review</span></a>
     <a href="/podcast/" {% if on_listen %}aria-current="page"{% endif %}>{{ icon('listen') }}<span>Listen</span></a>
     <a href="/discovery/" {% if on_add %}aria-current="page"{% endif %}>{{ icon('add') }}<span>Add</span></a>
@@ -135,6 +138,7 @@
         {{ nav_link('/papers/', 'Library', on_library, 'library') }}
         {{ nav_link('/papers/map', 'Map', on_map, 'map') }}
         {{ nav_link('/lessons/', 'Lessons', on_lessons, 'lessons') }}
+        {{ nav_link('/linguistics/', 'Linguistics', on_linguistics, 'linguistics') }}
         {{ nav_link('/podcast/', 'Listen', on_listen, 'listen') }}
         {{ nav_link('/discovery/', 'Add papers', on_add, 'add') }}
         {{ nav_link('/pillars/', 'Pillars', on_pillars, 'pillars') }}
