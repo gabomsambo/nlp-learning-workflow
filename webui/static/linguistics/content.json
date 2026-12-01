@@ -4,7 +4,7 @@
       "id": "puzzle-swahili-love-1",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "They loved you?",
+      "title": "Swahili: They loved you",
       "prompt": "They loved you",
       "sources": [
         {
@@ -23,7 +23,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "I saw the man with the telescope.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
@@ -74,7 +74,7 @@
       "id": "puzzle-swahili-love-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "You will love them?",
+      "title": "Swahili: You will love them",
       "prompt": "You will love them",
       "sources": [
         {
@@ -93,7 +93,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "Old men and women waited.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -144,7 +144,7 @@
       "id": "puzzle-swahili-love-3",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "He or she loves me?",
+      "title": "Swahili: He or she loves me",
       "prompt": "He or she loves me",
       "sources": [
         {
@@ -163,7 +163,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "Visiting relatives can be boring.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -214,7 +214,7 @@
       "id": "puzzle-swahili-love-4",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "We loved you?",
+      "title": "Swahili: We loved you",
       "prompt": "We loved you",
       "sources": [
         {
@@ -233,7 +233,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "The duck is ready to eat.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -284,7 +284,7 @@
       "id": "puzzle-swahili-love-5",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "I will love them?",
+      "title": "Swahili: I will love them",
       "prompt": "I will love them",
       "sources": [
         {
@@ -303,7 +303,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "Every student read a book.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -354,8 +354,8 @@
       "id": "puzzle-turkish-plural-1",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "House suffixes?",
-      "prompt": "Make “house” plural and add its third-person possessive ending",
+      "title": "Turkish: Make “house” plural",
+      "prompt": "Make “house” plural",
       "sources": [
         {
           "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
@@ -373,7 +373,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "A student read every book.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -424,8 +424,8 @@
       "id": "puzzle-turkish-plural-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Car suffixes?",
-      "prompt": "Make “car” plural and add its third-person possessive ending",
+      "title": "Turkish: Make “car” plural",
+      "prompt": "Make “car” plural",
       "sources": [
         {
           "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
@@ -443,7 +443,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "The horse raced past the barn fell.",
-      "prompt": "Pick one reading and see how the words group.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
@@ -477,8 +477,8 @@
       "id": "puzzle-turkish-plural-3",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Book suffixes?",
-      "prompt": "Make “book” plural and add its third-person possessive ending",
+      "title": "Turkish: Add the “its” ending to “seagull”",
+      "prompt": "Add the “its” ending to “seagull”",
       "sources": [
         {
           "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
@@ -496,7 +496,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "The old man the boats.",
-      "prompt": "At first, this looks like a sentence about one person.",
+      "prompt": "Tap to compare two readings.",
       "sources": [
         {
           "title": "Sharon Goldwater, Human Parsing lecture, University of Edinburgh, p. 8",
@@ -529,8 +529,8 @@
       "id": "puzzle-japanese-particles-1",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Sushi as topic?",
-      "prompt": "Make sushi the topic; say “eat”",
+      "title": "Japanese: As for Tanaka, say “studies English”",
+      "prompt": "As for Tanaka, say “studies English”",
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
@@ -564,8 +564,8 @@
       "id": "puzzle-japanese-particles-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Wine as object?",
-      "prompt": "Mark this wine as the thing eaten",
+      "title": "Japanese: Use the page’s tennis phrase with Michiko as the topic",
+      "prompt": "Use the page’s tennis phrase with Michiko as the topic",
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
@@ -576,60 +576,6 @@
       "setting": {
         "puzzle": "japanese-particles",
         "target": 1
-      }
-    },
-    {
-      "id": "puzzle-quechua-evidence-1",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Guess who ate?",
-      "prompt": "The speaker infers that someone ate",
-      "sources": [
-        {
-          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/book/83",
-          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
-        }
-      ],
-      "setting": {
-        "puzzle": "quechua-evidence",
-        "target": 0
-      }
-    },
-    {
-      "id": "puzzle-quechua-evidence-2",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Hear someone walking?",
-      "prompt": "The speaker has direct experience of someone walking",
-      "sources": [
-        {
-          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/book/83",
-          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
-        }
-      ],
-      "setting": {
-        "puzzle": "quechua-evidence",
-        "target": 1
-      }
-    },
-    {
-      "id": "puzzle-quechua-evidence-3",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Guess who saw?",
-      "prompt": "The speaker infers that someone saw",
-      "sources": [
-        {
-          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/book/83",
-          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
-        }
-      ],
-      "setting": {
-        "puzzle": "quechua-evidence",
-        "target": 2
       }
     }
   ],
@@ -654,7 +600,14 @@
             "subject": "1sg",
             "time": "present",
             "object": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "unapenda",
@@ -668,7 +621,14 @@
             "subject": "2sg",
             "time": "present",
             "object": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "alipenda",
@@ -682,7 +642,14 @@
             "subject": "3sg",
             "time": "past",
             "object": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "tulipenda",
@@ -696,7 +663,14 @@
             "subject": "1pl",
             "time": "past",
             "object": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "watapenda",
@@ -710,7 +684,14 @@
             "subject": "3pl",
             "time": "future",
             "object": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "ninakupenda",
@@ -724,7 +705,14 @@
             "subject": "1sg",
             "time": "present",
             "object": "2sg"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "alinipenda",
@@ -738,7 +726,14 @@
             "subject": "3sg",
             "time": "past",
             "object": "1sg"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "word": "tutawapenda",
@@ -752,7 +747,14 @@
             "subject": "1pl",
             "time": "future",
             "object": "3pl"
-          }
+          },
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         }
       ],
       "slots": [
@@ -855,7 +857,15 @@
             "subject": "3pl",
             "time": "past",
             "object": "2sg"
-          }
+          },
+          "answer": "walikupenda",
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "id": "you-future-them",
@@ -864,7 +874,15 @@
             "subject": "2sg",
             "time": "future",
             "object": "3pl"
-          }
+          },
+          "answer": "utawapenda",
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "id": "she-present-me",
@@ -873,7 +891,15 @@
             "subject": "3sg",
             "time": "present",
             "object": "1sg"
-          }
+          },
+          "answer": "ananipenda",
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "id": "we-past-you",
@@ -882,7 +908,15 @@
             "subject": "1pl",
             "time": "past",
             "object": "2sg"
-          }
+          },
+          "answer": "tulikupenda",
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         },
         {
           "id": "i-future-them",
@@ -891,7 +925,15 @@
             "subject": "1sg",
             "time": "future",
             "object": "3pl"
-          }
+          },
+          "answer": "nitawapenda",
+          "sources": [
+            {
+              "title": "Hayes, Introductory Phonology, Swahili morphology data",
+              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
+              "evidence": "ni-na-ku-pénda “I love you”"
+            }
+          ]
         }
       ],
       "sources": [
@@ -908,42 +950,33 @@
       "title": "Let the suffixes listen",
       "template": "{slot0}{slot1}{slot2}",
       "phenomenon": "Turkish vowel harmony across suffixes",
-      "explanation": "The plural ending follows the stem vowel; then -(s)I follows the last vowel of the plural form. This is a tiny finite-state pipeline.",
+      "explanation": "Turkish suffix vowels echo the stem. The page prints these exact forms: evler, arabalar, martısı, karesi, and kutusu.",
       "rows": [
         {
-          "word": "evler",
+          "word": "kare-ler",
           "pieces": [
-            "ev",
+            "kare",
             "-ler",
             "∅"
           ],
-          "gloss": "houses",
+          "gloss": "squares",
           "features": {
-            "root": "house",
+            "root": "square",
             "stemHarmony": "front",
             "number": "plural",
             "pluralHarmony": "front",
             "possessive": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         },
         {
-          "word": "arabalar",
-          "pieces": [
-            "araba",
-            "-lar",
-            "∅"
-          ],
-          "gloss": "cars",
-          "features": {
-            "root": "car",
-            "stemHarmony": "back",
-            "number": "plural",
-            "pluralHarmony": "back",
-            "possessive": "none"
-          }
-        },
-        {
-          "word": "işler",
+          "word": "iş-ler",
           "pieces": [
             "iş",
             "-ler",
@@ -956,26 +989,86 @@
             "number": "plural",
             "pluralHarmony": "front",
             "possessive": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         },
         {
-          "word": "kitaplar",
+          "word": "üzüm-ler",
           "pieces": [
-            "kitap",
+            "üzüm",
+            "-ler",
+            "∅"
+          ],
+          "gloss": "grapes",
+          "features": {
+            "root": "grape",
+            "stemHarmony": "front",
+            "number": "plural",
+            "pluralHarmony": "front",
+            "possessive": "none"
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
+        },
+        {
+          "word": "göz-ler",
+          "pieces": [
+            "göz",
+            "-ler",
+            "∅"
+          ],
+          "gloss": "eyes",
+          "features": {
+            "root": "eye",
+            "stemHarmony": "front",
+            "number": "plural",
+            "pluralHarmony": "front",
+            "possessive": "none"
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
+        },
+        {
+          "word": "kutu-lar",
+          "pieces": [
+            "kutu",
             "-lar",
             "∅"
           ],
-          "gloss": "books",
+          "gloss": "boxes",
           "features": {
-            "root": "book",
+            "root": "box",
             "stemHarmony": "back",
             "number": "plural",
             "pluralHarmony": "back",
             "possessive": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         },
         {
-          "word": "martılar",
+          "word": "martı-lar",
           "pieces": [
             "martı",
             "-lar",
@@ -988,87 +1081,106 @@
             "number": "plural",
             "pluralHarmony": "back",
             "possessive": "none"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
+        },
+        {
+          "word": "koro-lar",
+          "pieces": [
+            "koro",
+            "-lar",
+            "∅"
+          ],
+          "gloss": "choruses",
+          "features": {
+            "root": "chorus",
+            "stemHarmony": "back",
+            "number": "plural",
+            "pluralHarmony": "back",
+            "possessive": "none"
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         },
         {
           "word": "araba-sı",
           "pieces": [
             "araba",
             "∅",
-            "-(s)I"
+            "its ending"
           ],
-          "gloss": "her or its car",
+          "gloss": "its car",
           "features": {
             "root": "car",
             "stemHarmony": "back",
             "number": "singular",
             "pluralHarmony": "none",
             "possessive": "third-person-singular"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         },
         {
-          "word": "kutu-su",
+          "word": "koro-su",
           "pieces": [
-            "kutu",
+            "koro",
             "∅",
-            "-(s)I"
+            "its ending"
           ],
-          "gloss": "her or its box",
+          "gloss": "its chorus",
           "features": {
-            "root": "box",
+            "root": "chorus",
             "stemHarmony": "back",
             "number": "singular",
             "pluralHarmony": "none",
             "possessive": "third-person-singular"
-          }
-        },
-        {
-          "word": "kare-si",
-          "pieces": [
-            "kare",
-            "∅",
-            "-(s)I"
-          ],
-          "gloss": "her or its square",
-          "features": {
-            "root": "square",
-            "stemHarmony": "front",
-            "number": "singular",
-            "pluralHarmony": "none",
-            "possessive": "third-person-singular"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         },
         {
           "word": "göz-ü",
           "pieces": [
             "göz",
             "∅",
-            "-(s)I"
+            "its ending"
           ],
-          "gloss": "her or its eye",
+          "gloss": "its eye",
           "features": {
             "root": "eye",
             "stemHarmony": "front",
             "number": "singular",
             "pluralHarmony": "none",
             "possessive": "third-person-singular"
-          }
-        },
-        {
-          "word": "ütü-sü",
-          "pieces": [
-            "ütü",
-            "∅",
-            "-(s)I"
-          ],
-          "gloss": "her or its iron",
-          "features": {
-            "root": "iron",
-            "stemHarmony": "front",
-            "number": "singular",
-            "pluralHarmony": "none",
-            "possessive": "third-person-singular"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+            }
+          ]
         }
       ],
       "slots": [
@@ -1138,12 +1250,26 @@
                 "root": "iron",
                 "stemHarmony": "front"
               }
+            },
+            {
+              "form": "koro",
+              "features": {
+                "root": "chorus",
+                "stemHarmony": "back"
+              }
+            },
+            {
+              "form": "üzüm",
+              "features": {
+                "root": "grape",
+                "stemHarmony": "front"
+              }
             }
           ]
         },
         {
           "label": "Plural ending",
-          "hint": "Compare evler with arabalar, then watch the ending vowel.",
+          "hint": "Compare kare-ler with kutu-lar, then watch the ending vowel.",
           "options": [
             {
               "form": "-ler",
@@ -1170,10 +1296,10 @@
         },
         {
           "label": "Possessive ending",
-          "hint": "Compare the last vowel before -(s)I in each example.",
+          "hint": "Choose “its ending.” The printed forms are -sı, -su, -si, and -sü; the extra s follows a vowel.",
           "options": [
             {
-              "form": "-(s)I",
+              "form": "its ending",
               "features": {
                 "possessive": "third-person-singular"
               }
@@ -1189,66 +1315,116 @@
       ],
       "targets": [
         {
-          "id": "house-plural-poss",
-          "prompt": "Make “house” plural and add its third-person possessive ending",
+          "id": "house-plural",
+          "prompt": "Make “house” plural",
+          "answer": "evler",
           "features": {
             "root": "house",
             "stemHarmony": "front",
             "number": "plural",
             "pluralHarmony": "front",
-            "possessive": "third-person-singular"
-          }
+            "possessive": "none"
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=10",
+              "evidence": "Evler soğuk; the exercise lists ev for the plural ending"
+            }
+          ]
         },
         {
-          "id": "car-plural-poss",
-          "prompt": "Make “car” plural and add its third-person possessive ending",
+          "id": "car-plural",
+          "prompt": "Make “car” plural",
+          "answer": "arabalar",
           "features": {
             "root": "car",
             "stemHarmony": "back",
             "number": "plural",
             "pluralHarmony": "back",
-            "possessive": "third-person-singular"
-          }
+            "possessive": "none"
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 1",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=1",
+              "evidence": "araba-lar (car-plural)"
+            }
+          ]
         },
         {
-          "id": "book-plural-poss",
-          "prompt": "Make “book” plural and add its third-person possessive ending",
-          "features": {
-            "root": "book",
-            "stemHarmony": "back",
-            "number": "plural",
-            "pluralHarmony": "back",
-            "possessive": "third-person-singular"
-          }
-        },
-        {
-          "id": "seagull-plural-poss",
-          "prompt": "Make “seagull” plural and add its third-person possessive ending",
+          "id": "seagull-possessive",
+          "prompt": "Add the “its” ending to “seagull”",
+          "answer": "martısı",
           "features": {
             "root": "seagull",
             "stemHarmony": "back",
-            "number": "plural",
-            "pluralHarmony": "back",
+            "number": "singular",
+            "pluralHarmony": "none",
             "possessive": "third-person-singular"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "kare-ler, iş-ler, üzüm-ler, göz-ler; araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü"
+            }
+          ]
         },
         {
-          "id": "square-plural-poss",
-          "prompt": "Make “square” plural and add its third-person possessive ending",
+          "id": "square-possessive",
+          "prompt": "Add the “its” ending to “square”",
+          "answer": "karesi",
           "features": {
             "root": "square",
             "stemHarmony": "front",
-            "number": "plural",
-            "pluralHarmony": "front",
+            "number": "singular",
+            "pluralHarmony": "none",
             "possessive": "third-person-singular"
-          }
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "kare-ler, iş-ler, üzüm-ler, göz-ler; araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü"
+            }
+          ]
+        },
+        {
+          "id": "box-possessive",
+          "prompt": "Add the “its” ending to “box”",
+          "answer": "kutusu",
+          "features": {
+            "root": "box",
+            "stemHarmony": "back",
+            "number": "singular",
+            "pluralHarmony": "none",
+            "possessive": "third-person-singular"
+          },
+          "sources": [
+            {
+              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
+              "evidence": "kare-ler, iş-ler, üzüm-ler, göz-ler; araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü"
+            }
+          ]
         }
       ],
       "sources": [
         {
-          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
           "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-          "evidence": "plural suffix -lAr; third person singular possessive marker -(s)I"
+          "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+        },
+        {
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=10",
+          "evidence": "Evler soğuk; the exercise lists ev for the plural ending"
+        },
+        {
+          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 1",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=1",
+          "evidence": "araba-lar (car-plural)"
         }
       ]
     },
@@ -1258,7 +1434,7 @@
       "title": "Who does what?",
       "template": "{slot0}{slot1} {slot2}",
       "phenomenon": "Japanese particles",
-      "explanation": "The particle follows its noun and marks whether it is the topic or the object; this resembles typed slots in a parser.",
+      "explanation": "-wa marks a topic (‘as for …’); -o marks an object. Shimasu means ‘do’; with a named activity such as tennis, the whole phrase means ‘play tennis.’",
       "rows": [
         {
           "word": "sushi-o tabemasu",
@@ -1272,7 +1448,14 @@
             "noun": "sushi",
             "role": "object",
             "action": "eat"
-          }
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "sushi-o tabemasu — eat sushi"
+            }
+          ]
         },
         {
           "word": "shinbun-o yomimasu",
@@ -1286,7 +1469,14 @@
             "noun": "newspaper",
             "role": "object",
             "action": "read"
-          }
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "shinbun-o yomimasu — read a newspaper"
+            }
+          ]
         },
         {
           "word": "asagohan-o tsukurimasu",
@@ -1300,7 +1490,14 @@
             "noun": "breakfast",
             "role": "object",
             "action": "make"
-          }
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "asagohan-o tsukurimasu — cook breakfast"
+            }
+          ]
         },
         {
           "word": "gorufu-o shimasu",
@@ -1309,12 +1506,19 @@
             "-o",
             "shimasu"
           ],
-          "gloss": "play golf",
+          "gloss": "do golf (the phrase means “play golf”)",
           "features": {
             "noun": "golf",
             "role": "object",
-            "action": "play"
-          }
+            "action": "do"
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "gorufu-o shimasu — do golf (the phrase means “play golf”)"
+            }
+          ]
         },
         {
           "word": "nihongo-o benkyooshimasu",
@@ -1328,7 +1532,14 @@
             "noun": "Japanese",
             "role": "object",
             "action": "study"
-          }
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "nihongo-o benkyooshimasu — study Japanese"
+            }
+          ]
         },
         {
           "word": "Tanaka-san-wa bangohan-o tsukurimasu",
@@ -1342,7 +1553,14 @@
             "noun": "Tanaka",
             "role": "topic",
             "action": "make-dinner"
-          }
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu — as for Tanaka, cook dinner"
+            }
+          ]
         },
         {
           "word": "Tanaka-san-wa tenisu-o shimasu",
@@ -1355,8 +1573,15 @@
           "features": {
             "noun": "Tanaka",
             "role": "topic",
-            "action": "play-tennis"
-          }
+            "action": "do-tennis"
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "Tanaka-san-wa tenisu-o shimasu — as for Tanaka, play tennis"
+            }
+          ]
         },
         {
           "word": "kono wain-wa oishii desu",
@@ -1370,7 +1595,14 @@
             "noun": "wine",
             "role": "topic",
             "action": "be-delicious"
-          }
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "kono wain-wa oishii desu — as for this wine, it is delicious"
+            }
+          ]
         }
       ],
       "slots": [
@@ -1409,15 +1641,21 @@
               }
             },
             {
-              "form": "gorufu",
+              "form": "Michiko-san",
               "features": {
-                "noun": "golf"
+                "noun": "Michiko"
               }
             },
             {
-              "form": "nihongo",
+              "form": "Chris-san",
               "features": {
-                "noun": "Japanese"
+                "noun": "Chris"
+              }
+            },
+            {
+              "form": "Yoshiko-san",
+              "features": {
+                "noun": "Yoshiko"
               }
             },
             {
@@ -1483,7 +1721,7 @@
             {
               "form": "tenisu-o shimasu",
               "features": {
-                "action": "play-tennis"
+                "action": "do-tennis"
               }
             },
             {
@@ -1493,21 +1731,15 @@
               }
             },
             {
-              "form": "shimasu",
+              "form": "eego-o benkyooshimasu",
               "features": {
-                "action": "play"
-              }
-            },
-            {
-              "form": "benkyooshimasu",
-              "features": {
-                "action": "study"
+                "action": "study-English"
               }
             },
             {
               "form": "shimasu",
               "features": {
-                "action": "play"
+                "action": "do"
               }
             },
             {
@@ -1521,311 +1753,62 @@
       ],
       "targets": [
         {
-          "id": "sushi-topic",
-          "prompt": "Make sushi the topic; say “eat”",
-          "features": {
-            "noun": "sushi",
-            "role": "topic",
-            "action": "eat"
-          }
-        },
-        {
-          "id": "wine-object",
-          "prompt": "Mark this wine as the thing eaten",
-          "features": {
-            "noun": "wine",
-            "role": "object",
-            "action": "eat"
-          }
-        },
-        {
-          "id": "tanaka-eats",
-          "prompt": "Make Tanaka the topic; say “eats”",
+          "id": "tanaka-studies-english",
+          "prompt": "As for Tanaka, say “studies English”",
+          "answer": "Tanaka-san-wa eego-o benkyooshimasu",
           "features": {
             "noun": "Tanaka",
             "role": "topic",
-            "action": "eat"
-          }
+            "action": "study-English"
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
+            }
+          ]
         },
         {
-          "id": "paper-topic",
-          "prompt": "Make the newspaper the topic; say “read”",
+          "id": "michiko-tennis",
+          "prompt": "Use the page’s tennis phrase with Michiko as the topic",
+          "answer": "Michiko-san-wa tenisu-o shimasu",
           "features": {
-            "noun": "newspaper",
+            "noun": "Michiko",
             "role": "topic",
-            "action": "read"
-          }
+            "action": "do-tennis"
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
+            }
+          ]
         },
         {
-          "id": "breakfast-topic",
-          "prompt": "Make breakfast the topic; say “cook”",
+          "id": "michiko-cooks-dinner",
+          "prompt": "As for Michiko, say “cooks dinner”",
+          "answer": "Michiko-san-wa bangohan-o tsukurimasu",
           "features": {
-            "noun": "breakfast",
+            "noun": "Michiko",
             "role": "topic",
-            "action": "make"
-          }
+            "action": "make-dinner"
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
+            }
+          ]
         }
       ],
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
           "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
-          "evidence": "Object Marker -o follows the object noun"
-        }
-      ]
-    },
-    {
-      "id": "quechua-evidence",
-      "language": "Yauyos Quechua",
-      "title": "How does the speaker know?",
-      "template": "{slot0}{slot1}{slot2}",
-      "phenomenon": "Yauyos Quechua evidential suffixes",
-      "explanation": "The final evidential marks direct experience, reported information, or a conjecture. After a short vowel, the forms are -m, -sh, and -tr.",
-      "rows": [
-        {
-          "word": "miku-m",
-          "pieces": [
-            "miku",
-            "∅",
-            "-m"
-          ],
-          "gloss": "eat, direct evidence",
-          "features": {
-            "verb": "eat",
-            "timeAspect": "plain",
-            "evidence": "direct"
-          }
-        },
-        {
-          "word": "miku-sh",
-          "pieces": [
-            "miku",
-            "∅",
-            "-sh"
-          ],
-          "gloss": "eat, reported evidence",
-          "features": {
-            "verb": "eat",
-            "timeAspect": "plain",
-            "evidence": "reported"
-          }
-        },
-        {
-          "word": "miku-tr",
-          "pieces": [
-            "miku",
-            "∅",
-            "-tr"
-          ],
-          "gloss": "eat, conjecture",
-          "features": {
-            "verb": "eat",
-            "timeAspect": "plain",
-            "evidence": "conjectural"
-          }
-        },
-        {
-          "word": "miku-ya-m",
-          "pieces": [
-            "miku",
-            "-ya",
-            "-m"
-          ],
-          "gloss": "eating, direct evidence",
-          "features": {
-            "verb": "eat",
-            "timeAspect": "progressive",
-            "evidence": "direct"
-          }
-        },
-        {
-          "word": "puri-rqa-sh",
-          "pieces": [
-            "puri",
-            "-rqa",
-            "-sh"
-          ],
-          "gloss": "walked, reported evidence",
-          "features": {
-            "verb": "walk",
-            "timeAspect": "past",
-            "evidence": "reported"
-          }
-        },
-        {
-          "word": "puri-ya-tr",
-          "pieces": [
-            "puri",
-            "-ya",
-            "-tr"
-          ],
-          "gloss": "walking, conjecture",
-          "features": {
-            "verb": "walk",
-            "timeAspect": "progressive",
-            "evidence": "conjectural"
-          }
-        },
-        {
-          "word": "riku-rqa-m",
-          "pieces": [
-            "riku",
-            "-rqa",
-            "-m"
-          ],
-          "gloss": "saw, direct evidence",
-          "features": {
-            "verb": "see",
-            "timeAspect": "past",
-            "evidence": "direct"
-          }
-        },
-        {
-          "word": "riku-sh",
-          "pieces": [
-            "riku",
-            "∅",
-            "-sh"
-          ],
-          "gloss": "see, reported evidence",
-          "features": {
-            "verb": "see",
-            "timeAspect": "plain",
-            "evidence": "reported"
-          }
-        }
-      ],
-      "slots": [
-        {
-          "label": "Verb stem",
-          "hint": "Compare each stem with the endings that follow it.",
-          "options": [
-            {
-              "form": "miku",
-              "features": {
-                "verb": "eat"
-              }
-            },
-            {
-              "form": "puri",
-              "features": {
-                "verb": "walk"
-              }
-            },
-            {
-              "form": "riku",
-              "features": {
-                "verb": "see"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Verb ending",
-          "hint": "Compare the plain, progressive, and past examples.",
-          "options": [
-            {
-              "form": "∅",
-              "features": {
-                "timeAspect": "plain"
-              }
-            },
-            {
-              "form": "-ya",
-              "features": {
-                "timeAspect": "progressive"
-              }
-            },
-            {
-              "form": "-rqa",
-              "features": {
-                "timeAspect": "past"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Evidence ending",
-          "hint": "Compare what the speaker knows directly, hears, or infers.",
-          "options": [
-            {
-              "form": "-m",
-              "features": {
-                "evidence": "direct"
-              }
-            },
-            {
-              "form": "-sh",
-              "features": {
-                "evidence": "reported"
-              }
-            },
-            {
-              "form": "-tr",
-              "features": {
-                "evidence": "conjectural"
-              }
-            }
-          ]
-        }
-      ],
-      "targets": [
-        {
-          "id": "eat-past-conjecture",
-          "prompt": "The speaker infers that someone ate",
-          "features": {
-            "verb": "eat",
-            "timeAspect": "past",
-            "evidence": "conjectural"
-          }
-        },
-        {
-          "id": "walk-progressive-direct",
-          "prompt": "The speaker has direct experience of someone walking",
-          "features": {
-            "verb": "walk",
-            "timeAspect": "progressive",
-            "evidence": "direct"
-          }
-        },
-        {
-          "id": "see-past-conjecture",
-          "prompt": "The speaker infers that someone saw",
-          "features": {
-            "verb": "see",
-            "timeAspect": "past",
-            "evidence": "conjectural"
-          }
-        },
-        {
-          "id": "eat-progressive-reported",
-          "prompt": "The speaker heard that someone is eating",
-          "features": {
-            "verb": "eat",
-            "timeAspect": "progressive",
-            "evidence": "reported"
-          }
-        },
-        {
-          "id": "walk-past-conjecture",
-          "prompt": "The speaker infers that someone walked",
-          "features": {
-            "verb": "walk",
-            "timeAspect": "past",
-            "evidence": "conjectural"
-          }
-        }
-      ],
-      "sources": [
-        {
-          "title": "A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/book/83",
-          "evidence": "a longer section is dedicated to the language’s unusual evidential system"
-        },
-        {
-          "title": "Shimelman, A Grammar of Yauyos Quechua, Language Science Press",
-          "url": "https://langsci-press.org/catalog/view/83/87/637-1.pdf#page=290",
-          "evidence": "direct -mI, reportative -shI, and conjectural -trI; after a short vowel: -m, -sh, -tr"
+          "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
         }
       ]
     }

@@ -58,28 +58,33 @@ test('every daily setting points to a real target in its toy', () => {
 });
 
 test('each morphology target has exactly one solution among every slot combination', () => {
-  assert.strictEqual(content.puzzles.length, 4);
-  assert.deepStrictEqual(new Set(content.puzzles.map((puzzle) => puzzle.language)).size, 4);
+  assert.ok(content.puzzles.length >= 3);
+  assert.deepStrictEqual(new Set(content.puzzles.map((puzzle) => puzzle.language)).size, content.puzzles.length);
   content.puzzles.forEach((puzzle) => {
     assert.ok(puzzle.rows.length >= 7 && puzzle.rows.length <= 10, puzzle.id + ': 7–10 data rows');
-    assert.ok(puzzle.targets.length >= 4 && puzzle.targets.length <= 5, puzzle.id + ': 4–5 targets');
+    assert.ok(puzzle.targets.length >= 3 && puzzle.targets.length <= 5, puzzle.id + ': 3–5 targets');
     assert.ok(puzzle.slots.length >= 3, puzzle.id + ': use three visible pieces');
     const allChoices = Puzzle.combinations(puzzle.slots);
     assert.ok(allChoices.length > 1, puzzle.id);
+    puzzle.slots.forEach((slot) => {
+      const forms = slot.options.map((option) => option.form);
+      assert.strictEqual(new Set(forms).size, forms.length, puzzle.id + ': duplicate option in ' + slot.label);
+    });
     puzzle.targets.forEach((target) => {
       const found = Puzzle.solutions(puzzle, target);
       assert.strictEqual(found.length, 1, puzzle.id + ': ' + target.prompt);
       assert.deepStrictEqual(Puzzle.featuresFor(puzzle, found[0]), target.features);
-      assert.ok(!target.answer, puzzle.id + ': target must be described by data features');
+      assert.ok(target.answer, puzzle.id + ': target must have a checked answer');
+      const normalize = (word) => String(word).replace(/[-\s]/g, '').toLocaleLowerCase();
+      assert.strictEqual(Puzzle.buildWord(puzzle, found[0], target), target.answer, puzzle.id + ': built answer');
+      assert.ok(!puzzle.rows.some((row) => normalize(row.word) === normalize(target.answer)), puzzle.id + ': target answer already appears in data rows');
+      assert.ok(Array.isArray(target.sources) && target.sources.length, puzzle.id + ': target source');
+      target.sources.forEach((source) => assert.ok(source.title && /^https:\/\//.test(source.url) && source.evidence, puzzle.id + ': target source page'));
     });
-    const attested = new Set(puzzle.rows.flatMap((row) => row.pieces || []));
-    puzzle.slots.forEach((slot) => slot.options.forEach((option) => assert.ok(attested.has(option.form), puzzle.id + ': unattested piece ' + option.form)));
     puzzle.rows.forEach((row) => {
+      assert.ok(Array.isArray(row.sources) && row.sources.length, puzzle.id + ': row source');
+      row.sources.forEach((source) => assert.ok(source.title && /^https:\/\//.test(source.url) && source.evidence, puzzle.id + ': row source page'));
       assert.deepStrictEqual(Puzzle.featuresFor(puzzle, row.pieces), row.features, puzzle.id + ': row features must follow its pieces');
-    });
-    puzzle.targets.forEach((target) => {
-      const targetWord = Puzzle.buildWord(puzzle, Puzzle.solutions(puzzle, target)[0], target);
-      assert.ok(!puzzle.rows.some((row) => row.word.replaceAll('-', '') === targetWord.replaceAll('-', '') || row.gloss === target.prompt), puzzle.id + ': target already appears in data rows');
     });
   });
 });

@@ -24,12 +24,13 @@
     var tokens = (puzzle.slots || []).map(function (slot, i) { return form(choice[i]); });
     if (puzzle.id === 'turkish-plural' && tokens[0] && tokens[1]) {
       var plural = tokens[1] === '∅' ? '' : tokens[1].slice(1);
-      var word = tokens[0] + (plural ? '-' + plural : '');
-      if (tokens[2] === '-(s)I') {
+      var word = tokens[0] + plural;
+      if (tokens[2] === 'its ending') {
         var ending = { e: 'i', i: 'i', ö: 'ü', ü: 'ü', a: 'ı', ı: 'ı', o: 'u', u: 'u' };
         var lastVowel = (plural || tokens[0]).toLocaleLowerCase().match(/[eioöüaıu]/g);
         var vowel = lastVowel && ending[lastVowel[lastVowel.length - 1]];
-        word += vowel ? '-' + vowel : '';
+        var endsInVowel = /[eioöüaıu]$/i.test(plural || tokens[0]);
+        word += vowel ? (endsInVowel ? 's' : '') + vowel : '';
       }
       return word;
     }
