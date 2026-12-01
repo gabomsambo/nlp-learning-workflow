@@ -18,7 +18,7 @@ from fastapi.templating import Jinja2Templates
 # db.get_client() reads os.environ directly rather than going through Settings.
 load_dotenv()
 
-from .routers import dashboard, papers, lessons, quiz, pipeline, analytics, pillars, discovery, podcast, activity, daily_run
+from .routers import dashboard, papers, lessons, quiz, pipeline, analytics, pillars, discovery, podcast, activity, daily_run, linguistics
 from .routers.api import pillars as api_pillars, uploads as api_uploads, quiz as api_quiz, discovery as api_discovery, podcast as api_podcast, pipeline_runs as api_pipeline_runs, papers as api_papers, system_status as api_system_status, graph as api_graph, map as api_map, queue_external as api_queue_external, spend as api_spend, playground_runner as api_playground_runner, playgrounds as api_playgrounds
 from .routers.api import follow_along as api_follow_along
 from .routers.api import connections as api_connections
@@ -163,6 +163,7 @@ def create_app() -> FastAPI:
     app.include_router(pillars.router)
     app.include_router(discovery.router)
     app.include_router(podcast.router)
+    app.include_router(linguistics.router)
 
     @app.get("/health")
     async def health() -> dict[str, Any]:

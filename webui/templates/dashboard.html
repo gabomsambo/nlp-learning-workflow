@@ -13,6 +13,12 @@
     <p class="today-summary">{{ view.summary }}</p>
   </header>
 
+  <a class="card today-linguistics" href="/linguistics/" aria-label="Open today's five-minute linguistics activity">
+    <span class="today-linguistics-icon" aria-hidden="true">æ</span>
+    <span><strong data-today-ling-title>Five minutes of linguistics</strong><small data-today-ling-prompt>Today's sound, puzzle, word history, or odd sentence</small></span>
+    <span aria-hidden="true">→</span>
+  </a>
+
   <div class="today-grid">
     <article class="card today-plan" aria-labelledby="plan-heading">
       <h2 id="plan-heading" class="card-title">Today's plan</h2>
@@ -198,6 +204,8 @@
 <script id="today-data" type="application/json">{{ view.payload_json | safe }}</script>
 {% endblock %}
 {% block scripts %}
+<script src="/static/linguistics/daily-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script type="module" src="/static/linguistics/today-linguistics.js?v={{ asset_v | default('1', true) }}"></script>
 <script src="/static/run-progress.js?v={{ asset_v | default('1', true) }}"></script>
 <script src="/static/today.js?v={{ asset_v | default('1', true) }}"></script>
 {% endblock %}

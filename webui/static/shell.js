@@ -37,6 +37,7 @@
     { id: 'library', label: 'Library', href: '/papers/', sequence: ['g', 'l'], keys: 'G then L' },
     { id: 'map', label: 'Paper map', href: '/papers/map', sequence: ['g', 'm'], keys: 'G then M' },
     { id: 'lessons', label: 'Lessons', href: '/lessons/', sequence: ['g', 'e'], keys: 'G then E' },
+    { id: 'linguistics', label: 'Linguistics', href: '/linguistics/', sequence: ['g', 'u'], keys: 'G then U' },
     { id: 'listen', label: 'Listen', href: '/podcast/', sequence: ['g', 'i'], keys: 'G then I' },
     { id: 'add', label: 'Add papers', href: '/discovery/', sequence: ['g', 'a'], keys: 'G then A' },
     { id: 'pillars', label: 'Pillars', href: '/pillars/', sequence: ['g', 'p'], keys: 'G then P' },

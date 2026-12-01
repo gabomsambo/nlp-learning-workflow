@@ -1,0 +1,37 @@
+import { sound } from './sound.js';
+const core = window.LinguisticsSoundCore;
+const edge = ['i', 'e', 'ɛ', 'a', 'ɑ', 'ɔ', 'o', 'u'];
+function mountVowels(host, setting) {
+  let position = setting ? [setting.f1, setting.f2] : [390, 2300], active = false, quiz = null, rounds = 0, total = 0, animation = 0, chordSound = false;
+  host.innerHTML = '<div class="ling-vowel-play"><svg class="ling-vowel-field" tabindex="0" role="application" aria-label="Vowel field. Drag or use arrow keys to explore. Press space to sound the vowel."></svg><svg class="ling-head" viewBox="0 0 320 320" role="img" aria-label="Head cutaway with a movable tongue"></svg></div><p class="ling-live" aria-live="polite">High and front is top left; low and back is bottom right.</p><div class="ling-actions"><button type="button" class="btn btn-primary" data-ear>Test my ear</button><button type="button" class="btn btn-secondary" data-mystery hidden>Hear it again</button><button type="button" class="btn btn-secondary" data-vowel-edge>Play the edge</button><button type="button" class="btn btn-secondary" data-vowel-quiet>Stop sound</button></div>';
+  const svg = host.querySelector('.ling-vowel-field'), head = host.querySelector('.ling-head'), output = host.querySelector('.ling-live');
+  const ear = host.querySelector('[data-ear]'), mystery = host.querySelector('[data-mystery]');
+  function draw() {
+    const width = svg.clientWidth || 420, height = svg.clientHeight || 330, nearest = core.nearest(...position), [x,y] = core.toPoint(...position,width,height);
+    const points = edge.map(ipa => { const vowel = core.VOWELS.find(v => v.ipa === ipa); return core.toPoint(vowel.f1,vowel.f2,width,height).join(','); }).join(' ');
+    svg.innerHTML = '<polygon points="'+points+'" fill="var(--ling-field)" stroke="var(--ling-line)" stroke-width="2"/>' + core.VOWELS.map(v => { const [vx,vy]=core.toPoint(v.f1,v.f2,width,height); return '<text x="'+vx+'" y="'+(vy+8)+'" text-anchor="middle" class="ling-ipa '+(!quiz&&v===nearest?'is-near':'')+'">'+v.ipa+'</text>'; }).join('') + (quiz?'':'<circle cx="'+x+'" cy="'+y+'" r="17" class="ling-you"/>') + '<text x="14" y="22" class="ling-small">High, front</text><text x="14" y="'+(height-12)+'" class="ling-small">Low</text><text x="'+(width-14)+'" y="22" text-anchor="end" class="ling-small">Back</text>';
+    const open = core.clamp((Math.log(position[0])-Math.log(core.LIMITS.f1Min))/(Math.log(core.LIMITS.f1Max)-Math.log(core.LIMITS.f1Min)),0,1), back=core.clamp((Math.log(core.LIMITS.f2Max)-Math.log(position[1]))/(Math.log(core.LIMITS.f2Max)-Math.log(core.LIMITS.f2Min)),0,1), tx=111+back*77, ty=148+open*40, gap=4+open*14;
+    head.innerHTML='<path d="M92 20C150-12 262 4 284 92C298 156 270 190 262 226L268 320H150L146 280C118 290 88 284 84 264C82 250 88 240 82 232L86 150L60 128C56 118 78 92 82 74C80 52 80 34 92 20Z" class="ling-skin"/><path d="M78 162C86 150 92 144 106 138C140 122 178 122 206 142C226 160 232 196 232 320H196C198 280 192 254 176 238L104 226L80 '+(170+gap)+'Z" fill="var(--ling-ink)"/><path d="M98 222C92 206 '+(tx-46)+' '+(ty+16)+' '+(tx-18)+' '+(ty+3)+'C'+(tx+8)+' '+(ty-5)+' 186 224 208 268C200 272 188 258 176 246Z" fill="var(--ling-tongue)"/><circle cx="112" cy="84" r="6" fill="var(--ling-ink)"/><text x="304" y="306" text-anchor="end" class="ling-big-ipa">'+(quiz?'?':nearest.ipa)+'</text>';
+    if (!quiz) output.textContent='['+nearest.ipa+'] '+nearest.hint+'. About '+Math.round(position[0])+' and '+Math.round(position[1])+' Hz.';
+  }
+  function point(event) { const rect=svg.getBoundingClientRect(); position=core.fromPoint(event.clientX-rect.left,event.clientY-rect.top,rect.width,rect.height); }
+  function answer() {
+    if(!quiz)return;
+    const score=Math.round(100*Math.exp(-core.distance(position,quiz)*2.2)),vowel=core.nearest(...quiz);
+    rounds+=1;total+=score;position=quiz;quiz=null;mystery.hidden=true;ear.textContent='Another one';sound.stop();sound.play({f1:position[0],f2:position[1]}).catch(()=>{});draw();
+    output.textContent=score+' out of 100. It was closest to ['+vowel.ipa+'], '+vowel.hint+'. Average: '+Math.round(total/rounds)+' over '+rounds+' '+(rounds===1?'try':'tries')+'.';
+  }
+  async function ask() {
+    const vowel=core.VOWELS[Math.floor(Math.random()*core.VOWELS.length)];quiz=[vowel.f1*(.95+Math.random()*.1),vowel.f2*(.95+Math.random()*.1)];mystery.hidden=false;ear.textContent='Give up';output.textContent='Listen, then tap where that vowel lives.';draw();try{await sound.play({f1:quiz[0],f2:quiz[1]});}catch(error){output.textContent=error.message;}
+  }
+  svg.addEventListener('pointerdown', event => { event.preventDefault(); if(animation){cancelAnimationFrame(animation);animation=0;chordSound=false;sound.stop();} if(quiz){point(event);answer();return;} active=true; svg.setPointerCapture(event.pointerId); point(event); sound.startVowel(...position).catch(err => output.textContent=err.message); draw(); });
+  svg.addEventListener('pointermove', event => { if(!active)return; event.preventDefault(); point(event); sound.tuneVowel(...position); draw(); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name => svg.addEventListener(name, () => { active=false; sound.stop(); }));
+  svg.addEventListener('keydown', event => { if(event.code==='Space'){event.preventDefault();if(quiz){sound.play({f1:quiz[0],f2:quiz[1]}).catch(err=>output.textContent=err.message);return;}active=!active;if(active)sound.startVowel(...position).catch(err=>output.textContent=err.message);else sound.stop();return;} if(event.key==='Enter'&&quiz){event.preventDefault();answer();return;} const step={ArrowLeft:[1,1.06],ArrowRight:[1,1/1.06],ArrowUp:[1/1.06,1],ArrowDown:[1.06,1]}[event.key];if(!step)return;event.preventDefault();position=[core.clamp(position[0]*step[0],core.LIMITS.f1Min,core.LIMITS.f1Max),core.clamp(position[1]*step[1],core.LIMITS.f2Min,core.LIMITS.f2Max)];if(!quiz)sound.play({f1:position[0],f2:position[1]}).catch(err=>output.textContent=err.message);draw(); });
+  ear.addEventListener('click',()=>quiz?answer():ask());
+  mystery.addEventListener('click',()=>{if(quiz)sound.play({f1:quiz[0],f2:quiz[1]}).catch(err=>output.textContent=err.message);});
+  host.querySelector('[data-vowel-quiet]').addEventListener('click',()=>{active=false;if(animation)cancelAnimationFrame(animation);animation=0;chordSound=false;sound.stop();});
+  host.querySelector('[data-vowel-edge]').addEventListener('click',async()=>{if(animation)cancelAnimationFrame(animation);if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(const ipa of edge){const vowel=core.VOWELS.find(row=>row.ipa===ipa);position=[vowel.f1,vowel.f2];draw();try{await sound.play({f1:vowel.f1,f2:vowel.f2,duration:.42});}catch(error){output.textContent=error.message;break;}}sound.stop();return;}const start=performance.now(),duration=4200;const step=now=>{const amount=Math.min(1,(now-start)/duration)*(edge.length-1),index=Math.min(edge.length-2,Math.floor(amount)),fraction=amount-index,a=core.VOWELS.find(v=>v.ipa===edge[index]),b=core.VOWELS.find(v=>v.ipa===edge[index+1]);position=core.interpolate([a.f1,a.f2],[b.f1,b.f2],fraction);if(!chordSound){chordSound=true;sound.startVowel(...position).catch(err=>output.textContent=err.message);}sound.tuneVowel(...position);draw();if(amount<edge.length-1)animation=requestAnimationFrame(step);else{animation=0;chordSound=false;sound.stop();}};animation=requestAnimationFrame(step);});
+  new ResizeObserver(draw).observe(svg); draw();
+}
+export { mountVowels };
