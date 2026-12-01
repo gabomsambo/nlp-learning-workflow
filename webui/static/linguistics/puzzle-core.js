@@ -34,8 +34,8 @@
       }
       return word;
     }
-    if (puzzle.template) return puzzle.template.replace(/\{root\}/g, String(target && target.root || puzzle.root || '')).replace(/\{slot(\d+)\}/g, function (_, index) { return tokens[Number(index)] || ''; });
-    return (puzzle.prefix || '') + tokens.join('') + (puzzle.root || '');
+    if (puzzle.template) return puzzle.template.replace(/\{root\}/g, String(target && target.root || puzzle.root || '')).replace(/\{slot(\d+)\}/g, function (_, index) { var token = tokens[Number(index)] || ''; return token === '∅' ? '' : token; });
+    return (puzzle.prefix || '') + tokens.map(function (token) { return token === '∅' ? '' : token; }).join('') + (puzzle.root || '');
   }
   function matches(puzzle, target, choice) {
     if (!puzzle || !target || !target.features) return false;

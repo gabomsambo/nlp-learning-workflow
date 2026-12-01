@@ -5,12 +5,12 @@
       "kind": "puzzle",
       "toy": "morphology-puzzle",
       "title": "Swahili: They loved you",
-      "prompt": "They loved you",
+      "prompt": "Build it from the verb pieces.",
       "sources": [
         {
-          "title": "Hayes, Introductory Phonology, Swahili morphology data",
-          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-          "evidence": "ni-na-ku-pénda “I love you”"
+          "title": "Swahili grammar, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+          "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
         }
       ],
       "setting": {
@@ -23,7 +23,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "I saw the man with the telescope.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Try attaching the last phrase two ways.",
       "sources": [
         {
           "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
@@ -40,7 +40,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [i]",
-      "prompt": "A bright, high vowel",
+      "prompt": "Place a high front vowel on the map.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -58,7 +58,7 @@
       "kind": "word-history",
       "toy": "word-history",
       "title": "Why is salary called that?",
-      "prompt": "The familiar salt story is only a possible explanation of the Roman allowance.",
+      "prompt": "Trace salary through its older forms.",
       "sources": [
         {
           "title": "American Heritage Dictionary: salary",
@@ -74,13 +74,13 @@
       "id": "puzzle-swahili-love-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Swahili: You will love them",
-      "prompt": "You will love them",
+      "title": "Swahili: You will love me",
+      "prompt": "Try another mix of subject and time.",
       "sources": [
         {
-          "title": "Hayes, Introductory Phonology, Swahili morphology data",
-          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-          "evidence": "ni-na-ku-pénda “I love you”"
+          "title": "Swahili grammar, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+          "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
         }
       ],
       "setting": {
@@ -93,7 +93,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "Old men and women waited.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Try grouping the old men and women two ways.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -110,7 +110,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [e]",
-      "prompt": "A mid, front vowel",
+      "prompt": "Find a mid front vowel in the field.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -128,7 +128,7 @@
       "kind": "word-history",
       "toy": "word-history",
       "title": "Why is candidate called that?",
-      "prompt": "The modern political sense kept the clothing metaphor.",
+      "prompt": "Follow candidate back to its Latin root.",
       "sources": [
         {
           "title": "American Heritage Dictionary: candidate",
@@ -144,13 +144,13 @@
       "id": "puzzle-swahili-love-3",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Swahili: He or she loves me",
-      "prompt": "He or she loves me",
+      "title": "Swahili: We love you",
+      "prompt": "Move the object marker into place.",
       "sources": [
         {
-          "title": "Hayes, Introductory Phonology, Swahili morphology data",
-          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-          "evidence": "ni-na-ku-pénda “I love you”"
+          "title": "Swahili grammar, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+          "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
         }
       ],
       "setting": {
@@ -163,7 +163,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "Visiting relatives can be boring.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Is visiting an activity or a description?",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -180,7 +180,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [ɛ]",
-      "prompt": "A more open front vowel",
+      "prompt": "Move toward a more open front vowel.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -198,7 +198,7 @@
       "kind": "word-history",
       "toy": "word-history",
       "title": "Why is window called that?",
-      "prompt": "It first referred to an unglazed opening, often in a roof.",
+      "prompt": "See how window joined two old words.",
       "sources": [
         {
           "title": "American Heritage Dictionary: window",
@@ -214,13 +214,13 @@
       "id": "puzzle-swahili-love-4",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Swahili: We loved you",
-      "prompt": "We loved you",
+      "title": "Swahili: I will love",
+      "prompt": "Build the word for a future action.",
       "sources": [
         {
-          "title": "Hayes, Introductory Phonology, Swahili morphology data",
-          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-          "evidence": "ni-na-ku-pénda “I love you”"
+          "title": "Swahili grammar, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+          "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
         }
       ],
       "setting": {
@@ -233,7 +233,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "The duck is ready to eat.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Who is ready to do the eating?",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -250,7 +250,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [a]",
-      "prompt": "A wide, open vowel",
+      "prompt": "Try the widest open vowel.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -268,7 +268,7 @@
       "kind": "word-history",
       "toy": "word-history",
       "title": "Why is muscle called that?",
-      "prompt": "Greek mys also meant both mouse and muscle.",
+      "prompt": "Find the small creature inside muscle.",
       "sources": [
         {
           "title": "American Heritage Dictionary: muscle",
@@ -281,29 +281,11 @@
       }
     },
     {
-      "id": "puzzle-swahili-love-5",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Swahili: I will love them",
-      "prompt": "I will love them",
-      "sources": [
-        {
-          "title": "Hayes, Introductory Phonology, Swahili morphology data",
-          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-          "evidence": "ni-na-ku-pénda “I love you”"
-        }
-      ],
-      "setting": {
-        "puzzle": "swahili-love",
-        "target": 4
-      }
-    },
-    {
       "id": "sentence-every-book",
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "Every student read a book.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Which book does each student read?",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -320,7 +302,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [ɑ]",
-      "prompt": "An open, back vowel",
+      "prompt": "Move back to an open back vowel.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -338,7 +320,7 @@
       "kind": "word-history",
       "toy": "word-history",
       "title": "Why is clue called that?",
-      "prompt": "The spelling clue is linked to the older clew.",
+      "prompt": "Follow clue through a winding path.",
       "sources": [
         {
           "title": "American Heritage Dictionary: clue",
@@ -351,29 +333,11 @@
       }
     },
     {
-      "id": "puzzle-turkish-plural-1",
-      "kind": "puzzle",
-      "toy": "morphology-puzzle",
-      "title": "Turkish: Make “house” plural",
-      "prompt": "Make “house” plural",
-      "sources": [
-        {
-          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
-          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-          "evidence": "I-type vowel harmony or four-fold vowel harmony"
-        }
-      ],
-      "setting": {
-        "puzzle": "turkish-plural",
-        "target": 0
-      }
-    },
-    {
       "id": "sentence-student-book-scope",
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "A student read every book.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Try switching which phrase takes widest scope.",
       "sources": [
         {
           "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
@@ -390,7 +354,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [o]",
-      "prompt": "A high, rounded back vowel",
+      "prompt": "Find the close-mid rounded back vowel.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -408,7 +372,7 @@
       "kind": "word-history",
       "toy": "word-history",
       "title": "Why is nice called that?",
-      "prompt": "The path from “ignorant” to “pleasant” took centuries.",
+      "prompt": "Watch nice change its meaning.",
       "sources": [
         {
           "title": "American Heritage Dictionary: nice",
@@ -425,17 +389,17 @@
       "kind": "puzzle",
       "toy": "morphology-puzzle",
       "title": "Turkish: Make “car” plural",
-      "prompt": "Make “car” plural",
+      "prompt": "Put the plural ending in place.",
       "sources": [
         {
-          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
-          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-          "evidence": "I-type vowel harmony or four-fold vowel harmony"
+          "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+          "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+          "evidence": "araba-lar (car-plural)"
         }
       ],
       "setting": {
         "puzzle": "turkish-plural",
-        "target": 1
+        "target": 0
       }
     },
     {
@@ -443,7 +407,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "The horse raced past the barn fell.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Read carefully; the verb arrives late.",
       "sources": [
         {
           "title": "Foundations of Statistical Natural Language Processing, Manning and Schütze, p. 138",
@@ -460,7 +424,7 @@
       "kind": "sound",
       "toy": "vowel-field",
       "title": "Find [u]",
-      "prompt": "A very high, rounded vowel",
+      "prompt": "Compare a close rounded back vowel.",
       "sources": [
         {
           "title": "MIT Speech: vowel formant chart",
@@ -478,17 +442,17 @@
       "kind": "puzzle",
       "toy": "morphology-puzzle",
       "title": "Turkish: Add the “its” ending to “seagull”",
-      "prompt": "Add the “its” ending to “seagull”",
+      "prompt": "Find the ending that fits the stem.",
       "sources": [
         {
-          "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
+          "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 9",
           "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-          "evidence": "I-type vowel harmony or four-fold vowel harmony"
+          "evidence": "Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
         }
       ],
       "setting": {
         "puzzle": "turkish-plural",
-        "target": 2
+        "target": 1
       }
     },
     {
@@ -496,7 +460,7 @@
       "kind": "odd-sentence",
       "toy": "two-readings",
       "title": "The old man the boats.",
-      "prompt": "Tap to compare two readings.",
+      "prompt": "Can you spot the hidden verb?",
       "sources": [
         {
           "title": "Sharon Goldwater, Human Parsing lecture, University of Edinburgh, p. 8",
@@ -512,8 +476,8 @@
       "id": "sound-bp-1",
       "kind": "sound",
       "toy": "bp-lab",
-      "title": "Hear a b/p boundary at 0 ms",
-      "prompt": "Compare a 0 ms voice delay. Which sound does it make?",
+      "title": "Hear a short voice delay",
+      "prompt": "Listen for how voicing changes with time.",
       "sources": [
         {
           "title": "Testing the double phonemic boundary in bilinguals",
@@ -530,12 +494,12 @@
       "kind": "puzzle",
       "toy": "morphology-puzzle",
       "title": "Japanese: As for Tanaka, say “studies English”",
-      "prompt": "As for Tanaka, say “studies English”",
+      "prompt": "Build a topic and what follows.",
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
           "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
-          "evidence": "Object Marker -o follows the object noun"
+          "evidence": "Tanaka-san-wa, bangohan-o tsukurimasu; Michiko-san-wa, eego-o benkyooshimasu."
         }
       ],
       "setting": {
@@ -548,7 +512,7 @@
       "kind": "sound",
       "toy": "vowel-shift",
       "title": "Turn the English vowel clock",
-      "prompt": "Follow one long vowel from Middle English toward today.",
+      "prompt": "Watch English long vowels move through time.",
       "sources": [
         {
           "title": "Long-Vowel Shifts in English, Cambridge University Press",
@@ -564,13 +528,13 @@
       "id": "puzzle-japanese-particles-2",
       "kind": "puzzle",
       "toy": "morphology-puzzle",
-      "title": "Japanese: Use the page’s tennis phrase with Michiko as the topic",
-      "prompt": "Use the page’s tennis phrase with Michiko as the topic",
+      "title": "Japanese: As for Michiko, say “plays tennis”",
+      "prompt": "Use the printed tennis line as a clue.",
       "sources": [
         {
           "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
           "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
-          "evidence": "Object Marker -o follows the object noun"
+          "evidence": "Tanaka-san-wa, tenisu-o shimasu; Michiko-san-wa, eego-o benkyooshimasu."
         }
       ],
       "setting": {
@@ -586,7 +550,7 @@
       "title": "Crack a Swahili verb",
       "template": "{slot0}{slot1}{slot2}penda",
       "phenomenon": "Swahili verb prefixes",
-      "explanation": "Swahili packs subject, time, and object markers before the verb; this works like a small finite-state word builder.",
+      "explanation": "Swahili verbs can put a subject marker first, a time marker next, and an object marker just before the verb stem.",
       "rows": [
         {
           "word": "ninapenda",
@@ -603,11 +567,12 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
+          ],
+          "label": "Built from these prefixes"
         },
         {
           "word": "unapenda",
@@ -624,11 +589,12 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
+          ],
+          "label": "Built from these prefixes"
         },
         {
           "word": "alipenda",
@@ -645,11 +611,12 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
+          ],
+          "label": "Built from these prefixes"
         },
         {
           "word": "tulipenda",
@@ -666,11 +633,12 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
+          ],
+          "label": "Built from these prefixes"
         },
         {
           "word": "watapenda",
@@ -687,11 +655,12 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
+          ],
+          "label": "Built from these prefixes"
         },
         {
           "word": "ninakupenda",
@@ -708,11 +677,12 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
+          ],
+          "label": "Built from these prefixes"
         },
         {
           "word": "alinipenda",
@@ -729,38 +699,18 @@
           },
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
-          ]
-        },
-        {
-          "word": "tutawapenda",
-          "pieces": [
-            "tu",
-            "ta",
-            "wa"
           ],
-          "gloss": "we will love them",
-          "features": {
-            "subject": "1pl",
-            "time": "future",
-            "object": "3pl"
-          },
-          "sources": [
-            {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
-            }
-          ]
+          "label": "Built from these prefixes"
         }
       ],
       "slots": [
         {
           "label": "First piece",
-          "hint": "Compare who is doing it in the first two rows.",
+          "hint": "Compare the subject prefixes in the examples and table.",
           "options": [
             {
               "form": "ni",
@@ -796,7 +746,7 @@
         },
         {
           "label": "Middle piece",
-          "hint": "Compare the time in alipenda and watapenda.",
+          "hint": "Compare the past, present, and future markers in the table.",
           "options": [
             {
               "form": "na",
@@ -820,7 +770,7 @@
         },
         {
           "label": "Last piece",
-          "hint": "Compare ninapenda with ninakupenda, then look at alinipenda.",
+          "hint": "The object marker comes just before the verb stem.",
           "options": [
             {
               "form": "∅",
@@ -839,12 +789,6 @@
               "features": {
                 "object": "2sg"
               }
-            },
-            {
-              "form": "wa",
-              "features": {
-                "object": "3pl"
-              }
             }
           ]
         }
@@ -861,86 +805,69 @@
           "answer": "walikupenda",
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
           ]
         },
         {
-          "id": "you-future-them",
-          "prompt": "You will love them",
+          "id": "you-future-me",
+          "prompt": "You will love me",
           "features": {
             "subject": "2sg",
             "time": "future",
-            "object": "3pl"
-          },
-          "answer": "utawapenda",
-          "sources": [
-            {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
-            }
-          ]
-        },
-        {
-          "id": "she-present-me",
-          "prompt": "He or she loves me",
-          "features": {
-            "subject": "3sg",
-            "time": "present",
             "object": "1sg"
           },
-          "answer": "ananipenda",
+          "answer": "utanipenda",
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
           ]
         },
         {
-          "id": "we-past-you",
-          "prompt": "We loved you",
+          "id": "we-present-you",
+          "prompt": "We love you",
           "features": {
             "subject": "1pl",
-            "time": "past",
+            "time": "present",
             "object": "2sg"
           },
-          "answer": "tulikupenda",
+          "answer": "tunakupenda",
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
           ]
         },
         {
-          "id": "i-future-them",
-          "prompt": "I will love them",
+          "id": "i-future",
+          "prompt": "I will love",
           "features": {
             "subject": "1sg",
             "time": "future",
-            "object": "3pl"
+            "object": "none"
           },
-          "answer": "nitawapenda",
+          "answer": "nitapenda",
           "sources": [
             {
-              "title": "Hayes, Introductory Phonology, Swahili morphology data",
-              "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-              "evidence": "ni-na-ku-pénda “I love you”"
+              "title": "Swahili grammar, Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+              "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
             }
           ]
         }
       ],
       "sources": [
         {
-          "title": "Hayes, Introductory Phonology, Swahili morphology data",
-          "url": "https://vulms.vu.edu.pk/Courses/ENG507/Downloads/Introductory%20Phonology%20by%20Hayes.pdf#page=127",
-          "evidence": "ni-na-ku-pénda “I love you”"
+          "title": "Swahili grammar, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Swahili_grammar",
+          "evidence": "Table entries: “1st sing. | ni-”, “2nd sing. | u-”, “1 | a-”, “1st plur. | tu-”, “2 | wa-”; “Past | -li-”, “Present ‘Definite’ | -na-”, “Future | -ta-”; examples “anakupenda”, “nipe”, “nilipokupikia”; “-pend(a)”, “-love”; verb order “Subject prefix … TAM prefix … Object prefix … Verb stem”."
         }
       ]
     },
@@ -950,7 +877,7 @@
       "title": "Let the suffixes listen",
       "template": "{slot0}{slot1}{slot2}",
       "phenomenon": "Turkish vowel harmony across suffixes",
-      "explanation": "Turkish suffix vowels echo the stem. The page prints these exact forms: evler, arabalar, martısı, karesi, and kutusu.",
+      "explanation": "Turkish suffix vowels echo the last vowel of the stem.",
       "rows": [
         {
           "word": "kare-ler",
@@ -969,9 +896,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -992,9 +919,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -1015,9 +942,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -1038,9 +965,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -1061,9 +988,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -1084,9 +1011,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -1107,9 +1034,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
+              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar."
             }
           ]
         },
@@ -1130,9 +1057,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 9",
               "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "evidence": "Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
             }
           ]
         },
@@ -1153,9 +1080,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 9",
               "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "evidence": "Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
             }
           ]
         },
@@ -1176,9 +1103,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 9",
               "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "Plural: kare-ler, iş-ler, üzüm-ler, göz-ler; araba-lar, martı-lar, kutu-lar, koro-lar. Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
+              "evidence": "Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
             }
           ]
         }
@@ -1188,13 +1115,6 @@
           "label": "Word stem",
           "hint": "Compare which plural ending follows each stem.",
           "options": [
-            {
-              "form": "ev",
-              "features": {
-                "root": "house",
-                "stemHarmony": "front"
-              }
-            },
             {
               "form": "araba",
               "features": {
@@ -1207,13 +1127,6 @@
               "features": {
                 "root": "job",
                 "stemHarmony": "front"
-              }
-            },
-            {
-              "form": "kitap",
-              "features": {
-                "root": "book",
-                "stemHarmony": "back"
               }
             },
             {
@@ -1242,13 +1155,6 @@
               "features": {
                 "root": "seagull",
                 "stemHarmony": "back"
-              }
-            },
-            {
-              "form": "ütü",
-              "features": {
-                "root": "iron",
-                "stemHarmony": "front"
               }
             },
             {
@@ -1296,7 +1202,7 @@
         },
         {
           "label": "Possessive ending",
-          "hint": "Choose “its ending.” The printed forms are -sı, -su, -si, and -sü; the extra s follows a vowel.",
+          "hint": "Compare the last vowel and whether the stem ends in a vowel.",
           "options": [
             {
               "form": "its ending",
@@ -1315,25 +1221,6 @@
       ],
       "targets": [
         {
-          "id": "house-plural",
-          "prompt": "Make “house” plural",
-          "answer": "evler",
-          "features": {
-            "root": "house",
-            "stemHarmony": "front",
-            "number": "plural",
-            "pluralHarmony": "front",
-            "possessive": "none"
-          },
-          "sources": [
-            {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 9",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=10",
-              "evidence": "Evler soğuk; the exercise lists ev for the plural ending"
-            }
-          ]
-        },
-        {
           "id": "car-plural",
           "prompt": "Make “car” plural",
           "answer": "arabalar",
@@ -1346,8 +1233,8 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 1",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=1",
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 8",
+              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=8",
               "evidence": "araba-lar (car-plural)"
             }
           ]
@@ -1365,28 +1252,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 9",
               "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "kare-ler, iş-ler, üzüm-ler, göz-ler; araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü"
-            }
-          ]
-        },
-        {
-          "id": "square-possessive",
-          "prompt": "Add the “its” ending to “square”",
-          "answer": "karesi",
-          "features": {
-            "root": "square",
-            "stemHarmony": "front",
-            "number": "singular",
-            "pluralHarmony": "none",
-            "possessive": "third-person-singular"
-          },
-          "sources": [
-            {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
-              "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "kare-ler, iş-ler, üzüm-ler, göz-ler; araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü"
+              "evidence": "Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
             }
           ]
         },
@@ -1403,9 +1271,9 @@
           },
           "sources": [
             {
-              "title": "A Student Grammar of Turkish, Cambridge University Press, p. 8",
+              "title": "A Student Grammar of Turkish, Cambridge University Press, printed p. 9",
               "url": "https://assets.cambridge.org/97805217/63462/excerpt/9780521763462_excerpt.pdf#page=9",
-              "evidence": "kare-ler, iş-ler, üzüm-ler, göz-ler; araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü"
+              "evidence": "Possessive: araba-sı, martı-sı, kutu-su, koro-su, kare-si, iki-si, ütü-sü, göz-ü."
             }
           ]
         }
@@ -1603,6 +1471,27 @@
               "evidence": "kono wain-wa oishii desu — as for this wine, it is delicious"
             }
           ]
+        },
+        {
+          "word": "Michiko-san-wa eego-o benkyooshimasu",
+          "pieces": [
+            "Michiko-san",
+            "-wa",
+            "eego-o benkyooshimasu"
+          ],
+          "gloss": "as for Michiko, study English",
+          "features": {
+            "noun": "Michiko",
+            "role": "topic",
+            "action": "study-English"
+          },
+          "sources": [
+            {
+              "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
+              "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
+              "evidence": "Michiko-san-wa, eego-o benkyooshimasu"
+            }
+          ]
         }
       ],
       "slots": [
@@ -1644,18 +1533,6 @@
               "form": "Michiko-san",
               "features": {
                 "noun": "Michiko"
-              }
-            },
-            {
-              "form": "Chris-san",
-              "features": {
-                "noun": "Chris"
-              }
-            },
-            {
-              "form": "Yoshiko-san",
-              "features": {
-                "noun": "Yoshiko"
               }
             },
             {
@@ -1765,13 +1642,13 @@
             {
               "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
               "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
-              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
+              "evidence": "Tanaka-san-wa, bangohan-o tsukurimasu; Michiko-san-wa, eego-o benkyooshimasu."
             }
           ]
         },
         {
           "id": "michiko-tennis",
-          "prompt": "Use the page’s tennis phrase with Michiko as the topic",
+          "prompt": "As for Michiko, say “plays tennis”",
           "answer": "Michiko-san-wa tenisu-o shimasu",
           "features": {
             "noun": "Michiko",
@@ -1782,7 +1659,7 @@
             {
               "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
               "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
-              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
+              "evidence": "Tanaka-san-wa, tenisu-o shimasu; Michiko-san-wa, eego-o benkyooshimasu."
             }
           ]
         },
@@ -1799,7 +1676,7 @@
             {
               "title": "MIT Japanese Material: Object Marker -O and Topic Marker -Wa",
               "url": "https://web.mit.edu/taikawa/japmaterial/ch4grammarparticle.html",
-              "evidence": "Tanaka-san-wa bangohan-o tsukurimasu; Michiko-san-wa eego-o benkyooshimasu; topic means roughly ‘as for’"
+              "evidence": "Tanaka-san-wa, bangohan-o tsukurimasu; Michiko-san-wa, eego-o benkyooshimasu."
             }
           ]
         }
@@ -1980,7 +1857,7 @@
     },
     {
       "id": "visiting-relatives",
-      "category": "lexical",
+      "category": "structural",
       "sentence": "Visiting relatives can be boring.",
       "readings": [
         {
@@ -1998,16 +1875,16 @@
       ],
       "sources": [
         {
-          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
-          "url": "https://plato.stanford.edu/entries/ambiguity/",
-          "evidence": "a word or phrase enjoying multiple meanings"
+          "title": "The Nature of Linguistic Variables, p. 189",
+          "url": "https://philarchive.org/archive/LARIAR-2#page=190",
+          "evidence": "“Visiting relatives can be boring.”; “relatives that visit us”; “action of visiting relatives”"
         }
       ],
       "authoredByRoom": true
     },
     {
       "id": "duck",
-      "category": "lexical",
+      "category": "structural",
       "sentence": "The duck is ready to eat.",
       "readings": [
         {
@@ -2025,9 +1902,9 @@
       ],
       "sources": [
         {
-          "title": "Ambiguity, Stanford Encyclopedia of Philosophy",
-          "url": "https://plato.stanford.edu/entries/ambiguity/",
-          "evidence": "a word or phrase enjoying multiple meanings"
+          "title": "The Nature of Linguistic Variables, Oxford University Press",
+          "url": "https://academic.oup.com/edited-volume/42642/chapter/358143380",
+          "evidence": "“The duck is ready [PRO to eat]”; prepared to be eaten or ready to eat something"
         }
       ],
       "authoredByRoom": true
@@ -2136,6 +2013,33 @@
           "title": "Sharon Goldwater, Human Parsing lecture, University of Edinburgh, p. 8",
           "url": "https://homepages.inf.ed.ac.uk/sgwater/teaching/lsa2015/lectures/day5-nup.pdf#page=8",
           "evidence": "the old man the boats"
+        }
+      ],
+      "authoredByRoom": true
+    },
+    {
+      "id": "bank-sense",
+      "category": "lexical",
+      "sentence": "I waited by the bank.",
+      "readings": [
+        {
+          "id": "river-bank",
+          "label": "By the river",
+          "structure": "[I waited by [the bank: river edge]]",
+          "meaning": "I waited next to the sloping land beside a river."
+        },
+        {
+          "id": "money-bank",
+          "label": "By the bank building",
+          "structure": "[I waited by [the bank: financial institution]]",
+          "meaning": "I waited next to the building where money is kept."
+        }
+      ],
+      "sources": [
+        {
+          "title": "American Heritage Dictionary, “bank”",
+          "url": "https://www.ahdictionary.com/word/search.html?q=BANK",
+          "evidence": "“The slope of land adjoining a body of water”; “A business establishment in which money is kept”"
         }
       ],
       "authoredByRoom": true

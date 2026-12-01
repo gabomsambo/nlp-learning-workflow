@@ -20,6 +20,8 @@ test('today selection uses local calendar dates, changes daily, and wraps only a
 
 test('the first 21 daily items have distinct titles and rotate activity kinds', () => {
   const first = content.items.slice(0, 21);
+  assert.strictEqual(new Set(content.items.map((item) => item.prompt)).size, content.items.length, 'each daily card gets its own second line');
+  assert.ok(content.items.every((item) => item.prompt !== item.title), 'a second line never repeats the title');
   assert.strictEqual(new Set(first.map((item) => item.title)).size, 21);
   first.forEach((item, index) => {
     if (index) assert.notStrictEqual(item.kind, first[index - 1].kind, item.id);
@@ -48,7 +50,8 @@ test('every daily setting points to a real target in its toy', () => {
     if (item.toy === 'morphology-puzzle') {
       const target = puzzles.get(setting.puzzle)?.targets[setting.target];
       assert.ok(target, item.id);
-      assert.strictEqual(item.prompt, target.prompt, item.id + ': today prompt must match selected target');
+      assert.notStrictEqual(item.prompt, target.prompt, item.id + ': card subline should add a clue, not repeat the target');
+      assert.notStrictEqual(item.prompt, item.title, item.id + ': card subline should differ from its title');
     }
     if (item.toy === 'word-history') assert.ok(histories.has(setting.history), item.id);
     if (item.toy === 'two-readings') assert.ok(sentences.has(setting.sentence), item.id);
@@ -77,6 +80,9 @@ test('each morphology target has exactly one solution among every slot combinati
       assert.ok(target.answer, puzzle.id + ': target must have a checked answer');
       const normalize = (word) => String(word).replace(/[-\s]/g, '').toLocaleLowerCase();
       assert.strictEqual(Puzzle.buildWord(puzzle, found[0], target), target.answer, puzzle.id + ': built answer');
+      const attestedPieces = new Set(puzzle.rows.flatMap((row) => row.pieces.map(String)));
+      found[0].forEach((piece) => assert.ok(attestedPieces.has(String(piece)), puzzle.id + ': target piece not shown in a data row: ' + piece));
+      assert.ok(!String(puzzle.explanation || '').toLocaleLowerCase().includes(String(target.answer).toLocaleLowerCase()), puzzle.id + ': explanation contains target answer');
       assert.ok(!puzzle.rows.some((row) => normalize(row.word) === normalize(target.answer)), puzzle.id + ': target answer already appears in data rows');
       assert.ok(Array.isArray(target.sources) && target.sources.length, puzzle.id + ': target source');
       target.sources.forEach((source) => assert.ok(source.title && /^https:\/\//.test(source.url) && source.evidence, puzzle.id + ': target source page'));
@@ -85,6 +91,7 @@ test('each morphology target has exactly one solution among every slot combinati
       assert.ok(Array.isArray(row.sources) && row.sources.length, puzzle.id + ': row source');
       row.sources.forEach((source) => assert.ok(source.title && /^https:\/\//.test(source.url) && source.evidence, puzzle.id + ': row source page'));
       assert.deepStrictEqual(Puzzle.featuresFor(puzzle, row.pieces), row.features, puzzle.id + ': row features must follow its pieces');
+      if (puzzle.id === 'swahili-love') assert.strictEqual(row.label, 'Built from these prefixes', puzzle.id + ': rows must be labelled as prefix-built');
     });
   });
 });
@@ -103,7 +110,7 @@ test('word histories have three to five sourced steps', () => {
 test('two-reading examples cover attachment, lexical, scope, and garden paths', () => {
   assert.ok(content.ambiguities.length >= 8);
   const categories = new Set(content.ambiguities.map((sentence) => sentence.category.toLowerCase()));
-  ['attachment', 'lexical', 'scope', 'garden path'].forEach((category) => assert.ok(categories.has(category), category));
+  ['attachment', 'lexical', 'scope', 'garden path', 'structural'].forEach((category) => assert.ok(categories.has(category), category));
   content.ambiguities.forEach((sentence) => assert.ok(Sentence.hasTwoReadings(sentence), sentence.id));
   assert.deepStrictEqual(Sentence.parseBrackets('[I saw [the man]]'), [{ children: ['I', 'saw', { children: ['the', 'man'] }] }]);
 });

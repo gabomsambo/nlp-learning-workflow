@@ -63,8 +63,12 @@
 .ling-reading-answer { margin-top: 14px; min-height: 50px; border-left: 3px solid var(--accent); padding-left: 12px; }
 .ling-tree { display: grid; gap: 4px; }
 .ling-tree-label { color: var(--muted); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: .06em; }
-.ling-tree-drawing { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin-top: 6px; color: var(--text); font: 500 14px/1.6 var(--font-mono); }
-.ling-constituent { display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; border-top: 2px solid var(--accent); padding: 3px 4px 0; margin-top: 4px; }
+.ling-tree-drawing { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px; margin-top: 6px; color: var(--text); font: 500 clamp(10px, 1.1vw, 14px)/1.6 var(--font-mono); }
+.ling-constituent { display: inline-flex; flex-wrap: wrap; position: relative; align-items: flex-start; gap: 3px; max-width: 100%; border-top: 2px solid var(--accent); padding: 3px .65em .2em; margin-top: 4px; }
+.ling-constituent::before, .ling-constituent::after { position: absolute; color: var(--accent); font-weight: 700; line-height: 1; }
+.ling-constituent::before { content: "["; top: .15em; left: 0; }
+.ling-constituent::after { content: "]"; right: 0; bottom: 0; }
+.ling-constituent > .ling-bracket { display: none; }
 .ling-bracket { color: var(--accent); font-weight: 700; }
 .ling-tree-leaf { display: inline-block; padding: 2px 3px; }
 .ling-meaning { margin: 8px 0 0; }
