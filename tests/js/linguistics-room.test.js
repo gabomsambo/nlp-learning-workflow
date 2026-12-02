@@ -8,6 +8,7 @@ const Bapa = require('../../webui/static/linguistics/bapa-core.js');
 const Puzzle = require('../../webui/static/linguistics/puzzle-core.js');
 const Sentence = require('../../webui/static/linguistics/sentence-core.js');
 const Curriculum = require('../../webui/static/linguistics/curriculum-core.js');
+const FieldNotes = require('../../webui/static/linguistics/field-notes-core.js');
 const content = JSON.parse(fs.readFileSync(path.join(__dirname, '../../webui/static/linguistics/content.json'), 'utf8'));
 
 test('today selection uses local calendar dates, changes daily, and wraps only at list end', () => {
@@ -64,6 +65,62 @@ test('the twelve area cards use the agreed order and have one sourced reading', 
   });
   const chapterUrls = content.areas.map((area) => area.chapter.url);
   assert.strictEqual(new Set(chapterUrls).size, chapterUrls.length, 'each area has a distinct chapter URL');
+});
+
+test('field notes are monthly human-checked cards with provenance', () => {
+  const areaIds = new Set(content.areas.map((area) => area.id));
+  assert.ok(Array.isArray(content.field_notes) && content.field_notes.length >= 1, 'field_notes is a list of months');
+  const seenUrls = new Set();
+  content.field_notes.forEach((month) => {
+    assert.match(month.month, /^\d{4}-\d{2}$/, 'month is YYYY-MM');
+    assert.match(month.checked, /^\d{4}-\d{2}-\d{2}$/, 'month has a checked date');
+    assert.ok(!Number.isNaN(Date.parse(`${month.checked}T00:00:00Z`)), 'month checked date is real');
+    assert.ok(Array.isArray(month.items) && month.items.length >= 1 && month.items.length <= 5, `${month.month}: at most five cards`);
+    month.items.forEach((item) => {
+      const label = `${month.month}: ${item.title || item.paper}`;
+      ['title', 'area', 'question', 'hand', 'paper', 'authors', 'url', 'doi', 'license', 'checked'].forEach((key) => {
+        assert.ok(key in item, `${label}: missing ${key}`);
+      });
+      ['title', 'question', 'hand', 'paper', 'authors', 'license'].forEach((key) => {
+        assert.ok(typeof item[key] === 'string' && item[key].trim(), `${label}: empty ${key}`);
+      });
+      assert.ok(areaIds.has(item.area), `${label}: unknown area ${item.area}`);
+      assert.ok(/^https:\/\//.test(item.url), `${label}: url must be https`);
+      if (/aclanthology\.org$/.test(new URL(item.url).hostname)) {
+        assert.match(item.url, /^https:\/\/aclanthology\.org\//, `${label}: ACL Anthology url`);
+      }
+      assert.match(item.checked, /^\d{4}-\d{2}-\d{2}$/, `${label}: checked date`);
+      assert.ok(!Number.isNaN(Date.parse(`${item.checked}T00:00:00Z`)), `${label}: checked date is real`);
+      if (item.doi) assert.match(item.doi, /^10\./, `${label}: DOI identifier`);
+      assert.ok(!seenUrls.has(item.url), `${label}: duplicate url`);
+      seenUrls.add(item.url);
+    });
+  });
+});
+
+test('field note helpers shorten authors, name the venue, and keep tried state safe', () => {
+  assert.strictEqual(FieldNotes.shortAuthors('Jennifer Hu'), 'Jennifer Hu');
+  assert.strictEqual(FieldNotes.shortAuthors('Jennifer Hu, Ethan Gotlieb Wilcox'), 'Jennifer Hu et al.');
+  assert.strictEqual(FieldNotes.shortAuthors(''), '');
+  assert.strictEqual(FieldNotes.venueFromUrl('https://aclanthology.org/2026.tacl-1.7/'), 'TACL 2026');
+  assert.strictEqual(FieldNotes.venueFromUrl('https://aclanthology.org/2026.acl-long.689/'), 'ACL 2026');
+  assert.strictEqual(FieldNotes.venueFromUrl('https://aclanthology.org/2025.emnlp-main.1484/'), 'EMNLP 2025');
+  assert.strictEqual(FieldNotes.venueFromUrl('https://aclanthology.org/2025.findings-emnlp.909/'), 'Findings of EMNLP 2025');
+  assert.strictEqual(FieldNotes.venueFromUrl('https://aclanthology.org/2025.sigmorphon-main.1/'), 'SIGMORPHON 2025');
+  assert.strictEqual(FieldNotes.venueFromUrl('https://example.org/paper'), 'example.org');
+  assert.strictEqual(FieldNotes.monthLabel('2026-12'), 'December 2026');
+  assert.notStrictEqual(FieldNotes.triedKey('2026-12', 0), FieldNotes.triedKey('2026-12', 1));
+  assert.notStrictEqual(FieldNotes.triedKey('2026-12', 0), FieldNotes.triedKey('2026-11', 0));
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value), removeItem: (key) => values.delete(key) };
+  const key = FieldNotes.triedKey('2026-12', 2);
+  assert.strictEqual(FieldNotes.readTried(storage, key), false);
+  assert.strictEqual(FieldNotes.writeTried(storage, key, true), true);
+  assert.strictEqual(FieldNotes.readTried(storage, key), true);
+  assert.strictEqual(FieldNotes.writeTried(storage, key, false), true);
+  assert.strictEqual(FieldNotes.readTried(storage, key), false);
+  assert.strictEqual(FieldNotes.writeTried({ setItem() { throw new Error('blocked'); } }, key, true), false);
+  assert.strictEqual(FieldNotes.readTried({ getItem() { throw new Error('blocked'); } }, key), false);
 });
 
 test('the twelve-week path follows the area order and can be skipped freely', () => {

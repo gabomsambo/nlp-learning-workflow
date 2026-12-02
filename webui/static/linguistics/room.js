@@ -5,6 +5,7 @@ import { mountPuzzles } from './puzzles.js';
 import { mountSentences } from './sentences.js';
 import { mountHistory } from './history.js';
 import { mountCurriculum } from './curriculum.js';
+import { mountFieldNotes } from './field-notes.js';
 const dailyCore=window.LinguisticsDailyCore;
 const dataNode=document.getElementById('linguistics-data');
 const room=document.getElementById('linguistics-room');
@@ -12,7 +13,7 @@ function safeGet(key){try{return window.localStorage.getItem(key);}catch(e){retu
 function safeSet(key,value){try{window.localStorage.setItem(key,value);return true;}catch(e){return false;}}
 async function start(){
  let data;
- try{const response=await fetch('/static/linguistics/content.json');if(!response.ok)throw new Error('Content could not be loaded.');data=await response.json();}
+ try{const response=await fetch('/static/linguistics/content.json',{cache:'no-cache'});if(!response.ok)throw new Error('Content could not be loaded.');data=await response.json();}
  catch(error){room.innerHTML='<p class="callout callout-warn">The linguistics activities could not be loaded. Refresh to try again.</p>';return;}
  const today=dailyCore.localDateKey(new Date()),doneKey='nlp:linguistics:done:'+today;
  const title=document.getElementById('daily-title'),prompt=document.getElementById('daily-prompt'),source=document.getElementById('daily-source'),open=document.getElementById('daily-open'),mark=document.getElementById('daily-mark'),another=document.getElementById('daily-another'),doneText=document.getElementById('daily-done');
@@ -34,6 +35,7 @@ async function start(){
  mountHistory(document.querySelector('[data-history-toy]'),data,active.toy==='word-history'?active.setting:null);
  mountSentences(document.querySelector('[data-sentences]'),data,active.toy==='two-readings'?active.setting:null);
  mountCurriculum(data);
+ mountFieldNotes(data);
  document.querySelectorAll('.ling-kind-count').forEach(el=>{el.textContent=String(data.items.filter(item=>item.kind===el.dataset.kind).length);});
 }
 start();
