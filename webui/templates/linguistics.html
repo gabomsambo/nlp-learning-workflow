@@ -8,6 +8,7 @@
 <script src="/static/linguistics/puzzle-core.js?v={{ asset_v | default('1', true) }}"></script>
 <script src="/static/linguistics/sentence-core.js?v={{ asset_v | default('1', true) }}"></script>
 <script src="/static/linguistics/curriculum-core.js?v={{ asset_v | default('1', true) }}"></script>
+<script src="/static/linguistics/field-notes-core.js?v={{ asset_v | default('1', true) }}"></script>
 <script type="module" src="/static/linguistics/room.js?v={{ asset_v | default('1', true) }}"></script>
 {% endblock %}
 {% block content %}
@@ -25,7 +26,7 @@
     <p id="daily-done" class="ling-done" aria-live="polite">Five minutes, whenever it fits.</p>
     <p id="daily-source" class="ling-sources"></p>
   </section>
-  <nav class="ling-toc" aria-label="Toys"><a href="#toy-puzzles">Word puzzles</a><a href="#toy-sentences">Two readings</a><a href="#toy-vowels">Vowel field</a><a href="#toy-bapa">B or P?</a><a href="#toy-shift">Vowel shift</a><a href="#toy-history">Word histories</a></nav>
+  <nav class="ling-toc" aria-label="Toys"><a href="#toy-puzzles">Word puzzles</a><a href="#toy-sentences">Two readings</a><a href="#toy-vowels">Vowel field</a><a href="#toy-bapa">B or P?</a><a href="#toy-shift">Vowel shift</a><a href="#toy-history">Word histories</a><a href="#field-notes">Field notes</a></nav>
   <div class="ling-grid">
     <section class="ling-toy card" id="toy-puzzles" aria-labelledby="puzzle-title"><p class="ling-kicker">PUZZLE</p><h2 id="puzzle-title">Reverse-engineer a word</h2><div data-puzzles></div><p>Try Swahili verb pieces, Turkish vowel harmony, Japanese particles, and a Latin case table.</p></section>
     <section class="ling-toy card" id="toy-sentences" aria-labelledby="sentence-title"><p class="ling-kicker">ODD SENTENCE</p><h2 id="sentence-title">One line, two readings</h2><p>Choose an interpretation to see its structure and meaning.</p><div data-sentences></div></section>
@@ -43,6 +44,14 @@
       <ul class="ling-path-activities" data-path-activities></ul>
     </div>
     <p class="ling-note">Skip weeks whenever you like. There are no streaks to keep.</p>
+    <p class="ling-field-entry">Out of sequence? The monthly <a href="#field-notes">Field notes</a> shelf is a separate five-card detour.</p>
+  </section>
+  <section class="ling-fieldnotes card" id="field-notes" aria-labelledby="field-notes-heading">
+    <div class="ling-fieldnotes-top"><p class="ling-kicker">FIELD NOTES</p><span class="ling-field-month" data-field-month></span></div>
+    <h2 id="field-notes-heading">Five papers from the field</h2>
+    <p class="ling-field-intro">A hand-checked shelf, new each month. Read the question, try the five-minute thing, or just follow the link. Nothing is fetched automatically.</p>
+    <div class="ling-field-grid" data-field-notes></div>
+    <div data-field-notes-past></div>
   </section>
   <section class="ling-areas-section" aria-labelledby="areas-heading">
     <p class="ling-kicker">PICK A THREAD</p><h2 id="areas-heading">Twelve places to play</h2>

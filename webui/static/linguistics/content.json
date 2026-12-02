@@ -2777,6 +2777,74 @@
       "license": "link only"
     }
   ],
+  "field_notes": [
+    {
+      "month": "2026-12",
+      "checked": "2026-12-01",
+      "items": [
+        {
+          "title": "Can a model tell grammaticality from probability?",
+          "area": "syntax",
+          "question": "What changes when only one dependency changes?",
+          "hand": "Write a minimal pair and predict which string a language model will rate higher.",
+          "paper": "What Can String Probability Tell Us About Grammaticality?",
+          "authors": "Jennifer Hu, Ethan Gotlieb Wilcox, Siyuan Song, Kyle Mahowald, Roger P. Levy",
+          "url": "https://aclanthology.org/2026.tacl-1.7/",
+          "doi": "10.1162/tacl.a.611",
+          "license": "CC BY 4.0 (ACL Anthology record terms)",
+          "checked": "2026-12-01"
+        },
+        {
+          "title": "When does ‘was building’ mean it got built?",
+          "area": "semantics",
+          "question": "Does the kind of event change what the sentence entails?",
+          "hand": "Compare ‘was running, but stopped’ with ‘was building a house, but stopped.’",
+          "paper": "The Imperfective Paradox in Large Language Models",
+          "authors": "Bolei Ma, Yusuke Miyao",
+          "url": "https://aclanthology.org/2026.acl-long.689/",
+          "doi": "10.18653/v1/2026.acl-long.689",
+          "license": "CC BY 4.0 (ACL Anthology record terms)",
+          "checked": "2026-12-01"
+        },
+        {
+          "title": "A grammar for a language with few examples",
+          "area": "computational",
+          "question": "Can an instruction make up for scarce training data?",
+          "hand": "Name one task and predict where a Basque prompt will help or fail.",
+          "paper": "Instructing Large Language Models for Low-Resource Languages: A Systematic Study for Basque",
+          "authors": "Oscar Sainz, Naiara Perez, Julen Etxaniz, Joseba Fernandez de Landa, Itziar Aldabe, Iker García-Ferrero, Aimar Zabala, Ekhi Azurmendi, German Rigau, Eneko Agirre, Mikel Artetxe, Aitor Soroa",
+          "url": "https://aclanthology.org/2025.emnlp-main.1484/",
+          "doi": "10.18653/v1/2025.emnlp-main.1484",
+          "license": "CC BY 4.0 (ACL Anthology record terms)",
+          "checked": "2026-12-01"
+        },
+        {
+          "title": "Can an LLM help gloss a word?",
+          "area": "morphology",
+          "question": "Which parts of a word carry which meanings?",
+          "hand": "Write a three-part gloss line and circle the piece you are least sure about.",
+          "paper": "Prompt and circumstance: A word-by-word LLM prompting approach to interlinear glossing for low-resource languages",
+          "authors": "Micha Elsner, David Liu",
+          "url": "https://aclanthology.org/2025.sigmorphon-main.1/",
+          "doi": "10.18653/v1/2025.sigmorphon-main.1",
+          "license": "CC BY 4.0 (ACL Anthology record terms)",
+          "checked": "2026-12-01"
+        },
+        {
+          "title": "Are multilingual scores comparable?",
+          "area": "typology",
+          "question": "What does a benchmark actually measure across languages?",
+          "hand": "Take one simple question into two languages and list one thing that changed besides the words.",
+          "paper": "BenchMAX: A Comprehensive Multilingual Evaluation Suite for Large Language Models",
+          "authors": "Xu Huang, Wenhao Zhu, Hanxu Hu, Conghui He, Lei Li, Shujian Huang, Fei Yuan",
+          "url": "https://aclanthology.org/2025.findings-emnlp.909/",
+          "doi": "10.18653/v1/2025.findings-emnlp.909",
+          "license": "CC BY 4.0 (ACL Anthology record terms)",
+          "checked": "2026-12-01"
+        }
+      ]
+    }
+  ],
   "path": [
     {
       "week": 1,
