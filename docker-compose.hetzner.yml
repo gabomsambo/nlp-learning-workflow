@@ -1,0 +1,88 @@
+# Hetzner server override: arm64 (aarch64), 4 GB RAM, no GPU.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.hetzner.yml up -d --build
+#
+# scripts/deploy-hetzner.sh runs exactly that after a git pull. Usage and the
+# restore steps are in docs/hetzner.md.
+#
+# What changes from the desktop stack, and why:
+#   - The app image skips torch, torchvision, layoutparser, triton and the
+#     nvidia-* CUDA wheels (REQS_EXCLUDE in the Dockerfile). They are gigabytes
+#     on aarch64 and serve only the layout-parser extractor, which always fails.
+#   - searxng and playground-runner sit behind profiles, so a plain `up` does
+#     not start them. Discovery then uses arXiv alone and names the SearXNG
+#     failure on its stage. The playground fails until the runner is started:
+#     `--profile searxng` / `--profile playground` (or COMPOSE_PROFILES).
+#   - There is no IndexTTS voice engine on this box, so the voices mount is
+#     dropped. Podcast audio reports "not running"; nothing else needs it.
+#   - Each service gets a memory cap with swap allowed beyond it, so one
+#     runaway process cannot take the whole box down. Swap exists on the host.
+
+x-app-build: &app-build
+  context: .
+  dockerfile: Dockerfile
+  args:
+    REQS_EXCLUDE: "^(torch|torchvision|layoutparser|triton|nvidia-[A-Za-z0-9_.-]+)=="
+
+services:
+  db:
+    mem_limit: 512m
+    memswap_limit: 1g
+
+  postgrest:
+    mem_limit: 128m
+    memswap_limit: 256m
+
+  qdrant:
+    mem_limit: 768m
+    memswap_limit: 1536m
+
+  searxng:
+    profiles: ["searxng"]
+
+  playground-runner:
+    profiles: ["playground"]
+    mem_limit: "${PLAYGROUND_RUNNER_MEMORY:-1g}"
+    memswap_limit: "${PLAYGROUND_RUNNER_MEMORY:-1g}"
+    cpus: "${PLAYGROUND_RUNNER_CPUS:-2}"
+    environment:
+      PLAYGROUND_MAX_SESSIONS: "${PLAYGROUND_MAX_SESSIONS:-1}"
+      OMP_NUM_THREADS: "${PLAYGROUND_RUNNER_CPUS:-2}"
+      OPENBLAS_NUM_THREADS: "${PLAYGROUND_RUNNER_CPUS:-2}"
+      MKL_NUM_THREADS: "${PLAYGROUND_RUNNER_CPUS:-2}"
+
+  webui:
+    build: *app-build
+    image: nlp-app:hetzner
+    mem_limit: 1536m
+    memswap_limit: 3g
+    volumes: !override
+      - uploads_data:/app/data
+      - uploads_data:/legacy-data:ro
+      - type: bind
+        source: "${NLP_PODCASTS_HOST_DIR:-${HOME}/NLP-Podcasts}"
+        target: /podcasts
+        bind:
+          create_host_path: true
+      - playground_data:/app/playground-data
+      - type: bind
+        source: "${VAULT_HOST_DIR:-${HOME}/NLP-Vault}"
+        target: /vault
+        bind:
+          create_host_path: false
+
+  podcast-audio-dir-init:
+    build: *app-build
+    image: nlp-app:hetzner
+
+  scheduler:
+    build: *app-build
+    image: nlp-app:hetzner
+    mem_limit: 1536m
+    memswap_limit: 3g
+    # searxng is optional here, so the scheduler must not wait for it.
+    depends_on: !override
+      qdrant:
+        condition: service_healthy
+      postgrest:
+        condition: service_started
