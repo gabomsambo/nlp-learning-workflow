@@ -17,12 +17,25 @@
 #     dropped. Podcast audio reports "not running"; nothing else needs it.
 #   - Each service gets a memory cap with swap allowed beyond it, so one
 #     runaway process cannot take the whole box down. Swap exists on the host.
+#   - The code (nlp_pillars, webui, scripts) is bind-mounted read-only from the
+#     checkout, so a code change is a git pull and a restart, never a rebuild.
+#     Disk, not RAM, is what this box is short of: a rebuild without cache
+#     needs about 7 GB free while the image itself holds about 3.9 GB, so the
+#     image is rebuilt only when the Dockerfile or a requirements file
+#     changes. The nlp.deps-hash label records which ones it was built from.
 
 x-app-build: &app-build
   context: .
   dockerfile: Dockerfile
   args:
     REQS_EXCLUDE: "^(torch|torchvision|layoutparser|triton|nvidia-[A-Za-z0-9_.-]+)=="
+  labels:
+    nlp.deps-hash: "${NLP_DEPS_HASH:-unset}"
+
+x-code-mounts: &code-mounts
+  - ./nlp_pillars:/app/nlp_pillars:ro
+  - ./webui:/app/webui:ro
+  - ./scripts:/app/scripts:ro
 
 services:
   db:
@@ -57,6 +70,9 @@ services:
     mem_limit: 1536m
     memswap_limit: 3g
     volumes: !override
+      - ./nlp_pillars:/app/nlp_pillars:ro
+      - ./webui:/app/webui:ro
+      - ./scripts:/app/scripts:ro
       - uploads_data:/app/data
       - uploads_data:/legacy-data:ro
       - type: bind
@@ -80,6 +96,7 @@ services:
     image: nlp-app:hetzner
     mem_limit: 1536m
     memswap_limit: 3g
+    volumes: *code-mounts
     # searxng is optional here, so the scheduler must not wait for it.
     depends_on: !override
       qdrant:

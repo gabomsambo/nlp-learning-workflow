@@ -1,49 +1,89 @@
 #!/usr/bin/env bash
-# Deploy the NLP stack on the Hetzner server: fast-forward the checkout to
-# origin/main, then rebuild and restart with the arm64 override.
+# Deploy the NLP stack on the Hetzner server (arm64, 4 GB RAM, small disk).
 #
-#   ~/nlp-learning-workflow/scripts/deploy-hetzner.sh          # pull + up
-#   ~/nlp-learning-workflow/scripts/deploy-hetzner.sh --no-pull  # rebuild what is checked out
+#   ~/nlp-learning-workflow/scripts/deploy-hetzner.sh            # pull main, restart
+#   ~/nlp-learning-workflow/scripts/deploy-hetzner.sh --no-pull  # redeploy what is checked out
 #
-# Run it on the server, as the user that owns the checkout. It refuses a dirty
-# tree or a branch that cannot fast-forward, rather than merging or
-# discarding anything. Named volumes (database, Qdrant, uploads) are never
-# touched. See docs/hetzner.md.
+# The code is bind-mounted into the containers (docker-compose.hetzner.yml), so
+# an ordinary deploy is a git fast-forward plus a restart. The image is rebuilt
+# only when the Dockerfile or a requirements file changed, because a rebuild
+# without cache needs about 7 GB of free disk. If that much is not free the
+# script stops BEFORE pulling, so the running stack and its checkout stay as
+# they were. See docs/hetzner.md for the manual rebuild.
+#
+# It refuses a dirty tree or a branch that cannot fast-forward rather than
+# merging or discarding anything. Named volumes are never touched.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRANCH="${DEPLOY_BRANCH:-main}"
-COMPOSE=(docker compose -f "$ROOT/docker-compose.yml" -f "$ROOT/docker-compose.hetzner.yml")
+IMAGE="nlp-app:hetzner"
+MIN_BUILD_FREE_KB="${MIN_BUILD_FREE_KB:-7500000}"
+DEPS_FILES=(Dockerfile requirements.txt requirements.lock.txt)
+COMPOSE=(docker compose --project-directory "$ROOT" -f "$ROOT/docker-compose.yml" -f "$ROOT/docker-compose.hetzner.yml")
 PULL=1
 [[ "${1:-}" == "--no-pull" ]] && PULL=0
 
-if [[ ! -f "$ROOT/.env" ]]; then
-  echo "deploy: $ROOT/.env is missing (compose reads app secrets from it)" >&2
-  exit 1
+say() { echo "deploy: $*"; }
+die() { echo "deploy: $*" >&2; exit 1; }
+
+# sha256 over the files the image is built from, at a git revision.
+deps_hash() {
+  local rev="$1" f
+  for f in "${DEPS_FILES[@]}"; do git -C "$ROOT" show "$rev:$f"; done | sha256sum | cut -c1-16
+}
+
+[[ -f "$ROOT/.env" ]] || die "$ROOT/.env is missing (compose reads app secrets from it)"
+
+TARGET="HEAD"
+if (( PULL )); then
+  [[ -z "$(git -C "$ROOT" status --porcelain --untracked-files=no)" ]] \
+    || die "tracked files in $ROOT have local changes; refusing to pull"
+  git -C "$ROOT" fetch --quiet origin "$BRANCH"
+  TARGET="origin/$BRANCH"
 fi
 
-if (( PULL )); then
-  if [[ -n "$(git -C "$ROOT" status --porcelain --untracked-files=no)" ]]; then
-    echo "deploy: tracked files in $ROOT have local changes; refusing to pull" >&2
-    exit 1
+WANT="$(deps_hash "$TARGET")"
+HAVE="$(docker image inspect -f '{{index .Config.Labels "nlp.deps-hash"}}' "$IMAGE" 2>/dev/null || true)"
+BUILD=0
+if [[ "$WANT" != "$HAVE" ]]; then
+  BUILD=1
+  FREE_KB="$(df --output=avail -k / | tail -1 | tr -d ' ')"
+  if (( FREE_KB < MIN_BUILD_FREE_KB )); then
+    die "the image must be rebuilt (deps ${HAVE:-none} -> $WANT) but only $((FREE_KB / 1024)) MB is free and a rebuild needs about $((MIN_BUILD_FREE_KB / 1024)) MB. Nothing was changed. See docs/hetzner.md, \"Rebuilding the image\"."
   fi
-  git -C "$ROOT" fetch --quiet origin "$BRANCH"
+fi
+
+OLD="$(git -C "$ROOT" rev-parse HEAD)"
+if (( PULL )); then
   git -C "$ROOT" checkout --quiet "$BRANCH"
   git -C "$ROOT" merge --ff-only --quiet "origin/$BRANCH"
 fi
-echo "deploy: $(git -C "$ROOT" log -1 --format='%h %s')"
+NEW="$(git -C "$ROOT" rev-parse HEAD)"
+say "$(git -C "$ROOT" log -1 --format='%h %s')"
 
-"${COMPOSE[@]}" up -d --build --remove-orphans
+export NLP_DEPS_HASH="$WANT"
+if (( BUILD )); then
+  say "rebuilding $IMAGE (deps ${HAVE:-none} -> $WANT)"
+  "${COMPOSE[@]}" build webui
+  # The build cache is about as large as the image again; this disk cannot
+  # keep both, and the next rebuild only happens when the deps change.
+  docker builder prune -af >/dev/null
+  docker image prune -f >/dev/null
+fi
 
-# Wait for the web UI's own health check, the same probe the image uses.
+"${COMPOSE[@]}" up -d --remove-orphans
+# Code is bind-mounted, so `up` alone does not load a new revision.
+if (( !BUILD )) && { [[ "$OLD" != "$NEW" ]] || (( !PULL )); }; then
+  "${COMPOSE[@]}" restart webui scheduler
+fi
+
 for _ in $(seq 1 60); do
   if curl -fsS -o /dev/null http://127.0.0.1:3020/health; then
-    echo "deploy: web UI healthy on 127.0.0.1:3020"
-    docker image prune -f >/dev/null
+    say "web UI healthy on 127.0.0.1:3020"
     exit 0
   fi
   sleep 3
 done
-echo "deploy: web UI did not answer /health within 180s" >&2
 "${COMPOSE[@]}" ps >&2
-exit 1
+die "web UI did not answer /health within 180s"
