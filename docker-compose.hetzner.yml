@@ -67,7 +67,9 @@ services:
   webui:
     build: *app-build
     image: nlp-app:hetzner
-    mem_limit: 1536m
+    # Measured 1.3 GB resident once the embedder and the episode pages are
+    # loaded, about what the desktop shows.
+    mem_limit: 2g
     memswap_limit: 3g
     volumes: !override
       - ./nlp_pillars:/app/nlp_pillars:ro

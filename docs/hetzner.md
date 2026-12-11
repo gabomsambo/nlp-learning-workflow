@@ -38,8 +38,9 @@ There is no CI deploy. Run the script over `ssh` after a merge to main.
 
 ## Memory
 
-Measured on 2026-12-11. Idle, the five containers use about 1.1 GB (webui
-650 MB to 1 GB with the embedder loaded). Extracting, chunking and embedding a
+Measured on 2026-12-11. Idle, the five containers use about 1.1 GB; webui
+grows to about 1.3 GB resident once the embedder and the episode pages have
+loaded, and the whole stack then sits near 1.5 GB. Extracting, chunking and embedding a
 PDF in the scheduler, as an ingest does, took it to 1.09 GiB, and the host's
 available memory fell to about 320 MB, with swap as the backstop. Each service
 has a memory cap with swap allowed above it, so one process cannot take the
