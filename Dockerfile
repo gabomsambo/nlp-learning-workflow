@@ -41,8 +41,23 @@ COPY requirements.txt requirements.lock.txt ./
 # REQS exists only for the lock-regeneration recipe documented in
 # requirements.txt: build with `--build-arg REQS=requirements.txt` to resolve
 # the direct pins fresh, then `pip freeze` the result into the lock.
+#
+# REQS_EXCLUDE is an extended regex of requirement lines to drop from every
+# file before installing. Empty by default, so the normal build is unchanged.
+# docker-compose.hetzner.yml sets it for the arm64 server: the lock carries
+# sixteen nvidia-* packages, triton and torch, gigabytes of CUDA a 4 GB box
+# with no GPU cannot use, and torch/torchvision/layoutparser serve only the
+# layout-parser extractor, which always fails anyway (see AGENTS.md, "PDF
+# extraction"). Without them pdf_loader goes straight to pymupdf4llm.
 ARG REQS="requirements.lock.txt requirements.txt"
-RUN pip install --no-cache-dir $(for f in $REQS; do echo -n "-r $f "; done)
+ARG REQS_EXCLUDE=""
+RUN set -e; args=""; \
+    for f in $REQS; do \
+      if [ -n "$REQS_EXCLUDE" ]; then grep -vE "$REQS_EXCLUDE" "$f" > "/tmp/$f"; else cp "$f" "/tmp/$f"; fi; \
+      args="$args -r /tmp/$f"; \
+    done; \
+    pip install --no-cache-dir $args; \
+    rm -f /tmp/requirements*.txt
 
 # Copy application code
 COPY nlp_pillars/ ./nlp_pillars/
